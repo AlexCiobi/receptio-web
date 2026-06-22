@@ -4,9 +4,9 @@ import PageShell from "@/components/PageShell";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
-  title: "Receptio pentru Restaurante",
+  title: "Recepționer AI pentru Restaurante",
   description:
-    "Receptio preia rezervările la masă non-stop, răspunde la întrebări despre meniu și alergeni și gestionează evenimentele private. Telefon niciodată ocupat.",
+    "Recepționerul preia rezervările la masă non-stop, răspunde la întrebări despre meniu și alergeni și gestionează evenimentele private. Telefon niciodată ocupat.",
 };
 
 /* ─────────────────────────────────────────────
@@ -32,7 +32,7 @@ function Hero() {
                 animation: "pulseG 2s ease-in-out infinite",
               }}
             />
-            Receptio pentru Restaurante
+            Recepționer AI pentru Restaurante
           </div>
 
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white">
@@ -54,7 +54,7 @@ function Hero() {
             className="text-lg leading-relaxed max-w-[560px]"
             style={{ color: "var(--text-dim)" }}
           >
-            Receptio preia rezervările la masă și întrebările despre meniu 24 de ore pe zi.
+            Recepționerul preia rezervările la masă și întrebările despre meniu 24 de ore pe zi.
             inclusiv în orele de vârf când personalul e ocupat. Fără client refuzat, fără
             oportunitate pierdută.
           </p>
@@ -153,7 +153,7 @@ function Problems() {
             Recunoști aceste situații?
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Fiecare restaurant se confruntă cu aceleași probleme. Receptio le rezolvă pe toate.
+            Fiecare restaurant se confruntă cu aceleași provocări. Recepționerul le rezolvă pe toate.
           </p>
         </RevealOnScroll>
 
@@ -224,13 +224,13 @@ function Solution() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           {/* Left */}
           <RevealOnScroll>
-            <span className="sec-tag">Soluția Receptio</span>
+            <span className="sec-tag">Soluția noastră</span>
             <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-5 text-white">
               Gastronom AI,{" "}
               <span style={{ color: "var(--brand-light)" }}>mereu disponibil</span>
             </h2>
             <p className="text-base mb-7" style={{ color: "var(--text-dim)" }}>
-              Receptio preia rezervările și întrebările când personalul tău e ocupat, în orele
+              Recepționerul preia rezervările și întrebările când personalul tău e ocupat, în orele
               de vârf, târziu seara sau în weekend. Zero clienți pierduți, zero telefon ocupat.
             </p>
             <ul className="flex flex-col gap-3">
@@ -514,7 +514,7 @@ function BottomCTA() {
               </div>
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-[700px] leading-tight">
-                Testează Receptio pentru{" "}
+                Testează recepționerul pentru{" "}
                 <span
                   style={{
                     background: "linear-gradient(135deg, var(--brand-light), #c084fc)",

@@ -6,19 +6,19 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 const faqs = [
   {
     q: "Se poate schimbă pachetul după înregistrare?",
-    a: "Da, oricând. Poți face upgrade sau downgrade direct din dashboard, iar modificarea intră în vigoare din lună următoare. Nu există penalități pentru schimbare.",
+    a: "Da, oricând. Puteți face upgrade sau downgrade direct din dashboard, iar modificarea intră în vigoare din luna următoare. Nu există penalități pentru schimbare.",
   },
   {
     q: "Contractul e lunar? Există angajament minim?",
-    a: "Contractul este strict lunar, fără angajament pe termen lung. Anulezi oricând cu un singur click, fără formulare sau apeluri. Nu mai ești facturat din lună următoare.",
+    a: "Contractul este strict lunar, fără angajament pe termen lung. Anulați oricând cu un singur click, fără formulare sau apeluri. Nu mai sunteți facturat din luna următoare.",
   },
   {
     q: "Ce include demo-ul?",
-    a: "Demo-ul include o prezentare live a platformei Receptio, adaptată afacerii tale. Iti arătăm exact cum funcționează modulele, cum sună agentul vocal și cum arată dashboard-ul. Fără obligații.",
+    a: "Demo-ul include o prezentare live a platformei, adaptată afacerii dumneavoastră. Vă arătăm exact cum funcționează modulele, cum sună agentul vocal și cum arată dashboard-ul. Fără obligații.",
   },
   {
     q: "Pot adăuga module individual dacă am deja un pachet?",
-    a: "Da. Poți combina liber pachetele cu module individuale. Facturarea se face separat, iar modulele se adaugă imediat după confirmare.",
+    a: "Da. Puteți combina liber pachetele cu module individuale. Facturarea se face separat, iar modulele se adaugă imediat după confirmare.",
   },
   {
     q: "Cum funcționează facturarea?",

@@ -5,7 +5,7 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 import PricingFAQ from "./PricingFAQ";
 
 export const metadata: Metadata = {
-  title: "Prețuri Receptio",
+  title: "Prețuri",
   description:
     "Prețuri transparente, fără surprize. Module individuale sau pachete cu discount. Plătești lunar, anulezi oricând.",
 };
@@ -530,7 +530,7 @@ function ROISection() {
           <span className="sec-tag">Comparație</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
             Cât costă să{" "}
-            <span style={{ color: "#f87171" }}>nu</span> ai Receptio?
+            <span style={{ color: "#f87171" }}>nu</span> ai un recepționer AI?
           </h2>
         </RevealOnScroll>
 
@@ -612,7 +612,7 @@ function ROISection() {
                 border: "1px solid rgba(34,197,94,0.15)",
               }}
             >
-              <p className="text-sm" style={{ color: "var(--text-dim)" }}>Economie lunară cu Receptio Business</p>
+              <p className="text-sm" style={{ color: "var(--text-dim)" }}>Economie lunară cu pachetul Business</p>
               <p className="font-[family-name:var(--font-bricolage)] text-4xl font-bold mt-1" style={{ color: "var(--emerald)" }}>
                 ~2.900 RON/lună
               </p>
@@ -670,7 +670,7 @@ function PricingCTA() {
                 <span style={{ color: "var(--brand-light)" }}>Fără obligații.</span>
               </h2>
               <p className="text-base max-w-[440px]" style={{ color: "var(--text-dim)" }}>
-                Îți arătăm Receptio în acțiune, adaptat pe specificul afacerii tale. Tu testezi, decizi.
+                Îți arătăm recepționerul în acțiune, adaptat pe specificul afacerii tale. Tu testezi, decizi.
               </p>
               <Link
                 href="/demo"

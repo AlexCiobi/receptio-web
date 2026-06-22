@@ -28,11 +28,11 @@ const steps = [
   {
     num: "02",
     title: "Configurare AI",
-    subtitle: "Antrenăm Receptio pe specificul tău",
+    subtitle: "Adaptăm recepționerul pe specificul afacerii",
     duration: "24-48h",
     color: "#c084fc",
     description:
-      "Echipa noastră configurează AI-ul cu toate detaliile afacerii tale: servicii, prețuri, FAQ-uri, program, tonul vocii. Receptio învață să vorbească exact cum ar vorbi cel mai bun recepționer al tău.",
+      "Echipa noastră configurează AI-ul cu toate detaliile afacerii: servicii, prețuri, FAQ-uri, program, tonul vocii. Recepționerul învață să comunice exact cum ar comunica cel mai bun recepționer al dumneavoastră.",
     details: [
       "Creăm baza de cunoștințe personalizată (FAQ, servicii, prețuri)",
       "Configurăm vocea și tonul conversației în limba română",
@@ -40,7 +40,7 @@ const steps = [
       "Definim scenariile de conversație pentru fiecare tip de apel",
       "Programăm regulile de business (disponibilitate, durată servicii)",
     ],
-    deliverable: "Receptio configurat complet, gata de testare.",
+    deliverable: "Recepționerul configurat complet, gata de testare.",
     iconPath: "M16 6v3M16 23v3M6 16h3M23 16h3",
     iconCircle: true,
   },
@@ -51,7 +51,7 @@ const steps = [
     duration: "1-2 zile",
     color: "#818cf8",
     description:
-      "Înainte de lansare, testăm Receptio împreună cu tine. Simulăm apeluri reale, verificăm răspunsurile și ajustăm orice detaliu până când totul e perfect.",
+      "Înainte de lansare, testăm recepționerul împreună cu dumneavoastră. Simulăm apeluri reale, verificăm răspunsurile și ajustăm orice detaliu până când totul funcționează impecabil.",
     details: [
       "Simulăm scenarii reale de apeluri și mesaje",
       "Verifici răspunsurile AI și propui ajustări",
@@ -59,20 +59,20 @@ const steps = [
       "Ajustăm tonul, formulările și regulile după feedback-ul tău",
       "Validăm integrarea cu calendarul și sistemele tale existente",
     ],
-    deliverable: "Receptio testat, aprobat de tine, pregătit pentru lansare.",
+    deliverable: "Recepționerul testat, aprobat, pregătit pentru lansare.",
     iconPath: "M11 16l3.5 3.5L21 12",
     iconRect: true,
   },
   {
     num: "04",
     title: "Live, non-stop",
-    subtitle: "Receptio preia tot, tu te relaxezi",
+    subtitle: "Recepționerul preia tot, tu te relaxezi",
     duration: "24/7",
     color: "#22c55e",
     description:
       "De acum înainte, fiecare apel e preluat, fiecare mesaj primește răspuns și fiecare programare se face automat. Tu primești un dashboard unde vezi totul în timp real.",
     details: [
-      "Receptio preia apelurile și mesajele imediat ce e activat",
+      "Recepționerul preia apelurile și mesajele imediat ce e activat",
       "Dashboard live cu toate conversațiile, programările și metricile",
       "Notificări instant pentru situații care necesită atenția ta",
       "Rapoarte săptămânale cu performanța AI-ului",

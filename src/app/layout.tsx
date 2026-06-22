@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Receptio",
   },
   description:
-    "Receptio preia apelurile, răspunde pe WhatsApp și face programări automat, în română, non-stop. De la 400 RON/lună.",
+    "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.",
 };
 
 export default function RootLayout({

@@ -9,7 +9,7 @@ import FAQSection from "./FAQSection";
 export const metadata: Metadata = {
   title: "Receptio | Recepționerul AI care răspunde non-stop",
   description:
-    "Receptio preia apelurile, răspunde pe WhatsApp și face programări automat, în română, non-stop. De la 400 RON/lună.",
+    "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.",
 };
 
 /* ─────────────────────────────────────────────
@@ -72,8 +72,8 @@ function Hero() {
             </h1>
 
             <p className="text-lg leading-relaxed max-w-[480px] mb-8" style={{ color: "var(--text-dim)" }}>
-              Programări, întrebări, apeluri, preluate automat, 24/7, în limba română.
-              Niciun apel pierdut, niciun client care pleacă la concurență.
+              Programări, întrebări, apeluri &mdash; preluate automat, 24/7, în română și engleză.
+              Niciun apel pierdut, niciun client neservit.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -132,10 +132,14 @@ function SocialProof() {
     "Service-uri auto",
     "Cabinete medicale",
     "Cabinete veterinare",
-    "Saloane de coafură",
-    "Studiouri foto",
     "Centre fitness",
-    "Birouri avocatură",
+    "Birouri de avocatură",
+    "Clinici private",
+    "Instituții financiare",
+    "Birouri corporative",
+    "Agenții imobiliare",
+    "Cabinete notariale",
+    "Centre spa & wellness",
   ];
 
   return (
@@ -180,15 +184,15 @@ function ProblemSection() {
         <RevealOnScroll className="text-center mb-14">
           <span className="sec-tag">
             <span className="td" />
-            PROBLEMA
+            PROVOCAREA
           </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
-            Câți clienți pierzi când{" "}
-            <span style={{ color: "rgba(248,113,113,0.9)" }}>nu răspunzi?</span>
+            Câți clienți rămân{" "}
+            <span style={{ color: "rgba(248,113,113,0.9)" }}>fără răspuns?</span>
           </h2>
           <p className="text-base max-w-[560px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Fiecare apel pierdut este un client care sună concurența. Fiecare mesaj fără răspuns
-            este o programare care nu se face.
+            Fiecare apel nepreluat înseamnă un client care apelează la un alt furnizor.
+            Fiecare mesaj fără răspuns înseamnă o programare ratată.
           </p>
         </RevealOnScroll>
 
@@ -254,7 +258,7 @@ function HowItWorks() {
     {
       num: "02",
       title: "Configurăm AI-ul în 48h",
-      desc: "Antrenăm Receptio pe specificul afacerii tale. Testăm totul înainte să fie live.",
+      desc: "Adaptăm recepționerul pe specificul afacerii tale. Testăm totul înainte să fie activ.",
       icon: (
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
           <circle cx="14" cy="14" r="10" stroke="var(--brand-light)" strokeWidth="1.5" />
@@ -265,7 +269,7 @@ function HowItWorks() {
     {
       num: "03",
       title: "Primești clienți non-stop",
-      desc: "Receptio preia apeluri și mesaje 24/7. Tu te concentrezi pe ce contează: afacerea ta.",
+      desc: "Recepționerul preia apeluri și mesaje 24/7. Dvs. vă concentrați pe ceea ce contează: afacerea.",
       icon: (
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
           <path d="M7 14l5 5 9-10" stroke="var(--emerald)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -284,7 +288,7 @@ function HowItWorks() {
           </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 text-white">
             Trei pași simpli.{" "}
-            <span style={{ color: "var(--brand-light)" }}>Zero bătăi de cap.</span>
+            <span style={{ color: "var(--brand-light)" }}>Rezultate imediate.</span>
           </h2>
         </RevealOnScroll>
 
@@ -344,7 +348,7 @@ function Industries() {
       href: "/saloane",
       emoji: "💇",
       title: "Saloane de frumusețe",
-      desc: "Clienții tăi vor programare la orice oră. Receptio le răspunde instant, chiar și la 22:00.",
+      desc: "Clienții doresc programare la orice oră. Recepționerul le răspunde instant, inclusiv la 22:00.",
     },
     {
       href: "/restaurante",
@@ -373,7 +377,7 @@ function Industries() {
             <span style={{ color: "var(--brand-light)" }}>afacerea ta</span>
           </h2>
           <p className="text-base max-w-[480px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Receptio se adaptează la specificul fiecărei industrii cu limbaj, flux și reguli personalizate.
+            Recepționerul se adaptează la specificul fiecărei industrii cu limbaj, flux și reguli personalizate.
           </p>
         </RevealOnScroll>
 
@@ -602,7 +606,7 @@ function Comparison() {
     { feature: "Disponibilitate", us: "24/7, inclusiv sărbători", them: "8h/zi, 5 zile/săpt." },
     { feature: "Cost lunar", us: "De la 400 RON", them: "~4.000 RON" },
     { feature: "Timp de răspuns", us: "< 3 secunde", them: "Variabil" },
-    { feature: "Limbi vorbite", us: "Română, engleză", them: "O singură limbă" },
+    { feature: "Limbi vorbite", us: "Română, engleză + altele la cerere", them: "O singură limbă" },
     { feature: "Scalabilitate", us: "Nelimitat", them: "1 apel la un moment dat" },
     { feature: "Concedii și zile libere", us: "Niciodată absent", them: "Concediu, medical, etc." },
   ];
@@ -616,7 +620,7 @@ function Comparison() {
             COMPARAȚIE
           </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
-            Receptio vs. recepționer clasic
+            Recepționer AI vs. recepționer clasic
           </h2>
         </RevealOnScroll>
 
@@ -631,7 +635,7 @@ function Comparison() {
               style={{ background: "rgba(124,58,237,0.06)" }}
             >
               <div style={{ color: "var(--text-xdim)" }} />
-              <div className="text-center" style={{ color: "var(--brand-light)" }}>Receptio</div>
+              <div className="text-center" style={{ color: "var(--brand-light)" }}>Recepționer AI</div>
               <div className="text-center" style={{ color: "var(--text-xdim)" }}>Recepționer</div>
             </div>
             {/* Rows */}
@@ -757,24 +761,75 @@ function PricingPreview() {
 }
 
 /* ─────────────────────────────────────────────
-   TESTIMONIALS
+   BENEFITS
 ───────────────────────────────────────────── */
-function Testimonials() {
-  const testimonials = [
+function Benefits() {
+  const benefits = [
     {
-      quote: "De când am Receptio, nu am mai pierdut niciun apel. Pacienții sunt impresionați că cineva răspunde mereu.",
-      name: "Dr. Andrei Popescu",
-      role: "Cabinet Dental Premium, București",
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="10" stroke="var(--emerald)" strokeWidth="1.5" />
+          <path d="M14 8v6l4 3" stroke="var(--emerald)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ),
+      title: "Timp de răspuns sub 3 secunde",
+      desc: "Fiecare apel este preluat imediat, fără timp de așteptare. Clienții primesc răspunsuri profesionale din prima secundă.",
+      color: "#22c55e",
     },
     {
-      quote: "Clientele mele pot face programare la orice oră. Am crescut cu 30% numărul de programări într-o lună.",
-      name: "Maria Ionescu",
-      role: "Beauty Salon Elegance, Cluj",
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="4" y="8" width="20" height="14" rx="2" stroke="#a78bfa" strokeWidth="1.5" />
+          <path d="M4 12h20M10 16h4" stroke="#a78bfa" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      ),
+      title: "Costuri reduse semnificativ",
+      desc: "De la 400 RON/lună, comparativ cu peste 4.000 RON pentru un recepționer angajat. Aceeași calitate, fără costuri salariale.",
+      color: "#a78bfa",
     },
     {
-      quote: "Nu mai pierdem rezervări în orele de vârf. Receptio gestionează totul impecabil, chiar și când avem 50 de mese.",
-      name: "Alexandru Marin",
-      role: "Trattoria del Sole, Timișoara",
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M7 14l5 5 9-10" stroke="#818cf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="14" cy="14" r="11" stroke="#818cf8" strokeWidth="1.5" />
+        </svg>
+      ),
+      title: "Zero apeluri pierdute",
+      desc: "Disponibil 24/7, inclusiv în weekend și sărbători. Niciun apel nu rămâne fără răspuns, indiferent de oră.",
+      color: "#818cf8",
+    },
+    {
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="10" r="4" stroke="#c084fc" strokeWidth="1.5" />
+          <path d="M7 22c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="#c084fc" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      ),
+      title: "Profesionalism constant",
+      desc: "Același ton profesional și aceeași calitate a serviciului, la fiecare interacțiune, fără variații datorate oboselii sau stresului.",
+      color: "#c084fc",
+    },
+    {
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M14 4v20M4 14h20" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="14" cy="14" r="6" stroke="#fbbf24" strokeWidth="1.5" />
+        </svg>
+      ),
+      title: "Eficiență operațională crescută",
+      desc: "Echipa se poate concentra pe activitățile esențiale, în timp ce recepționerul AI gestionează comunicarea cu clienții.",
+      color: "#fbbf24",
+    },
+    {
+      icon: (
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="10" stroke="#22c55e" strokeWidth="1.5" />
+          <path d="M10 14h8M14 10v8" stroke="#22c55e" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      ),
+      title: "Multilingv — română și engleză",
+      desc: "Fiecare client poate alege limba în care dorește să comunice. Suport pentru limbi suplimentare disponibil la cerere.",
+      color: "#22c55e",
     },
   ];
 
@@ -784,40 +839,42 @@ function Testimonials() {
         <RevealOnScroll className="text-center mb-14">
           <span className="sec-tag">
             <span className="td" />
-            TESTIMONIALE
+            AVANTAJE
           </span>
-          <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 text-white">
-            Ce spun clienții noștri
+          <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
+            De ce să alegeți un{" "}
+            <span style={{ color: "var(--brand-light)" }}>recepționer AI?</span>
           </h2>
+          <p className="text-base max-w-[520px] mx-auto" style={{ color: "var(--text-dim)" }}>
+            Beneficii concrete care se reflectă imediat în eficiența și veniturile afacerii.
+          </p>
         </RevealOnScroll>
 
-        <RevealOnScroll stagger className="grid md:grid-cols-3 gap-5">
-          {testimonials.map((t) => (
+        <RevealOnScroll stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {benefits.map((b) => (
             <div
-              key={t.name}
-              className="rv flex flex-col gap-5 p-7 rounded-2xl"
+              key={b.title}
+              className="rv flex flex-col gap-4 p-7 rounded-2xl transition-all duration-300 hover:-translate-y-1.5 group"
               style={{
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
+                background: `linear-gradient(135deg, ${b.color}08, transparent)`,
+                border: `1px solid ${b.color}12`,
               }}
             >
-              {/* Stars */}
-              <div className="flex gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <svg key={i} width="16" height="16" viewBox="0 0 16 16" fill="#fbbf24">
-                    <path d="M8 1l2.2 4.5 4.8.7-3.5 3.4.8 4.9L8 12l-4.3 2.5.8-4.9L1 6.2l4.8-.7z" />
-                  </svg>
-                ))}
+              <div
+                className="w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                style={{
+                  background: `${b.color}10`,
+                  border: `1px solid ${b.color}20`,
+                }}
+              >
+                {b.icon}
               </div>
-
-              <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--text-dim)" }}>
-                &ldquo;{t.quote}&rdquo;
+              <h3 className="font-[family-name:var(--font-bricolage)] text-lg font-semibold text-white">
+                {b.title}
+              </h3>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text-dim)" }}>
+                {b.desc}
               </p>
-
-              <div>
-                <div className="text-sm font-semibold text-white">{t.name}</div>
-                <div className="text-xs mt-0.5" style={{ color: "var(--text-xdim)" }}>{t.role}</div>
-              </div>
             </div>
           ))}
         </RevealOnScroll>
@@ -933,6 +990,7 @@ export default function HomePage() {
       <StatsSection />
       <ProblemSection />
       <HowItWorks />
+      <Benefits />
       <Industries />
       <Modules />
       <Comparison />

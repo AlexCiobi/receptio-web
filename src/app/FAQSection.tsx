@@ -5,32 +5,36 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 
 const faqs = [
   {
-    q: "Cât durează configurarea Receptio?",
-    a: "În medie 15 minute. Introduci numele afacerii tale, serviciile oferite, programul și numărul de telefon. Receptio învață rapid și e gata să preia apeluri imediat.",
+    q: "Cât durează configurarea recepționerului?",
+    a: "În medie 15 minute. Introduceți numele afacerii, serviciile oferite, programul și numărul de telefon. Recepționerul învață rapid și este pregătit să preia apeluri imediat.",
   },
   {
     q: "Am nevoie de cunoștințe tehnice?",
-    a: "Deloc. Dacă știi să trimiți un mesaj pe WhatsApp, știi să configurezi Receptio. Nu e nevoie de programatori, integrări complicate sau echipamente speciale.",
+    a: "Nu. Dacă știți să trimiteți un mesaj pe WhatsApp, știți să configurați recepționerul. Nu este nevoie de programatori, integrări complicate sau echipamente speciale.",
   },
   {
-    q: "Cum redirecționez apelurile către Receptio?",
-    a: "Simplu: setezi o redirecționare condiționată din setările telefonului sau de la operatorul de telefonie. Îți trimitem instrucțiuni pas cu pas pentru orice rețea (Vodafone, Orange, Telekom, Digi).",
+    q: "Cum redirecționez apelurile către recepționer?",
+    a: "Simplu: setați o redirecționare condiționată din setările telefonului sau de la operatorul de telefonie. Vă trimitem instrucțiuni pas cu pas pentru orice rețea (Vodafone, Orange, Telekom, Digi).",
   },
   {
-    q: "Receptio poate face programări în calendarul meu?",
-    a: "Da. Receptio se integrează cu Google Calendar și poate verifica disponibilitatea, crea programări și trimite invitații direct în calendarul tău. Suport pentru alte sisteme de programare vine în curând.",
+    q: "Recepționerul poate face programări în calendarul meu?",
+    a: "Da. Recepționerul se integrează cu Google Calendar și poate verifica disponibilitatea, crea programări și trimite invitații direct în calendarul dumneavoastră. Suport pentru alte sisteme de programare vine în curând.",
   },
   {
-    q: "Ce se întâmplă dacă clientul pune o întrebare la care Receptio nu știe răspunsul?",
-    a: "Receptio va spune politicos că va transmite mesajul și te va notifica pe ține imediat (SMS sau email). Poți configura și o redirecționare către ține în astfel de cazuri.",
+    q: "Ce se întâmplă dacă clientul pune o întrebare la care recepționerul nu știe răspunsul?",
+    a: "Recepționerul va comunica politicos că va transmite mesajul și vă va notifica imediat (SMS sau email). Puteți configura și o redirecționare directă în astfel de cazuri.",
   },
   {
-    q: "Receptio funcționează și pe WhatsApp?",
+    q: "Recepționerul funcționează și pe WhatsApp?",
     a: "Da, modulul WhatsApp este disponibil separat (400 RON/lună) sau inclus în pachetele Duo, Business și Total. Botul WhatsApp răspunde la mesaje, face programări și trimite confirmări.",
   },
   {
     q: "Pot anula oricând?",
-    a: "Da, fără penalități și fără perioade minime de contract. Anulezi din dashboard cu un singur click și nu mai ești facturat din lună următoare.",
+    a: "Da, fără penalități și fără perioade minime de contract. Anulați din dashboard cu un singur click și nu mai sunteți facturat din luna următoare.",
+  },
+  {
+    q: "În ce limbi poate comunica recepționerul?",
+    a: "Recepționerul funcționează în română și engleză. Fiecare client poate alege limba preferată de comunicare. Suport pentru limbi suplimentare este disponibil la cerere.",
   },
   {
     q: "Sunt datele clienților mei în siguranță?",

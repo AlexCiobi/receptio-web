@@ -21,11 +21,11 @@ export default function PhoneMockup() {
   ];
 
   const msgs = [
-    { type: "ai", text: "Bună ziua, ati sunat la Clinica DentPlus. Cu ce va pot ajuta?" },
-    { type: "user", text: "As vrea să fac o programare pentru o consultație." },
-    { type: "ai", text: "Sigur! Am locuri marti la 10:00 sau joi la 14:30. Care va convine?" },
-    { type: "user", text: "Marti la 10 ar fi perfect." },
-    { type: "ai", text: "V-am programat marti, 24 iunie, oră 10:00. Trimit SMS de confirmare." },
+    { type: "ai", text: "Bună ziua, ați sunat la Clinica DentPlus. Cu ce vă pot ajuta?" },
+    { type: "user", text: "Aș vrea să fac o programare pentru o consultație." },
+    { type: "ai", text: "Sigur! Am locuri marți la 10:00 sau joi la 14:30. Care vă convine?" },
+    { type: "user", text: "Marți la 10 ar fi perfect." },
+    { type: "ai", text: "V-am programat marți, 24 iunie, ora 10:00. Trimit SMS de confirmare." },
   ];
 
   return (

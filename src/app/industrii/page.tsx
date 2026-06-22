@@ -6,7 +6,7 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 export const metadata: Metadata = {
   title: "Industrii",
   description:
-    "Receptio se adaptează perfect fiecărei industrii: clinici dentare, saloane de frumusețe, restaurante și service-uri auto. Programări automate, non-stop.",
+    "Recepționerul se adaptează perfect fiecărei industrii: clinici dentare, saloane de frumusețe, restaurante și service-uri auto. Programări automate, non-stop.",
 };
 
 /* ─────────────────────────────────────────────
@@ -18,7 +18,7 @@ const industries = [
     emoji: "\u{1F9B7}",
     title: "Clinici dentare",
     description:
-      "Receptio preia apelurile cabinetului dentar, programează consultații și trimite confirmări automate pacienților. Non-stop, inclusiv weekend.",
+      "Recepționerul preia apelurile cabinetului dentar, programează consultații și trimite confirmări automate pacienților. Non-stop, inclusiv weekend.",
   },
   {
     href: "/saloane",
@@ -39,7 +39,7 @@ const industries = [
     emoji: "\u{1F527}",
     title: "Service-uri auto",
     description:
-      "Programări pentru ITP, revizii și reparații gestionate automat. Clienții sună, Receptio răspunde și alocă intervalul potrivit.",
+      "Programări pentru ITP, revizii și reparații gestionate automat. Clienții sună, recepționerul răspunde și alocă intervalul potrivit.",
   },
 ];
 
@@ -56,15 +56,15 @@ function Hero() {
             INDUSTRII
           </span>
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white mt-4 mb-5">
-            Receptio pentru{" "}
+            Recepționer AI pentru{" "}
             <span style={{ color: "var(--brand-light)" }}>fiecare industrie</span>
           </h1>
           <p
             className="text-lg max-w-[560px] mx-auto leading-relaxed"
             style={{ color: "var(--text-dim)" }}
           >
-            Fiecare afacere are nevoile ei. Receptio se adaptează fluxului tău de lucru și
-            vorbește limba clienților tăi, indiferent de domeniu.
+            Fiecare afacere are propriile nevoi. Recepționerul se adaptează fluxului de lucru și
+            comunică în limba clienților dumneavoastră, indiferent de domeniu.
           </p>
         </RevealOnScroll>
       </div>
@@ -146,7 +146,7 @@ function BottomCta() {
               className="text-[0.95rem] leading-relaxed max-w-[480px] mx-auto mb-7"
               style={{ color: "var(--text-dim)" }}
             >
-              Receptio funcționează pentru orice afacere care primește programări prin
+              Recepționerul funcționează pentru orice afacere care primește programări prin
               telefon. Spune-ne ce faci și configurăm totul în 48 de ore.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">

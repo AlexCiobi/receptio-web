@@ -4,9 +4,9 @@ import PageShell from "@/components/PageShell";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
-  title: "Receptio pentru Saloane Beauty",
+  title: "Recepționer AI pentru Saloane",
   description:
-    "Receptio preia programările la salon non-stop pe WhatsApp și chat, răspunde la întrebări despre prețuri și disponibilitate stiliști. Fără no-shows, agenda mereu plină.",
+    "Recepționerul preia programările la salon non-stop pe WhatsApp și chat, răspunde la întrebări despre prețuri și disponibilitate stiliști. Fără no-shows, agenda mereu plină.",
 };
 
 /* ─────────────────────────────────────────────
@@ -32,7 +32,7 @@ function Hero() {
                 animation: "pulseG 2s ease-in-out infinite",
               }}
             />
-            Receptio pentru Saloane Beauty
+            Recepționer AI pentru Saloane
           </div>
 
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white">
@@ -54,7 +54,7 @@ function Hero() {
             className="text-lg leading-relaxed max-w-[560px]"
             style={{ color: "var(--text-dim)" }}
           >
-            Receptio preia programările la salon 24/7 pe WhatsApp și chat, răspunde la întrebări
+            Recepționerul preia programările la salon 24/7 pe WhatsApp și chat, răspunde la întrebări
             despre prețuri și stiliști și elimină no-show-urile prin remindere automate.
           </p>
 
@@ -152,7 +152,7 @@ function Problems() {
             Recunoști aceste situații?
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Fiecare salon beauty se confruntă cu aceleași provocări. Receptio le rezolvă pe toate.
+            Fiecare salon beauty se confruntă cu aceleași provocări. Echipa noastră le rezolvă pe toate.
           </p>
         </RevealOnScroll>
 
@@ -219,13 +219,13 @@ function Solution() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           {/* Left */}
           <RevealOnScroll>
-            <span className="sec-tag">Soluția Receptio</span>
+            <span className="sec-tag">Soluția noastră</span>
             <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-5 text-white">
               Asistentul tău de salon,{" "}
               <span style={{ color: "var(--brand-light)" }}>mereu online</span>
             </h2>
             <p className="text-base mb-7" style={{ color: "var(--text-dim)" }}>
-              Receptio știe programul fiecarui stilist, preturile și serviciile tale. Răspunde
+              Recepționerul știe programul fiecarui stilist, preturile și serviciile tale. Răspunde
               clienților pe WhatsApp și chat exact ca un om, dar fără pauze și fără zile libere.
             </p>
             <ul className="flex flex-col gap-3">
@@ -509,7 +509,7 @@ function BottomCTA() {
               </div>
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-[700px] leading-tight">
-                Testează Receptio pentru{" "}
+                Testează recepționerul pentru{" "}
                 <span
                   style={{
                     background: "linear-gradient(135deg, var(--brand-light), #c084fc)",

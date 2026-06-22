@@ -5,9 +5,9 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 import ProcessTimeline from "./ProcessTimeline";
 
 export const metadata: Metadata = {
-  title: "Cum funcționează Receptio",
+  title: "Cum funcționează",
   description:
-    "De la primul contact până la recepționerul tău AI activ non-stop. Descoperă procesul simplu în 4 pași prin care Receptio îți preia apelurile și programările.",
+    "De la primul contact până la recepționerul tău AI activ non-stop. Descoperă procesul simplu în 4 pași prin care recepționerul îți preia apelurile și programările.",
 };
 
 /* ─────────────────────────────────────────────
@@ -102,7 +102,7 @@ function WhatYouGet() {
   const items = [
     {
       title: "Dashboard live",
-      desc: "Toate conversațiile, programările și metricile într-un singur loc. Vezi în timp real ce face Receptio pentru tine.",
+      desc: "Toate conversațiile, programările și metricile într-un singur loc. Vedeți în timp real ce face recepționerul pentru afacerea dumneavoastră.",
       gradient: "linear-gradient(135deg, rgba(124,58,237,0.06), rgba(99,102,241,0.03))",
       iconColor: "#a78bfa",
       icon: (
@@ -115,7 +115,7 @@ function WhatYouGet() {
     },
     {
       title: "Suport dedicat",
-      desc: "Echipa noastră e mereu la un mesaj distanță. Ajustăm, optimizăm și te ajutăm oricând ai nevoie.",
+      desc: "Echipa noastră este mereu la un mesaj distanță. Ajustăm, optimizăm și vă ajutăm oricând aveți nevoie.",
       gradient: "linear-gradient(135deg, rgba(129,140,248,0.06), rgba(99,102,241,0.03))",
       iconColor: "#818cf8",
       icon: (
@@ -128,7 +128,7 @@ function WhatYouGet() {
     },
     {
       title: "Fără contract pe termen lung",
-      desc: "Abonamentul e lunar. Poți anula oricând, fără penalități, fără explicații.",
+      desc: "Abonamentul este lunar. Puteți anula oricând, fără penalități, fără explicații.",
       gradient: "linear-gradient(135deg, rgba(192,132,252,0.06), rgba(124,58,237,0.03))",
       iconColor: "#c084fc",
       icon: (
@@ -140,7 +140,7 @@ function WhatYouGet() {
     },
     {
       title: "Actualizări continue",
-      desc: "Receptio devine tot mai bun. Noi funcționalități, îmbunătățiri și optimizări fără cost suplimentar.",
+      desc: "Recepționerul devine tot mai performant. Funcționalități noi, îmbunătățiri și optimizări fără cost suplimentar.",
       gradient: "linear-gradient(135deg, rgba(34,197,94,0.06), rgba(34,197,94,0.02))",
       iconColor: "#22c55e",
       icon: (
@@ -220,11 +220,11 @@ const faqs = [
   },
   {
     q: "Ce se întâmplă dacă AI-ul nu știe răspunsul?",
-    a: "Receptio transferă apelul la tine sau trimite o notificare. Definim împreună regulile de escaladare ca niciun client să nu rămână fără răspuns.",
+    a: "Recepționerul transferă apelul sau trimite o notificare. Definim împreună regulile de escaladare pentru ca niciun client să nu rămână fără răspuns.",
   },
   {
     q: "Funcționează și pentru afaceri cu mai mulți angajați?",
-    a: "Da. Receptio poate direcționa apeluri către persoane diferite în funcție de serviciu, disponibilitate sau program.",
+    a: "Da. Recepționerul poate direcționa apeluri către persoane diferite în funcție de serviciu, disponibilitate sau program.",
   },
 ];
 
@@ -320,7 +320,7 @@ function BottomCTA() {
                 Gata să nu mai pierzi clienți?
               </h2>
               <p className="text-base mb-8 max-w-[480px] mx-auto" style={{ color: "var(--text-dim)" }}>
-                Programează un demo și îți arătăm exact cum va funcționa Receptio pentru afacerea ta.
+                Programați un demo și vă arătăm exact cum va funcționa recepționerul pentru afacerea dumneavoastră.
                 Fără obligații, fără presiune.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">

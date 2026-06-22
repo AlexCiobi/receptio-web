@@ -31,7 +31,7 @@ const values = [
   },
   {
     title: "Simplicitate",
-    desc: "Setup complet în 48 de ore, fără bătaie de cap și fără o echipă tehnică. Dacă știi să trimiți un mesaj, știi să configurezi Receptio.",
+    desc: "Setup complet în 48 de ore, fără complicații și fără echipă tehnică. Dacă știți să trimiteți un mesaj, știți să configurați recepționerul.",
     icon: (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
         <path
@@ -45,7 +45,7 @@ const values = [
   },
   {
     title: "Rezultate",
-    desc: "Măsurăm fiecare apel, fiecare programare și fiecare client. Dashboard-ul tău îți arată exact ce face Receptio pentru tine.",
+    desc: "Măsurăm fiecare apel, fiecare programare și fiecare client. Dashboard-ul arată exact ce face recepționerul pentru afacerea dumneavoastră.",
     icon: (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
         <path
@@ -74,9 +74,9 @@ export default function DesprePage() {
                 Fiecare afacere merită un recepționer care nu doarme.
               </h1>
               <p className="text-lg leading-relaxed" style={{ color: "var(--text-dim)" }}>
-                Receptio s-a născut dintr-o frustrare simplă: prea mulți antreprenori români pierd clienți
-                din cauza unui telefon nepreluat. Am construit soluția care rezolvă asta, complet automat,
-                în limba română, non-stop.
+                Receptio s-a născut dintr-o observație clară: prea mulți antreprenori români pierd clienți
+                din cauza unui telefon nepreluat. Am construit soluția care rezolvă această situație &mdash; complet automat,
+                în română și engleză, non-stop.
               </p>
             </div>
           </RevealOnScroll>

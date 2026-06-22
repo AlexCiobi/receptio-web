@@ -7,7 +7,7 @@ import DemoForm from "./DemoForm";
 export const metadata: Metadata = {
   title: "Demo Receptio",
   description:
-    "Solicită un demo personalizat. Îți arătăm cum funcționează Receptio adaptat afacerii tale.",
+    "Solicită un demo personalizat. Îți arătăm cum funcționează recepționerul, adaptat afacerii tale.",
 };
 
 /* ─────────────────────────────────────────────
@@ -33,7 +33,7 @@ function Hero() {
             Demo personalizat
           </div>
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white mb-5">
-            Testează Receptio{" "}
+            Testează recepționerul{" "}
             <span
               className="inline-block bg-clip-text text-transparent"
               style={{
@@ -121,7 +121,7 @@ function WhatHappensNext() {
     {
       num: "1",
       title: "Te contactăm în 24h",
-      desc: "Un specialist Receptio îți va sună sau scrie pentru a intelege exact nevoile afacerii tale.",
+      desc: "Un specialist din echipa noastră îți va sună sau scrie pentru a intelege exact nevoile afacerii tale.",
     },
     {
       num: "2",
@@ -130,8 +130,8 @@ function WhatHappensNext() {
     },
     {
       num: "3",
-      title: "Esti live cu Receptio",
-      desc: "Redirectionezi apelurile și de acum Receptio preia tot. Monitorizezi din dashboard în timp real.",
+      title: "Sunteți live cu recepționerul",
+      desc: "Redirectionezi apelurile și de acum Recepționerul preia tot. Monitorizezi din dashboard în timp real.",
     },
   ];
 

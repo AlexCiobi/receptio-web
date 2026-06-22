@@ -27,6 +27,7 @@
 html { scroll-behavior: smooth; }
 
 body {
+  word-spacing: 0.04em;
   background: var(--bg);
   color: var(--text);
   overflow-x: hidden;

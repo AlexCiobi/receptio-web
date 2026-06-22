@@ -4,9 +4,9 @@ import PageShell from "@/components/PageShell";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
-  title: "Receptio pentru Clinici Dentare",
+  title: "Recepționer AI pentru Clinici Dentare",
   description:
-    "Receptio preia apelurile cabinetului tău dentar non-stop, face programări automate și trimite confirmări pacienților. Fără apeluri pierdute, fără recepționera suprasolicitată.",
+    "Recepționerul preia apelurile cabinetului tău dentar non-stop, face programări automate și trimite confirmări pacienților. Fără apeluri pierdute, fără recepționera suprasolicitată.",
 };
 
 /* ─────────────────────────────────────────────
@@ -29,7 +29,7 @@ function Hero() {
               className="w-2 h-2 rounded-full bg-[var(--emerald)]"
               style={{ animation: "pulseG 2s ease-in-out infinite" }}
             />
-            Receptio pentru Clinici Dentare
+            Recepționer AI pentru Clinici Dentare
           </div>
 
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white">
@@ -51,7 +51,7 @@ function Hero() {
             className="text-lg leading-relaxed max-w-[560px]"
             style={{ color: "var(--text-dim)" }}
           >
-            Receptio preia fiecare apel la cabinet, programează consultațiile și trimite
+            Recepționerul preia fiecare apel la cabinet, programează consultațiile și trimite
             confirmări automate, 24 de ore pe zi, inclusiv weekend și sărbători. Fără apeluri
             pierdute, fără pacienți nervosi.
           </p>
@@ -151,7 +151,7 @@ function Problems() {
             Recunoști aceste situații?
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Fiecare cabinet dentar se confruntă cu aceleași probleme. Receptio le rezolvă pe toate.
+            Fiecare cabinet dentar se confruntă cu aceleași provocări. Recepționerul le rezolvă pe toate.
           </p>
         </RevealOnScroll>
 
@@ -219,13 +219,13 @@ function Solution() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           {/* Left */}
           <RevealOnScroll>
-            <span className="sec-tag">Soluția Receptio</span>
+            <span className="sec-tag">Soluția noastră</span>
             <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-5 text-white">
               Un asistent dentar AI,{" "}
               <span style={{ color: "var(--brand-light)" }}>mereu disponibil</span>
             </h2>
             <p className="text-base mb-7" style={{ color: "var(--text-dim)" }}>
-              Receptio preia fiecare apel cu profesionalism, face programări în timp real și
+              Recepționerul preia fiecare apel cu profesionalism, face programări în timp real și
               elimină no-show-urile prin remindere automate. Tu te concentrezi pe pacienți.
             </p>
             <ul className="flex flex-col gap-3">
@@ -509,7 +509,7 @@ function BottomCTA() {
               </div>
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-[700px] leading-tight">
-                Testează Receptio pentru{" "}
+                Testează recepționerul pentru{" "}
                 <span
                   style={{
                     background: "linear-gradient(135deg, var(--brand-light), #c084fc)",

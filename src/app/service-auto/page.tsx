@@ -4,9 +4,9 @@ import PageShell from "@/components/PageShell";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
-  title: "Receptio pentru Service Auto",
+  title: "Recepționer AI pentru Service Auto",
   description:
-    "Receptio preia programările ITP și reparații non-stop, răspunde la întrebări despre estimări și disponibilitate piese și actualizează clienții cu statusul mașinii.",
+    "Recepționerul preia programările ITP și reparații non-stop, răspunde la întrebări despre estimări și disponibilitate piese și actualizează clienții cu statusul mașinii.",
 };
 
 /* ─────────────────────────────────────────────
@@ -32,7 +32,7 @@ function Hero() {
                 animation: "pulseG 2s ease-in-out infinite",
               }}
             />
-            Receptio pentru Service Auto
+            Recepționer AI pentru Service Auto
           </div>
 
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white">
@@ -54,7 +54,7 @@ function Hero() {
             className="text-lg leading-relaxed max-w-[560px]"
             style={{ color: "var(--text-dim)" }}
           >
-            Receptio preia programările ITP și de service 24/7, răspunde la întrebări despre
+            Recepționerul preia programările ITP și de service 24/7, răspunde la întrebări despre
             estimări și disponibilitate piese și ține clienții la curent cu statusul mașinii.
             fără să blocheze linia telefonică a mecanicilor.
           </p>
@@ -155,7 +155,7 @@ function Problems() {
             Recunoști aceste situații?
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Fiecare service auto se confruntă cu aceleași probleme. Receptio le rezolvă pe toate.
+            Fiecare service auto se confruntă cu aceleași provocări. Recepționerul le rezolvă pe toate.
           </p>
         </RevealOnScroll>
 
@@ -226,13 +226,13 @@ function Solution() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           {/* Left */}
           <RevealOnScroll>
-            <span className="sec-tag">Soluția Receptio</span>
+            <span className="sec-tag">Soluția noastră</span>
             <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-5 text-white">
               Receptionist auto AI,{" "}
               <span style={{ color: "var(--brand-light)" }}>mereu la post</span>
             </h2>
             <p className="text-base mb-7" style={{ color: "var(--text-dim)" }}>
-              Receptio preia toate apelurile și întrebările de rutină, astfel încât mecanicii
+              Recepționerul preia toate apelurile și întrebările de rutină, astfel încât mecanicii
               tăi să se concentreze pe ceea ce fac cel mai bine: repară mașini, nu răspund la
               telefon.
             </p>
@@ -517,7 +517,7 @@ function BottomCTA() {
               </div>
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-[700px] leading-tight">
-                Testează Receptio pentru{" "}
+                Testează recepționerul pentru{" "}
                 <span
                   style={{
                     background: "linear-gradient(135deg, var(--brand-light), #c084fc)",
