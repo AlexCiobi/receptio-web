@@ -1,0 +1,123 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const industriiPrefixes = ["/industrii", "/clinici", "/saloane", "/restaurante", "/service-auto"];
+  const isActive = (href: string) => {
+    if (href === "/industrii") return industriiPrefixes.some((p) => pathname.startsWith(p));
+    return pathname === href;
+  };
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <nav
+      className={`fixed top-0 left-0 right-0 z-[1000] flex items-center justify-between px-6 md:px-12 transition-all duration-400 ${
+        scrolled
+          ? "py-2.5 bg-[rgba(6,2,18,0.88)] shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
+          : "py-3.5 bg-[rgba(6,2,18,0.3)]"
+      }`}
+      style={{
+        backdropFilter: "blur(30px) saturate(1.4)",
+        WebkitBackdropFilter: "blur(30px) saturate(1.4)",
+      }}
+    >
+      <Link href="/" className="flex items-center hover:scale-[1.02] transition-transform">
+        <Image src="/logo.png" alt="Receptio" width={140} height={40} className="h-9 w-auto" priority />
+      </Link>
+
+      {/* Desktop */}
+      <div className="hidden md:flex items-center gap-1">
+        {[
+          { href: "/proces", label: "Cum funcționează" },
+          { href: "/industrii", label: "Industrii" },
+          { href: "/preturi", label: "Prețuri" },
+          { href: "/despre", label: "Despre" },
+          { href: "/contact", label: "Contact" },
+        ].map((l) => {
+          const active = isActive(l.href);
+          return (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`relative text-[13px] font-medium px-4 py-2 rounded-lg hover:text-white hover:bg-[rgba(167,139,250,0.05)] transition-all ${
+                active ? "text-white" : "text-[var(--text-dim)]"
+              }`}
+            >
+              {l.label}
+              {active && (
+                <span
+                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full"
+                  style={{
+                    background: "var(--brand-light)",
+                    boxShadow: "0 0 8px rgba(124,58,237,0.5)",
+                  }}
+                />
+              )}
+            </Link>
+          );
+        })}
+        <Link
+          href="/demo"
+          className="ml-3 bg-[var(--brand)] text-white px-5 py-2 rounded-full text-[13px] font-bold hover:bg-[var(--brand-dark)] hover:-translate-y-0.5 transition-all shadow-[0_0_16px_rgba(124,58,237,0.15),inset_0_1px_0_rgba(255,255,255,0.1)]"
+        >
+          Solicită demo
+        </Link>
+      </div>
+
+      {/* Mobile toggle */}
+      <button
+        className="md:hidden text-white/60 text-2xl"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Menu"
+      >
+        {menuOpen ? "✕" : "☰"}
+      </button>
+
+      {/* Mobile menu */}
+      {menuOpen && (
+        <div className="absolute top-full left-0 right-0 bg-[rgba(6,2,18,0.96)] p-6 flex flex-col gap-3 md:hidden"
+          style={{ backdropFilter: "blur(24px)" }}
+        >
+          {[
+            { href: "/proces", label: "Cum funcționează" },
+            { href: "/industrii", label: "Industrii" },
+            { href: "/preturi", label: "Prețuri" },
+            { href: "/despre", label: "Despre" },
+            { href: "/contact", label: "Contact" },
+          ].map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`text-[15px] font-medium py-2 hover:text-white transition ${
+                isActive(l.href) ? "text-white" : "text-[var(--text-dim)]"
+              }`}
+              onClick={() => setMenuOpen(false)}
+            >
+              {l.label}
+            </Link>
+          ))}
+          <Link
+            href="/demo"
+            className="mt-2 bg-[var(--brand)] text-white text-center px-5 py-3 rounded-full text-[14px] font-bold"
+            onClick={() => setMenuOpen(false)}
+          >
+            Solicită demo
+          </Link>
+        </div>
+      )}
+    </nav>
+  );
+}
