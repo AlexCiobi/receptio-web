@@ -6,7 +6,7 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 export const metadata: Metadata = {
   title: "Industrii",
   description:
-    "Recepționerul se adaptează perfect fiecărei industrii: clinici dentare, saloane de frumusețe, restaurante și service-uri auto. Programări automate, non-stop.",
+    "Recepționerul se adaptează perfect fiecărei industrii: clinici, saloane, restaurante, service-uri auto, hoteluri, agenții imobiliare, cabinete medicale și multe altele. Programări automate, non-stop.",
 };
 
 /* ─────────────────────────────────────────────
@@ -25,7 +25,7 @@ const industries = [
     emoji: "\u{1F487}",
     title: "Saloane de frumusețe",
     description:
-      "Programări automate pentru coafor, manichiură, cosmetică și orice alt serviciu. Clientele tale rezervă fără timp de așteptare.",
+      "Programări automate pentru coafor, manichiură, cosmetică și orice alt serviciu. Clientele dumneavoastră rezervă fără timp de așteptare.",
   },
   {
     href: "/restaurante",
@@ -40,6 +40,90 @@ const industries = [
     title: "Service-uri auto",
     description:
       "Programări pentru ITP, revizii și reparații gestionate automat. Clienții sună, recepționerul răspunde și alocă intervalul potrivit.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F3E5}",
+    title: "Clinici private și cabinete medicale",
+    description:
+      "Programări pentru consultații, analize și investigații. Recepționerul gestionează apelurile pacienților, confirmă programările și oferă informații despre servicii și disponibilitate.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F3E8}",
+    title: "Hoteluri și pensiuni",
+    description:
+      "Rezervări de camere, întrebări despre facilități și disponibilitate. Recepționerul preia fiecare apel, confirmă rezervarea și trimite detaliile automat.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F3E6}",
+    title: "Instituții financiare și asigurări",
+    description:
+      "Programări pentru consultanță financiară, informații despre produse și servicii. Recepționerul direcționează fiecare client către departamentul potrivit.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F3E0}",
+    title: "Agenții imobiliare",
+    description:
+      "Programări pentru vizionări, informații despre proprietăți disponibile și prețuri. Recepționerul califică fiecare potențial client înainte de a-l direcționa către agent.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{2696}\u{FE0F}",
+    title: "Birouri de avocatură și cabinete notariale",
+    description:
+      "Programări pentru consultații juridice, informații despre acte necesare și taxe. Recepționerul preia apelurile și organizează agenda echipei.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F4CA}",
+    title: "Firme de contabilitate",
+    description:
+      "Programări pentru consultanță fiscală, întrebări despre documente și termene. Recepționerul gestionează cererile clienților și programează întâlnirile automat.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F9D6}",
+    title: "Centre spa și wellness",
+    description:
+      "Programări pentru masaje, tratamente și terapii. Recepționerul oferă informații despre servicii, prețuri și disponibilitate, non-stop.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F4AA}",
+    title: "Centre fitness și săli de sport",
+    description:
+      "Informații despre abonamente, programări pentru antrenamente personale și cursuri de grup. Recepționerul răspunde la întrebări și înscrie clienți noi.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F9EC}",
+    title: "Laboratoare de analize și centre de imagistică",
+    description:
+      "Programări pentru recoltări, investigații și rezultate. Recepționerul oferă informații despre pregătirea necesară și disponibilitate.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{2708}\u{FE0F}",
+    title: "Agenții de turism",
+    description:
+      "Informații despre pachete turistice, rezervări și oferte speciale. Recepționerul preia cererile clienților și programează consultații cu agenții de vânzări.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F9E0}",
+    title: "Cabinete de psihologie",
+    description:
+      "Programări pentru ședințe de terapie și evaluări psihologice. Recepționerul gestionează agenda terapeutului cu discreție și profesionalism.",
+  },
+  {
+    href: "/demo",
+    emoji: "\u{1F48A}",
+    title: "Farmacii",
+    description:
+      "Informații despre disponibilitatea medicamentelor, programări pentru servicii farmaceutice și comenzi telefonice. Recepționerul preia fiecare solicitare.",
   },
 ];
 
@@ -79,7 +163,7 @@ function IndustryGrid() {
   return (
     <section className="pb-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <div className="grid sm:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {industries.map((ind) => (
             <RevealOnScroll key={ind.href}>
               <Link
