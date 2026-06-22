@@ -1,0 +1,179 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const nav = [
+  {
+    label: "Prezentare generală",
+    href: "/dashboard",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="11" y="2" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="2" y="11" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="11" y="11" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+  {
+    label: "Apeluri",
+    href: "/dashboard/apeluri",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4.5 3.5h3l1.5 3-1.8 1.2a9.4 9.4 0 004.6 4.6L13.5 10.5l3 1.5v3a1.5 1.5 0 01-1.5 1.5A13.5 13.5 0 013 4.5 1.5 1.5 0 014.5 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Mesaje",
+    href: "/dashboard/mesaje",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M3 5a2 2 0 012-2h10a2 2 0 012 2v7a2 2 0 01-2 2H8l-3.5 2.5V14H5a2 2 0 01-2-2V5z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M7 7h6M7 10h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Programări",
+    href: "/dashboard/programari",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M3 8h14M7 2v4M13 2v4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Knowledge Base",
+    href: "/dashboard/knowledge",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 3h5l1 1 1-1h5v13h-5l-1 1-1-1H4V3z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M10 4v13" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+  {
+    label: "Setări",
+    href: "/dashboard/setari",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="3" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+];
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
+  return (
+    <div className="flex min-h-screen" style={{ background: "var(--bg)" }}>
+      {/* Sidebar */}
+      <aside
+        className="hidden md:flex flex-col w-[260px] shrink-0 border-r sticky top-0 h-screen"
+        style={{ borderColor: "var(--border)", background: "rgba(6,2,18,0.6)" }}
+      >
+        {/* Logo */}
+        <div className="px-6 py-6 border-b" style={{ borderColor: "var(--border)" }}>
+          <Link href="/dashboard" className="flex items-center gap-2.5">
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold"
+              style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
+            >
+              R
+            </div>
+            <span className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
+              receptio
+            </span>
+          </Link>
+        </div>
+
+        {/* Nav */}
+        <nav className="flex-1 px-3 py-4 flex flex-col gap-0.5 overflow-y-auto">
+          {nav.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
+                style={{
+                  color: active ? "#fff" : "var(--text-dim)",
+                  background: active ? "rgba(124,58,237,0.12)" : "transparent",
+                  borderLeft: active ? "2px solid var(--brand)" : "2px solid transparent",
+                }}
+              >
+                <span style={{ color: active ? "var(--brand-light)" : "var(--text-dim)" }}>
+                  {item.icon}
+                </span>
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Bottom */}
+        <div className="px-4 py-4 border-t" style={{ borderColor: "var(--border)" }}>
+          <div className="flex items-center gap-3 px-2">
+            <div
+              className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white"
+              style={{ background: "rgba(124,58,237,0.2)", border: "1px solid rgba(124,58,237,0.3)" }}
+            >
+              CD
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-white truncate">Clinica DentPlus</p>
+              <p className="text-xs truncate" style={{ color: "var(--text-xdim)" }}>
+                Pachet Business
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      {/* Mobile header */}
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 border-b"
+        style={{ borderColor: "var(--border)", background: "rgba(6,2,18,0.95)", backdropFilter: "blur(12px)" }}
+      >
+        <Link href="/dashboard" className="flex items-center gap-2">
+          <div
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold"
+            style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
+          >
+            R
+          </div>
+          <span className="font-[family-name:var(--font-bricolage)] text-base font-bold text-white">
+            receptio
+          </span>
+        </Link>
+        <div className="flex items-center gap-2">
+          {nav.slice(0, 4).map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="p-2 rounded-lg"
+                style={{
+                  color: active ? "var(--brand-light)" : "var(--text-dim)",
+                  background: active ? "rgba(124,58,237,0.12)" : "transparent",
+                }}
+              >
+                {item.icon}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Main content */}
+      <main className="flex-1 min-w-0 md:p-8 p-4 pt-20 md:pt-8">
+        {children}
+      </main>
+    </div>
+  );
+}
