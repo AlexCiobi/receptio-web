@@ -72,7 +72,7 @@ function Hero() {
             </h1>
 
             <p className="text-lg leading-relaxed max-w-[480px] mb-8" style={{ color: "var(--text-dim)" }}>
-              Programări, întrebări, apeluri &mdash; preluate automat, 24/7, în română și engleză.
+              Programări, întrebări, apeluri, preluate automat, 24/7, în română și engleză.
               Niciun apel pierdut, niciun client neservit.
             </p>
 
@@ -827,7 +827,7 @@ function Benefits() {
           <path d="M10 14h8M14 10v8" stroke="#22c55e" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       ),
-      title: "Multilingv — română și engleză",
+      title: "Multilingv, română și engleză",
       desc: "Fiecare client poate alege limba în care dorește să comunice. Suport pentru limbi suplimentare disponibil la cerere.",
       color: "#22c55e",
     },

@@ -75,7 +75,7 @@ export default function DesprePage() {
               </h1>
               <p className="text-lg leading-relaxed" style={{ color: "var(--text-dim)" }}>
                 Receptio s-a născut dintr-o observație clară: prea mulți antreprenori români pierd clienți
-                din cauza unui telefon nepreluat. Am construit soluția care rezolvă această situație &mdash; complet automat,
+                din cauza unui telefon nepreluat. Am construit soluția care rezolvă această situație, complet automat,
                 în română și engleză, non-stop.
               </p>
             </div>
