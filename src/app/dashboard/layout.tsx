@@ -70,7 +70,7 @@ const nav = [
 
 function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
 
   // Don't show shell on login page
   if (pathname === "/dashboard/login") {
@@ -131,10 +131,10 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                 className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white"
                 style={{ background: "rgba(124,58,237,0.2)", border: "1px solid rgba(124,58,237,0.3)" }}
               >
-                CD
+                {user ? user.slice(0, 2).toUpperCase() : "??"}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-white truncate">Clinica DentPlus</p>
+                <p className="text-sm font-medium text-white truncate">{user}</p>
                 <p className="text-xs truncate" style={{ color: "var(--text-xdim)" }}>
                   Pachet Business
                 </p>

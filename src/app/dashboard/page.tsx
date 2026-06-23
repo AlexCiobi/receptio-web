@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { isDemo } from "./auth";
+import { isDemo, useAuth } from "./auth";
 
 /* ─────────────────────────────────────────────
    MOCK DATA (only shown on localhost)
@@ -108,6 +108,7 @@ const mockMessages = [
 export default function DashboardPage() {
   const [period, setPeriod] = useState<"7d" | "30d" | "90d">("7d");
   const [demo, setDemo] = useState(false);
+  const { user } = useAuth();
 
   useEffect(() => { setDemo(isDemo()); }, []);
 
@@ -123,7 +124,7 @@ export default function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="font-[family-name:var(--font-bricolage)] text-2xl md:text-3xl font-bold text-white">
-            Bună ziua, Clinica DentPlus
+            Bună ziua, {user}
           </h1>
           <p className="text-sm mt-1" style={{ color: "var(--text-dim)" }}>
             {demo ? "Iată ce s-a întâmplat în ultima perioadă." : "Nu există activitate încă. Recepționerul va începe să colecteze date imediat ce este activat."}
