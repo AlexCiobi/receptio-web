@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AuthProvider, RequireAuth, useAuth } from "./auth";
 
 const nav = [
   {
@@ -67,113 +68,138 @@ const nav = [
   },
 ];
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { logout } = useAuth();
+
+  // Don't show shell on login page
+  if (pathname === "/dashboard/login") {
+    return <>{children}</>;
+  }
 
   return (
-    <div className="flex min-h-screen" style={{ background: "var(--bg)" }}>
-      {/* Sidebar */}
-      <aside
-        className="hidden md:flex flex-col w-[260px] shrink-0 border-r sticky top-0 h-screen"
-        style={{ borderColor: "var(--border)", background: "rgba(6,2,18,0.6)" }}
-      >
-        {/* Logo */}
-        <div className="px-6 py-6 border-b" style={{ borderColor: "var(--border)" }}>
-          <Link href="/dashboard" className="flex items-center gap-2.5">
+    <RequireAuth>
+      <div className="flex min-h-screen" style={{ background: "var(--bg)" }}>
+        {/* Sidebar */}
+        <aside
+          className="hidden md:flex flex-col w-[260px] shrink-0 border-r sticky top-0 h-screen"
+          style={{ borderColor: "var(--border)", background: "rgba(6,2,18,0.6)" }}
+        >
+          {/* Logo */}
+          <div className="px-6 py-6 border-b" style={{ borderColor: "var(--border)" }}>
+            <Link href="/dashboard" className="flex items-center gap-2.5">
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold"
+                style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
+              >
+                R
+              </div>
+              <span className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
+                receptio
+              </span>
+            </Link>
+          </div>
+
+          {/* Nav */}
+          <nav className="flex-1 px-3 py-4 flex flex-col gap-0.5 overflow-y-auto">
+            {nav.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
+                  style={{
+                    color: active ? "#fff" : "var(--text-dim)",
+                    background: active ? "rgba(124,58,237,0.12)" : "transparent",
+                    borderLeft: active ? "2px solid var(--brand)" : "2px solid transparent",
+                  }}
+                >
+                  <span style={{ color: active ? "var(--brand-light)" : "var(--text-dim)" }}>
+                    {item.icon}
+                  </span>
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Bottom */}
+          <div className="px-4 py-4 border-t" style={{ borderColor: "var(--border)" }}>
+            <div className="flex items-center gap-3 px-2">
+              <div
+                className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white"
+                style={{ background: "rgba(124,58,237,0.2)", border: "1px solid rgba(124,58,237,0.3)" }}
+              >
+                CD
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-white truncate">Clinica DentPlus</p>
+                <p className="text-xs truncate" style={{ color: "var(--text-xdim)" }}>
+                  Pachet Business
+                </p>
+              </div>
+              <button
+                onClick={logout}
+                className="p-1.5 rounded-lg transition-colors hover:bg-[rgba(248,113,113,0.1)]"
+                title="Deconectare"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 2H4a2 2 0 00-2 2v8a2 2 0 002 2h2M10.5 11.5L14 8l-3.5-3.5M14 8H6" stroke="#f87171" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        {/* Mobile header */}
+        <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 border-b"
+          style={{ borderColor: "var(--border)", background: "rgba(6,2,18,0.95)", backdropFilter: "blur(12px)" }}
+        >
+          <Link href="/dashboard" className="flex items-center gap-2">
             <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold"
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold"
               style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
             >
               R
             </div>
-            <span className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
+            <span className="font-[family-name:var(--font-bricolage)] text-base font-bold text-white">
               receptio
             </span>
           </Link>
-        </div>
-
-        {/* Nav */}
-        <nav className="flex-1 px-3 py-4 flex flex-col gap-0.5 overflow-y-auto">
-          {nav.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
-                style={{
-                  color: active ? "#fff" : "var(--text-dim)",
-                  background: active ? "rgba(124,58,237,0.12)" : "transparent",
-                  borderLeft: active ? "2px solid var(--brand)" : "2px solid transparent",
-                }}
-              >
-                <span style={{ color: active ? "var(--brand-light)" : "var(--text-dim)" }}>
+          <div className="flex items-center gap-2">
+            {nav.slice(0, 4).map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="p-2 rounded-lg"
+                  style={{
+                    color: active ? "var(--brand-light)" : "var(--text-dim)",
+                    background: active ? "rgba(124,58,237,0.12)" : "transparent",
+                  }}
+                >
                   {item.icon}
-                </span>
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Bottom */}
-        <div className="px-4 py-4 border-t" style={{ borderColor: "var(--border)" }}>
-          <div className="flex items-center gap-3 px-2">
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white"
-              style={{ background: "rgba(124,58,237,0.2)", border: "1px solid rgba(124,58,237,0.3)" }}
-            >
-              CD
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-white truncate">Clinica DentPlus</p>
-              <p className="text-xs truncate" style={{ color: "var(--text-xdim)" }}>
-                Pachet Business
-              </p>
-            </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
-      </aside>
 
-      {/* Mobile header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 border-b"
-        style={{ borderColor: "var(--border)", background: "rgba(6,2,18,0.95)", backdropFilter: "blur(12px)" }}
-      >
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold"
-            style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
-          >
-            R
-          </div>
-          <span className="font-[family-name:var(--font-bricolage)] text-base font-bold text-white">
-            receptio
-          </span>
-        </Link>
-        <div className="flex items-center gap-2">
-          {nav.slice(0, 4).map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="p-2 rounded-lg"
-                style={{
-                  color: active ? "var(--brand-light)" : "var(--text-dim)",
-                  background: active ? "rgba(124,58,237,0.12)" : "transparent",
-                }}
-              >
-                {item.icon}
-              </Link>
-            );
-          })}
-        </div>
+        {/* Main content */}
+        <main className="flex-1 min-w-0 md:p-8 p-4 pt-20 md:pt-8">
+          {children}
+        </main>
       </div>
+    </RequireAuth>
+  );
+}
 
-      {/* Main content */}
-      <main className="flex-1 min-w-0 md:p-8 p-4 pt-20 md:pt-8">
-        {children}
-      </main>
-    </div>
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <AuthProvider>
+      <DashboardShell>{children}</DashboardShell>
+    </AuthProvider>
   );
 }

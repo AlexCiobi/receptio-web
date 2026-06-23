@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { isDemo } from "../auth";
 
 const appointments = [
   { id: 1, client: "Maria Popescu", phone: "+40 721 345 678", service: "Consultație dentară", doctor: "Dr. Ionescu", date: "24 iun 2026", time: "10:00", status: "confirmed" as const, source: "Apel" },
@@ -29,7 +30,11 @@ const sourceStyles: Record<string, { bg: string; color: string }> = {
 
 export default function ProgramariPage() {
   const [filter, setFilter] = useState<"all" | "confirmed" | "completed" | "cancelled">("all");
-  const filtered = filter === "all" ? appointments : appointments.filter((a) => a.status === filter);
+  const [demo, setDemo] = useState(false);
+  useEffect(() => { setDemo(isDemo()); }, []);
+
+  const data = demo ? appointments : [];
+  const filtered = filter === "all" ? data : data.filter((a) => a.status === filter);
 
   return (
     <div className="max-w-[1400px] mx-auto">
@@ -62,10 +67,10 @@ export default function ProgramariPage() {
       {/* Stats row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         {[
-          { label: "Total programări", value: appointments.length.toString(), color: "var(--brand-light)" },
-          { label: "Confirmate", value: appointments.filter((a) => a.status === "confirmed").length.toString(), color: "#22c55e" },
-          { label: "Finalizate", value: appointments.filter((a) => a.status === "completed").length.toString(), color: "#818cf8" },
-          { label: "Anulate", value: appointments.filter((a) => a.status === "cancelled").length.toString(), color: "#f87171" },
+          { label: "Total programări", value: data.length.toString(), color: "var(--brand-light)" },
+          { label: "Confirmate", value: data.filter((a) => a.status === "confirmed").length.toString(), color: "#22c55e" },
+          { label: "Finalizate", value: data.filter((a) => a.status === "completed").length.toString(), color: "#818cf8" },
+          { label: "Anulate", value: data.filter((a) => a.status === "cancelled").length.toString(), color: "#f87171" },
         ].map((s) => (
           <div
             key={s.label}

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { isDemo } from "../auth";
 
 const calls = [
   {
@@ -92,9 +93,12 @@ const calls = [
 export default function ApeluriPage() {
   const [selected, setSelected] = useState<number | null>(null);
   const [filter, setFilter] = useState<"all" | "answered" | "missed">("all");
+  const [demo, setDemo] = useState(false);
+  useEffect(() => { setDemo(isDemo()); }, []);
 
-  const filtered = filter === "all" ? calls : calls.filter((c) => c.status === filter);
-  const active = calls.find((c) => c.id === selected);
+  const data = demo ? calls : [];
+  const filtered = filter === "all" ? data : data.filter((c) => c.status === filter);
+  const active = data.find((c) => c.id === selected);
 
   return (
     <div className="max-w-[1400px] mx-auto">

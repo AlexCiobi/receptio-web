@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { isDemo } from "../auth";
 
 const conversations = [
   {
@@ -65,11 +66,14 @@ const conversations = [
 ];
 
 export default function MesajePage() {
-  const [selected, setSelected] = useState<number | null>(1);
+  const [selected, setSelected] = useState<number | null>(null);
   const [channelFilter, setChannelFilter] = useState<"all" | "WhatsApp" | "Chat">("all");
+  const [demo, setDemo] = useState(false);
+  useEffect(() => { setDemo(isDemo()); }, []);
 
-  const filtered = channelFilter === "all" ? conversations : conversations.filter((c) => c.channel === channelFilter);
-  const active = conversations.find((c) => c.id === selected);
+  const data = demo ? conversations : [];
+  const filtered = channelFilter === "all" ? data : data.filter((c) => c.channel === channelFilter);
+  const active = data.find((c) => c.id === selected);
 
   return (
     <div className="max-w-[1400px] mx-auto">
