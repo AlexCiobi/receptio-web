@@ -489,7 +489,7 @@ function BottomCTA() {
 ───────────────────────────────────────────── */
 export default function ServiceAutoPage() {
   return (
-    <PageShell teardown business={VERTICALS["service-auto"].business} script={[...VERTICALS["service-auto"].script]}>
+    <PageShell teardown rail business={VERTICALS["service-auto"].business} script={[...VERTICALS["service-auto"].script]}>
       <Hero />
       <Problems />
       <Solution />

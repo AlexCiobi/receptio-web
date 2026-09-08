@@ -91,18 +91,26 @@ export function CameraModule() {
       </RoundedBox>
 
       <group position={[0, 0, 0.05]}>
-        <Lens x={-0.21} y={0.21} r={0.17} />
-        <Lens x={0.21} y={0.21} r={0.17} />
-        <Lens x={-0.21} y={-0.21} r={0.17} />
+        {/* Triangular cluster: two on the left edge, one bottom-right, with
+            the flash and LiDAR filling the fourth corner. */}
+        <Lens x={-0.22} y={0.22} r={0.185} />
+        <Lens x={-0.22} y={-0.22} r={0.185} />
+        <Lens x={0.22} y={-0.22} r={0.185} />
 
-        {/* flash + LiDAR-ish sensor */}
-        <mesh position={[0.21, -0.21, 0.03]}>
-          <circleGeometry args={[0.075, 20]} />
+        {/* flash */}
+        <mesh position={[0.24, 0.26, 0.03]}>
+          <circleGeometry args={[0.062, 20]} />
           <meshBasicMaterial color="#fff6d5" />
         </mesh>
-        <mesh position={[0.21, -0.21, 0.032]}>
-          <ringGeometry args={[0.075, 0.095, 24]} />
+        <mesh position={[0.24, 0.26, 0.032]}>
+          <ringGeometry args={[0.062, 0.082, 24]} />
           <meshStandardMaterial color={DARK_ALU} metalness={0.9} roughness={0.3} />
+        </mesh>
+
+        {/* LiDAR */}
+        <mesh position={[0.24, 0.06, 0.03]}>
+          <circleGeometry args={[0.045, 18]} />
+          <meshBasicMaterial color="#141024" />
         </mesh>
       </group>
 
@@ -299,23 +307,23 @@ export function MidFrame() {
       {([[-1.0, 0], [1.0, 0]] as const).map(([x, y]) => (
         <RoundedBox
           key={x}
-          args={[0.08, 4.2, 0.34]}
-          radius={0.03}
+          args={[0.085, 4.2, 0.34]}
+          radius={0.018}
           smoothness={4}
           position={[x, y, 0]}
         >
-          <meshStandardMaterial color={ALU} metalness={1} roughness={0.18} />
+          <meshStandardMaterial color={ALU} metalness={1} roughness={0.11} />
         </RoundedBox>
       ))}
       {([[0, 2.06], [0, -2.06]] as const).map(([x, y]) => (
         <RoundedBox
           key={y}
-          args={[2.0, 0.08, 0.34]}
-          radius={0.03}
+          args={[2.0, 0.085, 0.34]}
+          radius={0.018}
           smoothness={4}
           position={[x, y, 0]}
         >
-          <meshStandardMaterial color={ALU} metalness={1} roughness={0.18} />
+          <meshStandardMaterial color={ALU} metalness={1} roughness={0.11} />
         </RoundedBox>
       ))}
 
@@ -327,16 +335,22 @@ export function MidFrame() {
         </mesh>
       ))}
 
-      {/* volume + power buttons */}
-      {[0.95, 0.62].map((y) => (
+      {/* volume pair, left side */}
+      {[1.05, 0.72].map((y) => (
         <mesh key={y} position={[-1.05, y, 0]}>
-          <boxGeometry args={[0.05, 0.24, 0.14]} />
-          <meshStandardMaterial color={ALU} metalness={1} roughness={0.2} />
+          <boxGeometry args={[0.05, 0.26, 0.15]} />
+          <meshStandardMaterial color={ALU} metalness={1} roughness={0.12} />
         </mesh>
       ))}
-      <mesh position={[1.05, 0.85, 0]}>
-        <boxGeometry args={[0.05, 0.44, 0.14]} />
-        <meshStandardMaterial color={ALU} metalness={1} roughness={0.2} />
+      {/* Action button: the short one above the volume pair */}
+      <mesh position={[-1.05, 1.45, 0]}>
+        <boxGeometry args={[0.05, 0.16, 0.15]} />
+        <meshStandardMaterial color={ALU} metalness={1} roughness={0.12} />
+      </mesh>
+      {/* side button, right */}
+      <mesh position={[1.05, 0.95, 0]}>
+        <boxGeometry args={[0.05, 0.5, 0.15]} />
+        <meshStandardMaterial color={ALU} metalness={1} roughness={0.12} />
       </mesh>
 
       {/* USB-C cutout */}

@@ -18,7 +18,7 @@ export default function HeroStage({
   const config = VERTICALS[vertical];
 
   return (
-    <section className="relative flex min-h-[92vh] items-center pt-28">
+    <section className="relative flex min-h-[92vh] min-h-[92dvh] items-center pt-28">
       <div className="mx-auto w-full max-w-[1200px] px-6 md:px-12">
         <div className="max-w-[54%] min-w-[320px] max-lg:max-w-full">
           <p className="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[rgba(6,2,18,0.5)] px-3.5 py-1.5 text-[13px] text-[var(--text-dim)] backdrop-blur-sm">

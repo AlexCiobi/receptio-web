@@ -18,9 +18,13 @@
   --surface-hover: rgba(124,58,237,0.04);
   --border: rgba(167,139,250,0.07);
   --border-hover: rgba(167,139,250,0.18);
-  --text: #ffffff;
-  --text-dim: rgba(255,255,255,0.5);
-  --text-xdim: rgba(255,255,255,0.22);
+  /* Text is tinted toward the brand hue rather than being flat white alpha.
+     Neutral greys go muddy on this violet-black ground; the logo reads crisp
+     because it is solid, so the body copy is given the same family of tones
+     instead of being washed out at 50% opacity. */
+  --text: #F6F3FF;
+  --text-dim: #B4ACCB;
+  --text-xdim: #7E769A;
   --ease: cubic-bezier(0.16,1,0.3,1);
 }
 
@@ -257,4 +261,38 @@ body {
   );
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
+}
+
+
+/* ====== SAFARI / iOS ======
+   Fixes that only show up on WebKit. */
+
+/* iOS Safari paints a fixed element behind the address bar during rubber-band
+   scroll; anchoring the canvas layer to the small viewport stops it detaching. */
+@supports (height: 100dvh) {
+  .teardown-layer { height: 100dvh; }
+}
+
+/* Safari needs the prefix, and without it the pill/CTA backdrops render as
+   flat blocks instead of frosted glass. */
+.backdrop-blur-sm,
+.backdrop-blur {
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* WebKit renders large light-on-dark type noticeably heavier than Blink.
+   Smoothing brings the two back in line so the wordmark and the headline
+   match across browsers. */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* iOS momentum scrolling can leave the fixed WebGL layer a frame behind;
+   promoting it to its own layer keeps it locked to the viewport. */
+.teardown-layer {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: opacity;
 }

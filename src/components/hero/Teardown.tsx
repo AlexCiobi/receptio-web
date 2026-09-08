@@ -63,11 +63,13 @@ function Part({ rest, out, spin = [0, 0, 0], delay = 0, spread, children }: Part
 export default function Teardown({
   progress,
   reduced,
+  wide,
   business,
   script,
 }: {
   progress: number;
   reduced: boolean;
+  wide: boolean;
   business?: string;
   script?: Line[];
 }) {
@@ -89,11 +91,12 @@ export default function Teardown({
   useFrame((state) => {
     screen.draw(state.clock.elapsedTime, 0.4 + spread * 0.6);
 
-    // Park the device in the right-hand third, clear of the copy. Derived from
-    // the actual visible width so it holds at any viewport.
+    // Wide: park the device in the right-hand third, clear of the copy,
+    // derived from the actual visible width so it holds at any viewport.
+    // Narrow: centred, because the copy spans the full width anyway.
     const { camera, viewport } = state;
     const half = viewport.getCurrentViewport(camera, [0, 0, 0]).width / 2;
-    const shift = Math.min(3.3, half * 0.46) + spread * 0.5;
+    const shift = wide ? Math.min(3.3, half * 0.46) + spread * 0.5 : 0;
     screenMat.current?.color.setScalar(screenOn * (1 - spread * 0.25));
 
     if (!root.current) return;
@@ -103,13 +106,17 @@ export default function Teardown({
 
     root.current.position.x += (shift - root.current.position.x) * 0.1;
 
+    // On a phone the device sits behind the copy, so drop it below the
+    // headline rather than letting it sit right under the biggest type.
+    const drop = wide ? 0 : -1.15;
+
     if (!reduced) {
       const time = state.clock.elapsedTime;
       root.current.rotation.y += Math.sin(time * 0.35) * 0.05;
       root.current.rotation.z = Math.sin(time * 0.27) * 0.02;
-      root.current.position.y = Math.sin(time * 0.5) * 0.05;
+      root.current.position.y = drop + Math.sin(time * 0.5) * 0.05;
     } else {
-      root.current.position.y = 0;
+      root.current.position.y = drop;
     }
   });
 

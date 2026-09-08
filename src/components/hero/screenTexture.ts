@@ -54,33 +54,47 @@ export function createScreenTexture(
     ctx.fillStyle = "#0a0518";
     ctx.fillRect(0, 0, W, H);
 
+    // Dynamic Island — the single clearest "this is an iPhone" cue.
+    ctx.fillStyle = "#000000";
+    roundRect(W / 2 - 62, 26, 124, 36, 18);
+    ctx.fill();
+    // camera dot inside it
+    ctx.fillStyle = "#101828";
+    ctx.beginPath();
+    ctx.arc(W / 2 + 40, 44, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#1e2a44";
+    ctx.beginPath();
+    ctx.arc(W / 2 + 40, 44, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
     // Header
     ctx.fillStyle = "#7C3AED";
     ctx.beginPath();
-    ctx.arc(58, 96, 26, 0, Math.PI * 2);
+    ctx.arc(58, 132, 26, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "#ffffff";
     ctx.font = "600 25px system-ui, sans-serif";
-    ctx.fillText("R", 49, 105);
+    ctx.fillText("R", 49, 141);
 
     ctx.font = "600 27px system-ui, sans-serif";
-    ctx.fillText("Recepta AI", 100, 90);
+    ctx.fillText("Recepta AI", 100, 126);
 
     ctx.fillStyle = "#22c55e";
     ctx.beginPath();
-    ctx.arc(108, 114, 5, 0, Math.PI * 2);
+    ctx.arc(108, 150, 5, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,0.55)";
     ctx.font = "400 20px system-ui, sans-serif";
-    ctx.fillText("Apel activ", 122, 121);
+    ctx.fillText("Apel activ", 122, 157);
 
     ctx.fillStyle = "rgba(255,255,255,0.35)";
     ctx.font = "400 20px ui-monospace, monospace";
-    ctx.fillText("00:09", 400, 100);
+    ctx.fillText("00:09", 400, 136);
 
     // Waveform
     const cx = W / 2;
-    const cy = 210;
+    const cy = 246;
     const bars = 26;
     for (let i = 0; i < bars; i++) {
       const wave =
@@ -96,12 +110,12 @@ export function createScreenTexture(
     ctx.strokeStyle = "rgba(255,255,255,0.08)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(36, 268);
-    ctx.lineTo(W - 36, 268);
+    ctx.moveTo(36, 304);
+    ctx.lineTo(W - 36, 304);
     ctx.stroke();
 
     // Transcript
-    let y = 312;
+    let y = 344;
     ctx.font = "400 21px system-ui, sans-serif";
     for (const b of bubbles) {
       const isAi = b.side === "ai";
@@ -127,6 +141,11 @@ export function createScreenTexture(
 
       y += bh + 18;
     }
+
+    // home indicator
+    ctx.fillStyle = "rgba(255,255,255,0.55)";
+    roundRect(W / 2 - 70, H - 26, 140, 6, 3);
+    ctx.fill();
 
     texture.needsUpdate = true;
   }

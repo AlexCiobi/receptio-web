@@ -35,21 +35,29 @@ function usePageProgress() {
 }
 
 /**
- * Only run the WebGL layer where there is room beside the copy.
+ * Layout mode.
  *
- * On a phone the device would sit centred behind the text, and a full 3D scene
- * is the wrong thing to spend a mobile battery on for a background.
+ * `wide` has room for the device beside the copy; on a phone it sits centred
+ * behind the text instead, quieter and cheaper to draw.
  */
-function useHasRoom() {
-  const [ok, setOk] = useState(false);
+function useWide() {
+  const [wide, setWide] = useState<boolean | null>(null);
+
   useEffect(() => {
     const query = window.matchMedia("(min-width: 1024px)");
-    setOk(query.matches);
-    const onChange = (e: MediaQueryListEvent) => setOk(e.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    setWide(query.matches);
+
+    const onChange = (e: MediaQueryListEvent) => setWide(e.matches);
+    // Safari < 14 only has the deprecated listener API.
+    if (query.addEventListener) {
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    }
+    query.addListener(onChange);
+    return () => query.removeListener(onChange);
   }, []);
-  return ok;
+
+  return wide;
 }
 
 function usePrefersReducedMotion() {
@@ -58,8 +66,12 @@ function usePrefersReducedMotion() {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReduced(query.matches);
     const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    if (query.addEventListener) {
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    }
+    query.addListener(onChange);
+    return () => query.removeListener(onChange);
   }, []);
   return reduced;
 }
@@ -71,7 +83,15 @@ function usePrefersReducedMotion() {
  * to centre while it comes apart, then settles back. Moving the camera rather
  * than the object keeps the parts' own motion readable.
  */
-function Rig({ progress, reduced }: { progress: number; reduced: boolean }) {
+function Rig({
+  progress,
+  reduced,
+  wide,
+}: {
+  progress: number;
+  reduced: boolean;
+  wide: boolean;
+}) {
   const target = useRef(new THREE.Vector3(1.6, 0, 10));
 
   useFrame(({ camera, pointer }) => {
@@ -87,11 +107,20 @@ function Rig({ progress, reduced }: { progress: number; reduced: boolean }) {
     // Camera stays on axis and only dollies; the device is translated
     // sideways instead, which keeps the perspective square rather than
     // skewing the whole object to get it out of the copy's way.
-    target.current.set(0, THREE.MathUtils.lerp(0, 0.25, spread), THREE.MathUtils.lerp(11.4, 16.8, spread));
+    // Phones view the device head-on and further back, since it sits behind
+    // the copy rather than beside it.
+    target.current.set(
+      0,
+      THREE.MathUtils.lerp(0, 0.25, spread),
+      wide
+        ? THREE.MathUtils.lerp(11.4, 16.8, spread)
+        : THREE.MathUtils.lerp(13.5, 19.5, spread),
+    );
 
-    // A little parallax on pointer, damped so it never feels twitchy.
-    const px = reduced ? 0 : pointer.x * 0.5;
-    const py = reduced ? 0 : pointer.y * 0.3;
+    // Pointer parallax on desktop only; on touch there is no hover position
+    // and the value would just stick wherever the last tap landed.
+    const px = reduced || !wide ? 0 : pointer.x * 0.5;
+    const py = reduced || !wide ? 0 : pointer.y * 0.3;
 
     camera.position.x += (target.current.x + px - camera.position.x) * 0.06;
     camera.position.y += (target.current.y + py - camera.position.y) * 0.06;
@@ -103,12 +132,15 @@ function Rig({ progress, reduced }: { progress: number; reduced: boolean }) {
 }
 
 /** How present the device is at a given scroll position. */
-function veil(p: number) {
-  if (p > 0.93) return Math.max(0, (1 - p) / 0.07);
+function veil(p: number, wide: boolean) {
+  const peak = wide ? 1 : 0.36;
+  const floor = wide ? 0.34 : 0.16;
+  if (p > 0.93) return Math.max(0, ((1 - p) / 0.07) * peak);
   // Full presence over the hero, then stepped back so the body copy always
-  // wins: the teardown is atmosphere down here, not the subject.
-  if (p > 0.16) return THREE.MathUtils.clamp(1 - (p - 0.16) * 1.5, 0.34, 1);
-  return 1;
+  // wins: the teardown is atmosphere down here, not the subject. On a phone it
+  // sits behind the text, so it starts quieter and recedes further.
+  if (p > 0.16) return THREE.MathUtils.clamp(peak - (p - 0.16) * 1.5, floor, peak);
+  return peak;
 }
 
 export default function TeardownStage({
@@ -120,27 +152,29 @@ export default function TeardownStage({
 }) {
   const progress = usePageProgress();
   const reduced = usePrefersReducedMotion();
-  const hasRoom = useHasRoom();
+  const wide = useWide();
 
-  if (!hasRoom) return null;
+  // Wait for the media query before mounting, so a phone never briefly builds
+  // the desktop-weight scene.
+  if (wide === null) return null;
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-[2]"
+      className="teardown-layer pointer-events-none fixed inset-0 z-[2]"
       aria-hidden
       style={{
         // Full presence at the top and through the teardown, then receding so
         // the dense lower half of the page stays readable.
-        opacity: veil(progress),
+        opacity: veil(progress, wide),
         transition: "opacity 220ms linear",
       }}
     >
       <Canvas
-        dpr={[1, 1.6]}
-        camera={{ position: [0, 0, 11.4], fov: 30 }}
+        dpr={wide ? [1, 1.6] : [1, 1.25]}
+        camera={{ position: [0, 0, wide ? 11.4 : 13.5], fov: 30 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
-        <Rig progress={progress} reduced={reduced} />
+        <Rig progress={progress} reduced={reduced} wide={wide} />
 
         <ambientLight intensity={0.55} />
         <directionalLight position={[6, 8, 10]} intensity={2.4} color="#e8dcff" />
@@ -151,6 +185,7 @@ export default function TeardownStage({
         <Teardown
           progress={progress}
           reduced={reduced}
+          wide={wide}
           business={business}
           script={script}
         />
