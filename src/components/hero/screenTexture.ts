@@ -7,7 +7,12 @@ import * as THREE from "three";
  * Returns a texture plus a `draw(time, level)` you can call each frame; the
  * waveform is animated, everything else is static.
  */
-export function createScreenTexture() {
+export type Line = { side: "ai" | "user"; text: string; text2?: string };
+
+export function createScreenTexture(
+  business = "Clinica DentPlus",
+  script?: Line[],
+) {
   const W = 512;
   const H = 1024;
 
@@ -20,13 +25,13 @@ export function createScreenTexture() {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
 
-  const bubbles = [
-    { side: "ai", text: "Bună ziua, ați sunat la", text2: "Clinica DentPlus." },
+  const bubbles: Line[] = script ?? [
+    { side: "ai", text: "Bună ziua, ați sunat la", text2: business + "." },
     { side: "user", text: "Aș vrea o programare", text2: "pentru o consultație." },
     { side: "ai", text: "Am liber marți la 10:00", text2: "sau joi la 14:30." },
-    { side: "user", text: "Marți la 10 e perfect.", text2: "" },
+    { side: "user", text: "Marți la 10 e perfect." },
     { side: "ai", text: "V-am programat marți,", text2: "ora 10:00. Trimit SMS." },
-  ] as const;
+  ];
 
   function roundRect(
     x: number,

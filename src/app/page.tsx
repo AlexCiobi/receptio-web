@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
+import CallFlowVideo from "@/components/CallFlowVideo";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import StatsSection from "./StatsSection";
 import FAQSection from "./FAQSection";
@@ -923,6 +924,7 @@ export default function HomePage() {
       <Hero />
       <StatsSection />
       <ProblemSection />
+      <CallFlowVideo />
       <HowItWorks />
       <Benefits />
       <Industries />

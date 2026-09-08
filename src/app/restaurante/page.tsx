@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import HeroStage from "@/components/hero/HeroStage";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
@@ -10,91 +11,10 @@ export const metadata: Metadata = {
 };
 
 /* ─────────────────────────────────────────────
-   HERO
+   HERO — scroll-driven exploded phone, per vertical
 ───────────────────────────────────────────── */
 function Hero() {
-  return (
-    <section className="pt-36 pb-20">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <RevealOnScroll className="flex flex-col items-center text-center gap-6 max-w-[760px] mx-auto">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
-            style={{
-              background: "rgba(234,179,8,0.08)",
-              border: "1px solid rgba(234,179,8,0.2)",
-              color: "#fde047",
-            }}
-          >
-            <span
-              className="w-2 h-2 rounded-full"
-              style={{
-                background: "#facc15",
-                animation: "pulseG 2s ease-in-out infinite",
-              }}
-            />
-            Recepționer AI pentru Restaurante
-          </div>
-
-          <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white">
-            Rezervări non-stop.{" "}
-            <span
-              className="inline-block bg-clip-text text-transparent"
-              style={{
-                backgroundImage:
-                  "linear-gradient(135deg, var(--brand-light) 0%, #c084fc 50%, var(--brand) 100%)",
-                backgroundSize: "200% 200%",
-                animation: "gradText 5s ease infinite",
-              }}
-            >
-              Telefon niciodată ocupat.
-            </span>
-          </h1>
-
-          <p
-            className="text-lg leading-relaxed max-w-[560px]"
-            style={{ color: "var(--text-dim)" }}
-          >
-            Recepționerul preia rezervările la masă și întrebările despre meniu 24 de ore pe zi.
-            inclusiv în orele de vârf când personalul e ocupat. Fără client refuzat, fără
-            oportunitate pierdută.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
-            <Link
-              href="/demo"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1"
-              style={{
-                background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                boxShadow: "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
-              }}
-            >
-              Programează un demo
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M3 8h10M9 4l4 4-4 4"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
-            <Link
-              href="/preturi"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
-              style={{
-                border: "1px solid var(--border-hover)",
-                color: "var(--text-dim)",
-                background: "var(--surface)",
-              }}
-            >
-              Vezi prețuri
-            </Link>
-          </div>
-        </RevealOnScroll>
-      </div>
-    </section>
-  );
+  return <HeroStage vertical="restaurante" />;
 }
 
 /* ─────────────────────────────────────────────

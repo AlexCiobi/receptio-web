@@ -5,7 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
-import { createScreenTexture } from "./screenTexture";
+import { createScreenTexture, type Line } from "./screenTexture";
 
 const INK = "#060212";
 const CHASSIS = "#2a2438";
@@ -93,12 +93,19 @@ function VoiceCore({ reveal }: { reveal: number }) {
 export default function ExplodedPhone({
   progress,
   reduced,
+  business,
+  script,
 }: {
   progress: number;
   reduced: boolean;
+  business?: string;
+  script?: Line[];
 }) {
   const root = useRef<THREE.Group>(null);
-  const screen = useMemo(() => createScreenTexture(), []);
+  const screen = useMemo(
+    () => createScreenTexture(business, script),
+    [business, script],
+  );
   const screenMat = useRef<THREE.MeshBasicMaterial>(null);
   useEffect(() => screen.dispose, [screen]);
 

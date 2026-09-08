@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import ExplodedPhone from "./ExplodedPhone";
+import type { Line } from "./screenTexture";
 
 /** Dolly back as the phone opens, so the layers never overrun the camera. */
 function Dolly({ progress, reduced }: { progress: number; reduced: boolean }) {
@@ -27,9 +28,13 @@ function Dolly({ progress, reduced }: { progress: number; reduced: boolean }) {
 export default function PhoneScene({
   progress,
   reduced,
+  business,
+  script,
 }: {
   progress: number;
   reduced: boolean;
+  business?: string;
+  script?: Line[];
 }) {
   return (
     <Canvas
@@ -49,7 +54,12 @@ export default function PhoneScene({
           the front glass as it travels toward the camera. */}
       <pointLight position={[0, 0.4, -2.2]} intensity={9} color="#7C3AED" distance={9} />
 
-      <ExplodedPhone progress={progress} reduced={reduced} />
+      <ExplodedPhone
+        progress={progress}
+        reduced={reduced}
+        business={business}
+        script={script}
+      />
     </Canvas>
   );
 }
