@@ -24,8 +24,8 @@ export default function TermeniPage() {
 
             <div>
               <p className="text-base leading-relaxed">
-                Prezentii Termeni și Condiții guvernează accesul și utilizarea platformei Receptio, disponibilă
-                la adresa receptio.ro, oferită de Receptio SRL, cu sediul în România. Prin accesarea sau utilizarea
+                Prezentii Termeni și Condiții guvernează accesul și utilizarea platformei Recepta, disponibilă
+                la adresa recepta.ro, oferită de Recepta SRL, cu sediul în România. Prin accesarea sau utilizarea
                 Serviciului, ești de acord cu acești termeni în integralitatea lor. Dacă nu ești de acord, te
                 rugăm să nu utilizezi Serviciul.
               </p>
@@ -36,11 +36,11 @@ export default function TermeniPage() {
                 1. Definiții
               </h2>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed">
-                <li><strong className="text-white">&ldquo;Serviciul&rdquo;</strong>: platforma software Receptio, inclusiv agentul vocal AI, modulul WhatsApp, chat-ul pe site și orice alte module disponibile.</li>
+                <li><strong className="text-white">&ldquo;Serviciul&rdquo;</strong>: platforma software Recepta, inclusiv agentul vocal AI, modulul WhatsApp, chat-ul pe site și orice alte module disponibile.</li>
                 <li><strong className="text-white">&ldquo;Utilizatorul&rdquo; / &ldquo;Clientul&rdquo;</strong>: orice persoana fizica sau juridica care creeaza un cont și utilizeaza Serviciul.</li>
-                <li><strong className="text-white">&ldquo;Receptio SRL&rdquo;</strong>: societatea comerciala care oferă Serviciul, denumita în continuare &ldquo;noi&rdquo; sau &ldquo;Receptio&rdquo;.</li>
+                <li><strong className="text-white">&ldquo;Recepta SRL&rdquo;</strong>: societatea comerciala care oferă Serviciul, denumita în continuare &ldquo;noi&rdquo; sau &ldquo;Recepta&rdquo;.</li>
                 <li><strong className="text-white">&ldquo;Conținut&rdquo;</strong>: orice date, texte, informații sau configurații introduse de Utilizator în platformă.</li>
-                <li><strong className="text-white">&ldquo;Apel&rdquo;</strong>: o convorbire telefonică preluata de agentul vocal Receptio în numele Utilizatorului.</li>
+                <li><strong className="text-white">&ldquo;Apel&rdquo;</strong>: o convorbire telefonică preluata de agentul vocal Recepta în numele Utilizatorului.</li>
               </ul>
             </div>
 
@@ -49,7 +49,7 @@ export default function TermeniPage() {
                 2. Serviciul
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                Receptio furnizează un serviciu de recepționist virtual bazat pe inteligența artificială, care
+                Recepta furnizează un serviciu de recepționist virtual bazat pe inteligența artificială, care
                 preia apeluri telefonice, gestionează programări și interacționează cu clienții finali în numele
                 Utilizatorului. Serviciul este disponibil conform planului ales și este supus limitărilor tehnice
                 descrise în documentația platformei.
@@ -90,7 +90,7 @@ export default function TermeniPage() {
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
                 <li>Plata se efectuează prin card bancar sau transfer bancar, conform opțiunii alese la înregistrare.</li>
                 <li>În caz de neplată, Serviciul poate fi suspendat după o notificare de 5 zile lucrătoare.</li>
-                <li>Receptio poate oferi, la discreția sa, o sesiune demo gratuită pentru prezentarea Serviciului. Aceasta nu constituie un abonament activ și nu implică obligații de plata.</li>
+                <li>Recepta poate oferi, la discreția sa, o sesiune demo gratuită pentru prezentarea Serviciului. Aceasta nu constituie un abonament activ și nu implică obligații de plata.</li>
                 <li>Nu oferim rambursări pentru perioadele de facturare deja consumate, cu excepția cazurilor de eroare tehnică dovedită din partea noastră.</li>
               </ul>
             </div>
@@ -100,8 +100,8 @@ export default function TermeniPage() {
                 5. Proprietate intelectuală
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                Platforma Receptio, inclusiv codul sursă, designul, algoritmii, brandingul și documentația, sunt
-                proprietatea exclusivă a Receptio SRL și sunt protejate de legislația românească și europeană
+                Platforma Recepta, inclusiv codul sursă, designul, algoritmii, brandingul și documentația, sunt
+                proprietatea exclusivă a Recepta SRL și sunt protejate de legislația românească și europeană
                 privind drepturile de autor și proprietatea intelectuală.
               </p>
               <p className="text-sm leading-relaxed">
@@ -118,7 +118,7 @@ export default function TermeniPage() {
               </h2>
               <p className="text-sm leading-relaxed mb-3">
                 Serviciul este furnizat &ldquo;ca atare&rdquo;, fără garanții de orice fel, exprese sau implicite, în
-                limitele permise de legea aplicabilă. Receptio SRL nu garantează funcționarea neîntreruptă a
+                limitele permise de legea aplicabilă. Recepta SRL nu garantează funcționarea neîntreruptă a
                 Serviciului și nu își asumă răspunderea pentru:
               </p>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
@@ -127,7 +127,7 @@ export default function TermeniPage() {
                 <li>Întreruperi cauzate de furnizori terți (rețele de telefonie, furnizori cloud, operatori de internet).</li>
               </ul>
               <p className="text-sm leading-relaxed mt-3">
-                Răspunderea totală a Receptio SRL față de orice Utilizator nu va depăși suma plătită de acesta
+                Răspunderea totală a Recepta SRL față de orice Utilizator nu va depăși suma plătită de acesta
                 în ultimele 3 luni calendaristice.
               </p>
             </div>
@@ -142,7 +142,7 @@ export default function TermeniPage() {
                 stocate timp de 30 de zile după reziliere, după care sunt șterse definitiv.
               </p>
               <p className="text-sm leading-relaxed">
-                Receptio SRL își rezervă dreptul de a rezilia imediat accesul oricărui Utilizator care încalcă
+                Recepta SRL își rezervă dreptul de a rezilia imediat accesul oricărui Utilizator care încalcă
                 prezentii termeni, utilizează Serviciul în scopuri ilegale sau prejudiciază alți utilizatori ori
                 terți.
               </p>
@@ -181,11 +181,11 @@ export default function TermeniPage() {
             >
               Pentru întrebări legate de acești termeni, ne poți contacta la{" "}
               <a
-                href="mailto:contact@receptio.ro"
+                href="mailto:contact@recepta.ro"
                 className="transition-colors hover:text-white"
                 style={{ color: "var(--brand-light)" }}
               >
-                contact@receptio.ro
+                contact@recepta.ro
               </a>
               .
             </div>

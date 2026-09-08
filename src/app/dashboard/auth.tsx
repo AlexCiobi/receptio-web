@@ -20,7 +20,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("receptio_user");
+    const stored = localStorage.getItem("recepta_user");
     if (stored) setUser(stored);
     setReady(true);
   }, []);
@@ -28,7 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = (username: string, password: string) => {
     if (ACCOUNTS[username] && ACCOUNTS[username] === password) {
       setUser(username);
-      localStorage.setItem("receptio_user", username);
+      localStorage.setItem("recepta_user", username);
       return true;
     }
     return false;
@@ -36,7 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("receptio_user");
+    localStorage.removeItem("recepta_user");
   };
 
   if (!ready) return null;

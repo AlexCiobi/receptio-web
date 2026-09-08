@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
-import PhoneMockup from "@/components/PhoneMockup";
+import HeroStage from "@/components/hero/HeroStage";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import StatsSection from "./StatsSection";
 import FAQSection from "./FAQSection";
 
 export const metadata: Metadata = {
-  title: "Receptio | Recepționerul AI care răspunde non-stop",
+  title: "Recepta | Recepționerul AI care răspunde non-stop",
   description:
     "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.",
 };
@@ -33,92 +33,10 @@ function CheckIcon({ size = 14 }: { size?: number }) {
 }
 
 /* ─────────────────────────────────────────────
-   HERO
+   HERO — scroll-driven exploded phone
 ───────────────────────────────────────────── */
 function Hero() {
-  return (
-    <section className="pt-32 pb-16 md:pt-40 md:pb-24">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-8 items-center">
-          {/* Left */}
-          <RevealOnScroll>
-            <div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6"
-              style={{
-                background: "rgba(124,58,237,0.08)",
-                border: "1px solid rgba(124,58,237,0.18)",
-                color: "var(--brand-light)",
-              }}
-            >
-              <span
-                className="w-2 h-2 rounded-full bg-[var(--emerald)]"
-                style={{ animation: "pulseG 2s ease-in-out infinite" }}
-              />
-              Activ non-stop în România
-            </div>
-
-            <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-[1.08] tracking-tight text-white mb-6">
-              Recepționerul AI care{" "}
-              <span
-                className="inline-block bg-clip-text text-transparent"
-                style={{
-                  backgroundImage: "linear-gradient(135deg, var(--brand-light) 0%, #c084fc 50%, var(--brand) 100%)",
-                  backgroundSize: "200% 200%",
-                  animation: "gradText 5s ease infinite",
-                }}
-              >
-                răspunde non-stop
-              </span>
-            </h1>
-
-            <p className="text-lg leading-relaxed max-w-[480px] mb-8" style={{ color: "var(--text-dim)" }}>
-              Programări, întrebări, apeluri, preluate automat, 24/7, în română și engleză.
-              Niciun apel pierdut, niciun client neservit.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/demo"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                  boxShadow: "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
-                }}
-              >
-                Solicită un demo
-                <ArrowRight />
-              </Link>
-              <Link
-                href="/preturi"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  border: "1px solid var(--border-hover)",
-                  color: "var(--text-dim)",
-                  background: "var(--surface)",
-                }}
-              >
-                Vezi prețuri
-              </Link>
-            </div>
-
-            <div className="flex items-center gap-6 mt-8 text-sm" style={{ color: "var(--text-xdim)" }}>
-              <span className="flex items-center gap-1.5">
-                <CheckIcon /> Setup în 48h
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckIcon /> Anulezi oricând
-              </span>
-            </div>
-          </RevealOnScroll>
-
-          {/* Right — Phone Mockup */}
-          <RevealOnScroll className="flex justify-center md:justify-end">
-            <PhoneMockup />
-          </RevealOnScroll>
-        </div>
-      </div>
-    </section>
-  );
+  return <HeroStage />;
 }
 
 /* ─────────────────────────────────────────────

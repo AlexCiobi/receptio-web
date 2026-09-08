@@ -1,12 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "./Logo";
 
 export default function Footer() {
   return (
     <footer className="relative z-2 max-w-[1200px] mx-auto px-6 md:px-12 pb-12">
       <div className="pt-12 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div className="max-w-[260px]">
-          <Image src="/logo.png" alt="Receptio" width={120} height={36} className="h-8 w-auto mb-4 opacity-40" />
+          <Logo height={32} className="text-white mb-4" muted />
           <p className="text-[13px] text-[var(--text-xdim)] leading-relaxed">
             Recepționerul AI care răspunde non-stop. Construit în România, pentru afaceri din România.
           </p>
@@ -43,7 +43,7 @@ export default function Footer() {
       </div>
 
       <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p className="text-[12px] text-[var(--text-xdim)]">&copy; 2026 Receptio. Toate drepturile rezervate.</p>
+        <p className="text-[12px] text-[var(--text-xdim)]">&copy; 2026 Recepta. Toate drepturile rezervate.</p>
         <div className="flex gap-5">
           <Link href="/termeni" className="text-[12px] text-[var(--text-xdim)] hover:text-[var(--brand-light)] transition">Termeni</Link>
           <Link href="/confidențialitate" className="text-[12px] text-[var(--text-xdim)] hover:text-[var(--brand-light)] transition">Confidențialitate</Link>

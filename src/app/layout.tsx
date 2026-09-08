@@ -4,23 +4,46 @@ import "./globals.css";
 
 const heading = Bricolage_Grotesque({
   variable: "--font-bricolage",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
 const body = DM_Sans({
   variable: "--font-dm-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const SITE_URL = "https://recepta.ro";
+const TITLE = "Recepta | Recepționerul AI care răspunde non-stop";
+const DESCRIPTION =
+  "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Receptio | Recepționerul AI care răspunde non-stop",
-    template: "%s | Receptio",
+    default: TITLE,
+    template: "%s | Recepta",
   },
-  description:
-    "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.",
+  description: DESCRIPTION,
+  applicationName: "Recepta",
+  openGraph: {
+    type: "website",
+    locale: "ro_RO",
+    siteName: "Recepta",
+    url: SITE_URL,
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

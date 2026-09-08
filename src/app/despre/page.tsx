@@ -74,7 +74,7 @@ export default function DesprePage() {
                 Fiecare afacere merită un recepționer care nu doarme.
               </h1>
               <p className="text-lg leading-relaxed" style={{ color: "var(--text-dim)" }}>
-                Receptio s-a născut dintr-o observație clară: prea mulți antreprenori români pierd clienți
+                Recepta s-a născut dintr-o observație clară: prea mulți antreprenori români pierd clienți
                 din cauza unui telefon nepreluat. Am construit soluția care rezolvă această situație, complet automat,
                 în română și engleză, non-stop.
               </p>
@@ -154,7 +154,7 @@ export default function DesprePage() {
                     }}
                   >
                     <p className="text-sm font-semibold text-white mb-0.5">Alexandru Ciobanu</p>
-                    <p className="text-xs" style={{ color: "var(--text-xdim)" }}>Fondator, Receptio</p>
+                    <p className="text-xs" style={{ color: "var(--text-xdim)" }}>Fondator, Recepta</p>
                   </div>
                 </div>
               </div>
@@ -169,18 +169,18 @@ export default function DesprePage() {
                 </h2>
                 <div className="flex flex-col gap-4 text-base leading-relaxed" style={{ color: "var(--text-dim)" }}>
                   <p>
-                    Receptio a pornit de la o observație concretă: micro-întreprinderile românești:
+                    Recepta a pornit de la o observație concretă: micro-întreprinderile românești:
                     cabinetele dentare, salonele, restaurantele, service-urile auto, pierd zilnic clienți
                     pentru ca nu au pe cineva disponibil să preia fiecare apel. Un recepționer uman costa
                     între 3.500 și 5.000 RON pe lună și lucrează opt ore pe zi. Clienții sună și la 21:00.
                   </p>
                   <p>
-                    Misiunea Receptio este simplă: să aducă tehnologia AI la îndemâna oricărei afaceri mici,
+                    Misiunea Recepta este simplă: să aducă tehnologia AI la îndemâna oricărei afaceri mici,
                     la un preț accesibil și cu o experiență de utilizare cu adevărat simplă. Nu vrem să vindem
                     software complicat. Vrem să rezolvăm o problemă reală pentru oameni care au treabă de făcut.
                   </p>
                   <p>
-                    Construim Receptio din România, cu România în minte. Limbajul, nuanțele, felul în care
+                    Construim Recepta din România, cu România în minte. Limbajul, nuanțele, felul în care
                     vorbesc oamenii la telefon, toate contează. Nu e un produs generic tradus în română. E
                     făcut de la zero pentru piața locală.
                   </p>

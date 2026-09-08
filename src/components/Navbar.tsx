@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Logo from "./Logo";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -35,7 +35,7 @@ export default function Navbar() {
       }}
     >
       <Link href="/" className="flex items-center hover:scale-[1.02] transition-transform">
-        <Image src="/logo.png" alt="Receptio" width={140} height={40} className="h-9 w-auto" priority />
+        <Logo height={36} className="text-white" />
       </Link>
 
       {/* Desktop */}

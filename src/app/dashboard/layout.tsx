@@ -47,12 +47,74 @@ const nav = [
     ),
   },
   {
+    label: "Contacte",
+    href: "/dashboard/contacte",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="7" r="3.5" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M3 17.5c0-3.3 2.7-6 6-6h2c3.3 0 6 2.7 6 6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Rapoarte",
+    href: "/dashboard/rapoarte",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="3" y="10" width="3" height="7" rx="0.5" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="8.5" y="6" width="3" height="11" rx="0.5" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="14" y="3" width="3" height="14" rx="0.5" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+  {
+    label: "Automatizări",
+    href: "/dashboard/automatizari",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M11 2L4 11h5l-1 7 7-9h-5l1-7z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Integrări",
+    href: "/dashboard/integrari",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="6" cy="6" r="2.5" stroke="currentColor" strokeWidth="1.4" />
+        <circle cx="14" cy="6" r="2.5" stroke="currentColor" strokeWidth="1.4" />
+        <circle cx="10" cy="14" r="2.5" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M8 7.5l2 4.5M12 7.5l-2 4.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
     label: "Knowledge Base",
     href: "/dashboard/knowledge",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path d="M4 3h5l1 1 1-1h5v13h-5l-1 1-1-1H4V3z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
         <path d="M10 4v13" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    ),
+  },
+  {
+    label: "Notificări",
+    href: "/dashboard/notificari",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2a5 5 0 00-5 5v3l-1.5 2.5h13L15 10V7a5 5 0 00-5-5z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M8 15a2 2 0 004 0" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Facturare",
+    href: "/dashboard/facturare",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M10 6v8M7.5 8.5c0-1.1.9-2 2.5-2s2.5.9 2.5 2-.9 1.5-2.5 2-2.5.9-2.5 2 .9 2 2.5 2 2.5-.9 2.5-2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -95,7 +157,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                 R
               </div>
               <span className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
-                receptio
+                recepta
               </span>
             </Link>
           </div>
@@ -164,7 +226,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
               R
             </div>
             <span className="font-[family-name:var(--font-bricolage)] text-base font-bold text-white">
-              receptio
+              recepta
             </span>
           </Link>
           <div className="flex items-center gap-2">

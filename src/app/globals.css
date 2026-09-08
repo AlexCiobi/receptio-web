@@ -192,3 +192,44 @@ body {
   font-weight: 700; color: var(--brand-light); margin-bottom: 16px;
 }
 .sec-tag .td { width: 5px; height: 5px; border-radius: 50%; background: var(--brand-light); opacity: 0.6; }
+
+/* ====== HERO STAGE ====== */
+.stage-in {
+  animation: stageIn 520ms var(--ease) both;
+}
+@keyframes stageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.scroll-hint {
+  transform-origin: top;
+  animation: scrollHint 1.8s var(--ease) infinite;
+}
+@keyframes scrollHint {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.25; }
+  50%      { transform: scaleY(1);    opacity: 0.7; }
+}
+
+/* ====== REDUCED MOTION ======
+   The site had ~15 keyframe animations and no reduced-motion block at all.
+   Anything ambient and looping stops; anything that communicates a state
+   change keeps a short, non-looping transition. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .orb-1, .orb-2, .orb-3,
+  .geo-hex, .geo-ring, .geo-dots,
+  .float-icon, .scroll-hint,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .rv { opacity: 1 !important; transform: none !important; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

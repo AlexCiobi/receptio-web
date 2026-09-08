@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 const contactDetails = [
   {
     label: "Email",
-    value: "contact@receptio.ro",
-    href: "mailto:contact@receptio.ro",
+    value: "contact@recepta.ro",
+    href: "mailto:contact@recepta.ro",
     icon: (
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
         <rect x="2" y="4" width="14" height="10" rx="2" stroke="var(--brand-light)" strokeWidth="1.4" />

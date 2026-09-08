@@ -1,0 +1,132 @@
+import * as THREE from "three";
+
+/**
+ * Draws the live-call UI onto a canvas so the phone's screen shows the product
+ * instead of glowing as a flat coloured slab.
+ *
+ * Returns a texture plus a `draw(time, level)` you can call each frame; the
+ * waveform is animated, everything else is static.
+ */
+export function createScreenTexture() {
+  const W = 512;
+  const H = 1024;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d")!;
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+
+  const bubbles = [
+    { side: "ai", text: "Bună ziua, ați sunat la", text2: "Clinica DentPlus." },
+    { side: "user", text: "Aș vrea o programare", text2: "pentru o consultație." },
+    { side: "ai", text: "Am liber marți la 10:00", text2: "sau joi la 14:30." },
+    { side: "user", text: "Marți la 10 e perfect.", text2: "" },
+    { side: "ai", text: "V-am programat marți,", text2: "ora 10:00. Trimit SMS." },
+  ] as const;
+
+  function roundRect(
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    r: number,
+  ) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw(time: number, level: number) {
+    // Background
+    ctx.fillStyle = "#0a0518";
+    ctx.fillRect(0, 0, W, H);
+
+    // Header
+    ctx.fillStyle = "#7C3AED";
+    ctx.beginPath();
+    ctx.arc(58, 96, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "600 25px system-ui, sans-serif";
+    ctx.fillText("R", 49, 105);
+
+    ctx.font = "600 27px system-ui, sans-serif";
+    ctx.fillText("Recepta AI", 100, 90);
+
+    ctx.fillStyle = "#22c55e";
+    ctx.beginPath();
+    ctx.arc(108, 114, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.55)";
+    ctx.font = "400 20px system-ui, sans-serif";
+    ctx.fillText("Apel activ", 122, 121);
+
+    ctx.fillStyle = "rgba(255,255,255,0.35)";
+    ctx.font = "400 20px ui-monospace, monospace";
+    ctx.fillText("00:09", 400, 100);
+
+    // Waveform
+    const cx = W / 2;
+    const cy = 210;
+    const bars = 26;
+    for (let i = 0; i < bars; i++) {
+      const wave =
+        Math.sin(time * 3 + i * 0.7) * 0.5 + 0.5;
+      const h = 8 + wave * 52 * (0.35 + level * 0.65);
+      const x = cx - (bars * 9) / 2 + i * 9;
+      ctx.fillStyle = `rgba(167,139,250,${0.35 + wave * 0.5})`;
+      roundRect(x, cy - h / 2, 4.5, h, 2.5);
+      ctx.fill();
+    }
+
+    // Divider
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(36, 268);
+    ctx.lineTo(W - 36, 268);
+    ctx.stroke();
+
+    // Transcript
+    let y = 312;
+    ctx.font = "400 21px system-ui, sans-serif";
+    for (const b of bubbles) {
+      const isAi = b.side === "ai";
+      const lines = b.text2 ? 2 : 1;
+      const bh = 34 + lines * 28;
+      const bw = 320;
+      const x = isAi ? 36 : W - 36 - bw;
+
+      ctx.fillStyle = isAi ? "rgba(124,58,237,0.20)" : "rgba(255,255,255,0.055)";
+      roundRect(x, y, bw, bh, 18);
+      ctx.fill();
+
+      if (isAi) {
+        ctx.fillStyle = "rgba(167,139,250,0.85)";
+        ctx.font = "600 14px system-ui, sans-serif";
+        ctx.fillText("RECEPTA", x + 20, y + 24);
+      }
+
+      ctx.fillStyle = isAi ? "#ffffff" : "rgba(255,255,255,0.72)";
+      ctx.font = "400 21px system-ui, sans-serif";
+      ctx.fillText(b.text, x + 20, y + (isAi ? 50 : 38));
+      if (b.text2) ctx.fillText(b.text2, x + 20, y + (isAi ? 78 : 66));
+
+      y += bh + 18;
+    }
+
+    texture.needsUpdate = true;
+  }
+
+  draw(0, 0.5);
+
+  return { texture, draw, dispose: () => texture.dispose() };
+}

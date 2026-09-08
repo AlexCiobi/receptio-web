@@ -58,7 +58,7 @@ export default function LoginPage() {
             R
           </div>
           <span className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white">
-            receptio
+            recepta
           </span>
         </div>
 
@@ -134,7 +134,7 @@ export default function LoginPage() {
         </div>
 
         <p className="text-xs text-center mt-6" style={{ color: "var(--text-xdim)" }}>
-          receptio.ro · Panou de administrare
+          recepta.ro · Panou de administrare
         </p>
       </div>
     </div>

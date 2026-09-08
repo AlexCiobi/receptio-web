@@ -1,106 +1,258 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { isDemo, useAuth } from "./auth";
 
 /* ─────────────────────────────────────────────
-   MOCK DATA (only shown on localhost)
+   MOCK DATA
 ───────────────────────────────────────────── */
+
+/* Conversations table */
+const mockConversations = [
+  { id: 1, time: "23 iun, 14:23", session: "vr_20260623_001", channel: "Voice", message: "Aș vrea să fac o programare...", response: "Sigur! Am locuri disponibile marți la 10:00...", status: "resolved" as const, caller: "+40 721 345 678" },
+  { id: 2, time: "23 iun, 14:15", session: "wa_20260623_002", channel: "WhatsApp", message: "Bună, am o programare mâine...", response: "Am verificat. Da, putem muta la 11:00...", status: "resolved" as const, caller: "+40 755 102 334" },
+  { id: 3, time: "23 iun, 13:51", session: "vr_20260623_003", channel: "Voice", message: "Cât costă o albire dentară?", response: "Albirea profesională costă 800 RON...", status: "info" as const, caller: "+40 733 112 890" },
+  { id: 4, time: "23 iun, 13:45", session: "ch_20260623_004", channel: "Chat", message: "Aveți locuri în weekend?", response: "Da, sâmbăta între 09:00 și 14:00...", status: "resolved" as const, caller: "Chat visitor #412" },
+  { id: 5, time: "23 iun, 12:08", session: "vr_20260623_005", channel: "Voice", message: "Vreau să mut programarea de luni...", response: "Putem reprograma miercuri la 15:00...", status: "resolved" as const, caller: "+40 745 998 201" },
+  { id: 6, time: "23 iun, 11:50", session: "wa_20260623_006", channel: "WhatsApp", message: "Mulțumesc pentru confirmare!", response: "--", status: "closed" as const, caller: "+40 733 112 890" },
+  { id: 7, time: "23 iun, 11:34", session: "vr_20260623_007", channel: "Voice", message: "Am o programare mâine, confirm...", response: "Programarea e confirmată, 23 iun, 09:30...", status: "resolved" as const, caller: "+40 762 445 310" },
+  { id: 8, time: "23 iun, 10:15", session: "vr_20260623_008", channel: "Voice", message: "Am durere de măsea, e urgent...", response: "Am un loc disponibil azi la 16:00...", status: "escalated" as const, caller: "+40 711 223 445" },
+  { id: 9, time: "23 iun, 10:05", session: "ch_20260623_009", channel: "Chat", message: "Cum mă pot programa pt detartrare?", response: "Avem locuri miercuri la 15:00, joi la 09:00...", status: "resolved" as const, caller: "Chat visitor #409" },
+  { id: 10, time: "23 iun, 09:45", session: "vr_20260623_010", channel: "Voice", message: "(apel pierdut)", response: "--", status: "missed" as const, caller: "+40 722 111 333" },
+  { id: 11, time: "23 iun, 09:15", session: "wa_20260623_011", channel: "WhatsApp", message: "Ce tratamente aveți pt sensibilitate?", response: "Oferim fluorură profesională (200 RON)...", status: "info" as const, caller: "+40 766 887 221" },
+  { id: 12, time: "23 iun, 09:10", session: "vr_20260623_012", channel: "Voice", message: "Aveți servicii de ortodonție?", response: "Da, aparat metalic de la 3.500 RON...", status: "resolved" as const, caller: "+40 755 667 889" },
+  { id: 13, time: "22 iun, 18:30", session: "wa_20260622_013", channel: "WhatsApp", message: "Pot plăti în rate?", response: "Da, oferim plată în rate prin BRD Finance...", status: "info" as const, caller: "+40 744 223 119" },
+  { id: 14, time: "22 iun, 17:22", session: "vr_20260622_014", channel: "Voice", message: "Bună, vreau programare control...", response: "Am locuri joi la 10 sau vineri la 14...", status: "resolved" as const, caller: "+40 788 334 556" },
+  { id: 15, time: "22 iun, 16:45", session: "ch_20260622_015", channel: "Chat", message: "Care sunt prețurile?", response: "Consultație 150 RON, detartrare 250 RON...", status: "info" as const, caller: "Chat visitor #401" },
+  { id: 16, time: "22 iun, 15:10", session: "vr_20260622_016", channel: "Voice", message: "Anulează programarea de mâine...", response: "Am anulat programarea din 23 iun...", status: "resolved" as const, caller: "+40 711 556 778" },
+  { id: 17, time: "22 iun, 14:20", session: "wa_20260622_017", channel: "WhatsApp", message: "La ce oră deschideți sâmbăta?", response: "Sâmbăta suntem deschiși 09:00-14:00...", status: "info" as const, caller: "+40 722 998 113" },
+  { id: 18, time: "22 iun, 12:55", session: "vr_20260622_018", channel: "Voice", message: "Programare pt copilul meu, 8 ani...", response: "Sigur! Avem cabinet pediatric. Luni la 11?...", status: "resolved" as const, caller: "+40 733 445 221" },
+];
+
+/* Recent calls */
+const mockRecentCalls = [
+  { phone: "+40 721 345 678", time: "Lun 14:23", duration: "2:45", type: "inbound" as const },
+  { phone: "+40 733 112 890", time: "Lun 13:51", duration: "1:32", type: "inbound" as const },
+  { phone: "+40 745 998 201", time: "Lun 12:08", duration: "3:12", type: "inbound" as const },
+  { phone: "+40 762 445 310", time: "Lun 11:34", duration: "0:48", type: "inbound" as const },
+  { phone: "+40 711 223 445", time: "Lun 10:15", duration: "2:10", type: "inbound" as const },
+  { phone: "+40 722 111 333", time: "Lun 09:45", duration: "0:00", type: "missed" as const },
+  { phone: "+40 755 667 889", time: "Lun 09:10", duration: "1:55", type: "inbound" as const },
+];
+
+/* Weekly chart data per channel */
+const mockWeeklyChart = {
+  "7d": {
+    labels: ["Lun", "Mar", "Mie", "Joi", "Vin", "Sâm", "Dum"],
+    voice: [18, 24, 20, 28, 22, 12, 6],
+    whatsapp: [15, 19, 17, 22, 18, 10, 8],
+    chat: [9, 14, 12, 16, 13, 5, 3],
+  },
+  "30d": {
+    labels: ["Săpt 1", "Săpt 2", "Săpt 3", "Săpt 4"],
+    voice: [105, 128, 142, 165],
+    whatsapp: [88, 102, 115, 130],
+    chat: [52, 68, 75, 88],
+  },
+  "90d": {
+    labels: ["Aprilie", "Mai", "Iunie"],
+    voice: [380, 445, 520],
+    whatsapp: [310, 368, 430],
+    chat: [190, 237, 285],
+  },
+};
+
+/* Channel distribution */
+const mockChannelDist = {
+  "7d": { voice: 130, whatsapp: 109, chat: 72 },
+  "30d": { voice: 540, whatsapp: 435, chat: 283 },
+  "90d": { voice: 1345, whatsapp: 1108, chat: 712 },
+};
+
+/* Stats */
 const mockStats = {
   "7d": [
-    { label: "Apeluri primite", value: "303", change: "+15%", period: "ultimele 7 zile" },
-    { label: "Apeluri răspunse", value: "298", change: "98.3%", period: "rata de răspuns" },
-    { label: "Mesaje primite", value: "847", change: "+21%", period: "ultimele 7 zile" },
-    { label: "Mesaje trimise", value: "812", change: "+18%", period: "ultimele 7 zile" },
-    { label: "Programări create", value: "124", change: "+11%", period: "ultimele 7 zile" },
-    { label: "Timp mediu răspuns", value: "1.6s", change: "-0.2s", period: "față de săpt. trecută" },
+    { label: "Total conversații", value: "311", change: "+15%", color: "#a78bfa" },
+    { label: "Apeluri vocale", value: "130", change: "+12%", color: "#22c55e" },
+    { label: "Mesaje WhatsApp", value: "109", change: "+21%", color: "#25d366" },
+    { label: "Chat pe site", value: "72", change: "+18%", color: "#818cf8" },
+    { label: "Programări create", value: "124", change: "+11%", color: "#fbbf24" },
+    { label: "Rata de răspuns", value: "98.3%", change: "+0.5%", color: "#22c55e" },
+    { label: "Timp mediu răspuns", value: "1.6s", change: "-0.2s", color: "#c084fc" },
+    { label: "Escaladări", value: "4", change: "-2", color: "#f87171" },
   ],
   "30d": [
-    { label: "Apeluri primite", value: "1.284", change: "+12%", period: "ultimele 30 zile" },
-    { label: "Apeluri răspunse", value: "1.271", change: "98.9%", period: "rata de răspuns" },
-    { label: "Mesaje primite", value: "3.847", change: "+23%", period: "ultimele 30 zile" },
-    { label: "Mesaje trimise", value: "3.652", change: "+19%", period: "ultimele 30 zile" },
-    { label: "Programări create", value: "486", change: "+8%", period: "ultimele 30 zile" },
-    { label: "Timp mediu răspuns", value: "1.8s", change: "-0.3s", period: "față de luna trecută" },
+    { label: "Total conversații", value: "1.258", change: "+19%", color: "#a78bfa" },
+    { label: "Apeluri vocale", value: "540", change: "+14%", color: "#22c55e" },
+    { label: "Mesaje WhatsApp", value: "435", change: "+23%", color: "#25d366" },
+    { label: "Chat pe site", value: "283", change: "+16%", color: "#818cf8" },
+    { label: "Programări create", value: "486", change: "+8%", color: "#fbbf24" },
+    { label: "Rata de răspuns", value: "98.9%", change: "+0.3%", color: "#22c55e" },
+    { label: "Timp mediu răspuns", value: "1.8s", change: "-0.3s", color: "#c084fc" },
+    { label: "Escaladări", value: "12", change: "-5", color: "#f87171" },
   ],
   "90d": [
-    { label: "Apeluri primite", value: "3.612", change: "+28%", period: "ultimele 90 zile" },
-    { label: "Apeluri răspunse", value: "3.574", change: "98.9%", period: "rata de răspuns" },
-    { label: "Mesaje primite", value: "10.934", change: "+34%", period: "ultimele 90 zile" },
-    { label: "Mesaje trimise", value: "10.487", change: "+31%", period: "ultimele 90 zile" },
-    { label: "Programări create", value: "1.342", change: "+22%", period: "ultimele 90 zile" },
-    { label: "Timp mediu răspuns", value: "1.9s", change: "-0.5s", period: "față de trim. trecut" },
+    { label: "Total conversații", value: "3.165", change: "+28%", color: "#a78bfa" },
+    { label: "Apeluri vocale", value: "1.345", change: "+22%", color: "#22c55e" },
+    { label: "Mesaje WhatsApp", value: "1.108", change: "+31%", color: "#25d366" },
+    { label: "Chat pe site", value: "712", change: "+25%", color: "#818cf8" },
+    { label: "Programări create", value: "1.342", change: "+18%", color: "#fbbf24" },
+    { label: "Rata de răspuns", value: "98.7%", change: "+0.4%", color: "#22c55e" },
+    { label: "Timp mediu răspuns", value: "1.9s", change: "-0.5s", color: "#c084fc" },
+    { label: "Escaladări", value: "28", change: "-11", color: "#f87171" },
   ],
 };
 
 const emptyStats = [
-  { label: "Apeluri primite", value: "0", change: "--", period: "nicio activitate" },
-  { label: "Apeluri răspunse", value: "0", change: "--", period: "nicio activitate" },
-  { label: "Mesaje primite", value: "0", change: "--", period: "nicio activitate" },
-  { label: "Mesaje trimise", value: "0", change: "--", period: "nicio activitate" },
-  { label: "Programări create", value: "0", change: "--", period: "nicio activitate" },
-  { label: "Timp mediu răspuns", value: "--", change: "--", period: "nicio activitate" },
+  { label: "Total conversații", value: "0", change: "--", color: "#a78bfa" },
+  { label: "Apeluri vocale", value: "0", change: "--", color: "#22c55e" },
+  { label: "Mesaje WhatsApp", value: "0", change: "--", color: "#25d366" },
+  { label: "Chat pe site", value: "0", change: "--", color: "#818cf8" },
+  { label: "Programări create", value: "0", change: "--", color: "#fbbf24" },
+  { label: "Rata de răspuns", value: "--", change: "--", color: "#22c55e" },
+  { label: "Timp mediu răspuns", value: "--", change: "--", color: "#c084fc" },
+  { label: "Escaladări", value: "0", change: "--", color: "#f87171" },
 ];
 
-const statIcons = [
-  <svg key="0" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4.5 3.5h3l1.5 3-1.8 1.2a9.4 9.4 0 004.6 4.6L13.5 10.5l3 1.5v3a1.5 1.5 0 01-1.5 1.5A13.5 13.5 0 013 4.5 1.5 1.5 0 014.5 3" stroke="#22c55e" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>,
-  <svg key="1" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6 11l4 4 7-8" stroke="#a78bfa" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /><circle cx="11" cy="11" r="9" stroke="#a78bfa" strokeWidth="1.4" /></svg>,
-  <svg key="2" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 5a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H9l-4 3v-3H5a2 2 0 01-2-2V5z" stroke="#818cf8" strokeWidth="1.4" strokeLinejoin="round" /></svg>,
-  <svg key="3" width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 11l7-7 7 7M11 4v14" stroke="#c084fc" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>,
-  <svg key="4" width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="14" rx="2" stroke="#fbbf24" strokeWidth="1.4" /><path d="M3 9h16M8 2v4M14 2v4" stroke="#fbbf24" strokeWidth="1.4" strokeLinecap="round" /></svg>,
-  <svg key="5" width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#22c55e" strokeWidth="1.4" /><path d="M11 7v4l3 2" stroke="#22c55e" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>,
-];
-const statColors = ["#22c55e", "#a78bfa", "#818cf8", "#c084fc", "#fbbf24", "#22c55e"];
-
-const mockChart = {
-  "7d": [
-    { day: "Lun", calls: 42, messages: 98 },
-    { day: "Mar", calls: 56, messages: 123 },
-    { day: "Mie", calls: 48, messages: 105 },
-    { day: "Joi", calls: 61, messages: 134 },
-    { day: "Vin", calls: 53, messages: 118 },
-    { day: "Sâm", calls: 28, messages: 67 },
-    { day: "Dum", calls: 15, messages: 42 },
-  ],
-  "30d": [
-    { day: "Săpt 1", calls: 245, messages: 580 },
-    { day: "Săpt 2", calls: 298, messages: 650 },
-    { day: "Săpt 3", calls: 312, messages: 720 },
-    { day: "Săpt 4", calls: 429, messages: 897 },
-  ],
-  "90d": [
-    { day: "Aprilie", calls: 980, messages: 2840 },
-    { day: "Mai", calls: 1150, messages: 3560 },
-    { day: "Iunie", calls: 1482, messages: 4534 },
-  ],
+/* Status badge config */
+const statusConfig: Record<string, { label: string; bg: string; color: string }> = {
+  resolved: { label: "Rezolvat", bg: "rgba(34,197,94,0.1)", color: "#22c55e" },
+  info: { label: "Info", bg: "rgba(129,140,248,0.1)", color: "#818cf8" },
+  escalated: { label: "Escaladat", bg: "rgba(251,191,36,0.1)", color: "#fbbf24" },
+  missed: { label: "Pierdut", bg: "rgba(248,113,113,0.1)", color: "#f87171" },
+  closed: { label: "Închis", bg: "rgba(255,255,255,0.05)", color: "var(--text-dim)" },
 };
 
-const emptyChart = [
-  { day: "Lun", calls: 0, messages: 0 },
-  { day: "Mar", calls: 0, messages: 0 },
-  { day: "Mie", calls: 0, messages: 0 },
-  { day: "Joi", calls: 0, messages: 0 },
-  { day: "Vin", calls: 0, messages: 0 },
-  { day: "Sâm", calls: 0, messages: 0 },
-  { day: "Dum", calls: 0, messages: 0 },
-];
+const channelConfig: Record<string, { bg: string; color: string }> = {
+  Voice: { bg: "rgba(34,197,94,0.1)", color: "#22c55e" },
+  WhatsApp: { bg: "rgba(37,211,102,0.1)", color: "#25d366" },
+  Chat: { bg: "rgba(129,140,248,0.1)", color: "#818cf8" },
+};
 
-const mockCalls = [
-  { id: 1, caller: "+40 721 345 678", time: "14:23", duration: "2:45", summary: "Programare consultație dentară, marți 10:00" },
-  { id: 2, caller: "+40 733 112 890", time: "13:51", duration: "1:32", summary: "Întrebare despre prețuri albire dentară" },
-  { id: 3, caller: "+40 745 998 201", time: "12:08", duration: "3:12", summary: "Reprogramare control, mutat de luni la miercuri 15:00" },
-  { id: 4, caller: "+40 762 445 310", time: "11:34", duration: "0:48", summary: "Confirmare programare existentă" },
-  { id: 5, caller: "+40 711 223 445", time: "10:15", duration: "2:10", summary: "Programare urgență, durere de măsea, azi 16:00" },
-];
+/* ─────────────────────────────────────────────
+   DONUT CHART COMPONENT
+───────────────────────────────────────────── */
+function DonutChart({ data }: { data: { voice: number; whatsapp: number; chat: number } }) {
+  const total = data.voice + data.whatsapp + data.chat;
+  if (total === 0) {
+    return (
+      <div className="flex items-center justify-center h-[200px]">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="24" />
+        </svg>
+      </div>
+    );
+  }
 
-const mockMessages = [
-  { id: 1, from: "+40 721 345 678", channel: "WhatsApp", time: "14:30", preview: "Bună ziua, am o programare mâine la 10. Se poate muta la 11?", replied: true },
-  { id: 2, from: "+40 755 102 334", channel: "WhatsApp", time: "13:45", preview: "Cât costă o consultație de rutină?", replied: true },
-  { id: 3, from: "+40 788 321 556", channel: "Chat", time: "12:20", preview: "Aveți locuri disponibile în weekend?", replied: true },
-  { id: 4, from: "+40 733 112 890", channel: "WhatsApp", time: "11:50", preview: "Mulțumesc pentru confirmare!", replied: false },
-  { id: 5, from: "+40 744 556 778", channel: "Chat", time: "10:05", preview: "Bună, cum mă pot programa pentru o detartrare?", replied: true },
-];
+  const r = 60, cx = 80, cy = 80, sw = 24;
+  const circ = 2 * Math.PI * r;
+  const segments = [
+    { value: data.voice, color: "#22c55e" },
+    { value: data.whatsapp, color: "#25d366" },
+    { value: data.chat, color: "#818cf8" },
+  ];
+
+  let offset = 0;
+  const paths = segments.map((seg, i) => {
+    const pct = seg.value / total;
+    const dash = pct * circ;
+    const gap = circ - dash;
+    const el = (
+      <circle
+        key={i}
+        cx={cx} cy={cy} r={r}
+        fill="none"
+        stroke={seg.color}
+        strokeWidth={sw}
+        strokeDasharray={`${dash} ${gap}`}
+        strokeDashoffset={-offset}
+        strokeLinecap="round"
+        style={{ transform: "rotate(-90deg)", transformOrigin: "center" }}
+      />
+    );
+    offset += dash;
+    return el;
+  });
+
+  return (
+    <div className="flex items-center justify-center h-[200px] relative">
+      <svg width="160" height="160" viewBox="0 0 160 160">
+        {paths}
+      </svg>
+      <div className="absolute inset-0 flex items-center justify-center flex-col">
+        <span className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white">{total}</span>
+        <span className="text-[10px]" style={{ color: "var(--text-dim)" }}>total</span>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
+   AREA CHART COMPONENT
+───────────────────────────────────────────── */
+function AreaChart({ labels, datasets }: { labels: string[]; datasets: { data: number[]; color: string; label: string }[] }) {
+  const allValues = datasets.flatMap((d) => d.data);
+  const max = Math.max(...allValues, 1);
+  const w = 100, h = 50;
+  const padX = 0, padY = 2;
+  const innerW = w - padX * 2;
+  const innerH = h - padY * 2;
+
+  const toPath = (data: number[]) => {
+    const points = data.map((v, i) => ({
+      x: padX + (i / (data.length - 1)) * innerW,
+      y: padY + innerH - (v / max) * innerH,
+    }));
+    // Smooth curve
+    let d = `M${points[0].x},${points[0].y}`;
+    for (let i = 1; i < points.length; i++) {
+      const prev = points[i - 1];
+      const curr = points[i];
+      const cpx1 = prev.x + (curr.x - prev.x) * 0.4;
+      const cpx2 = curr.x - (curr.x - prev.x) * 0.4;
+      d += ` C${cpx1},${prev.y} ${cpx2},${curr.y} ${curr.x},${curr.y}`;
+    }
+    return { line: d, points };
+  };
+
+  const toArea = (line: string, points: { x: number; y: number }[]) => {
+    return `${line} L${points[points.length - 1].x},${h} L${points[0].x},${h} Z`;
+  };
+
+  return (
+    <div className="w-full">
+      <svg viewBox={`0 0 ${w} ${h + 8}`} className="w-full h-[200px]" preserveAspectRatio="none">
+        <defs>
+          {datasets.map((ds, i) => (
+            <linearGradient key={i} id={`ag${i}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={ds.color} stopOpacity="0.25" />
+              <stop offset="100%" stopColor={ds.color} stopOpacity="0.02" />
+            </linearGradient>
+          ))}
+        </defs>
+        {/* Grid lines */}
+        {[0, 0.25, 0.5, 0.75, 1].map((pct) => (
+          <line key={pct} x1={padX} x2={w - padX} y1={padY + innerH * (1 - pct)} y2={padY + innerH * (1 - pct)} stroke="rgba(255,255,255,0.04)" strokeWidth="0.15" />
+        ))}
+        {datasets.map((ds, i) => {
+          const { line, points } = toPath(ds.data);
+          return (
+            <g key={i}>
+              <path d={toArea(line, points)} fill={`url(#ag${i})`} />
+              <path d={line} fill="none" stroke={ds.color} strokeWidth="0.5" strokeLinecap="round" />
+            </g>
+          );
+        })}
+      </svg>
+      <div className="flex justify-between px-1 mt-1">
+        {labels.map((l) => (
+          <span key={l} className="text-[10px]" style={{ color: "var(--text-xdim)" }}>{l}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /* ─────────────────────────────────────────────
    PAGE
@@ -108,33 +260,49 @@ const mockMessages = [
 export default function DashboardPage() {
   const [period, setPeriod] = useState<"7d" | "30d" | "90d">("7d");
   const [demo, setDemo] = useState(false);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const { user } = useAuth();
+  const perPage = 8;
 
   useEffect(() => { setDemo(isDemo()); }, []);
 
   const stats = demo ? mockStats[period] : emptyStats;
-  const chartData = demo ? mockChart[period] : emptyChart;
-  const recentCalls = demo ? mockCalls : [];
-  const recentMessages = demo ? mockMessages : [];
-  const maxChart = Math.max(...chartData.map((d) => Math.max(d.calls, d.messages)), 1);
+  const chartD = demo ? mockWeeklyChart[period] : { labels: ["Lun","Mar","Mie","Joi","Vin","Sâm","Dum"], voice: [0,0,0,0,0,0,0], whatsapp: [0,0,0,0,0,0,0], chat: [0,0,0,0,0,0,0] };
+  const distD = demo ? mockChannelDist[period] : { voice: 0, whatsapp: 0, chat: 0 };
+  const allConvos = demo ? mockConversations : [];
+  const recentCalls = demo ? mockRecentCalls : [];
+
+  const filteredConvos = search
+    ? allConvos.filter((c) =>
+        c.message.toLowerCase().includes(search.toLowerCase()) ||
+        c.caller.toLowerCase().includes(search.toLowerCase()) ||
+        c.session.includes(search)
+      )
+    : allConvos;
+
+  const totalPages = Math.max(1, Math.ceil(filteredConvos.length / perPage));
+  const paged = filteredConvos.slice((page - 1) * perPage, page * perPage);
 
   return (
     <div className="max-w-[1400px] mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <h1 className="font-[family-name:var(--font-bricolage)] text-2xl md:text-3xl font-bold text-white">
-            Bună ziua, {user}
+            Dashboard
           </h1>
           <p className="text-sm mt-1" style={{ color: "var(--text-dim)" }}>
-            {demo ? "Iată ce s-a întâmplat în ultima perioadă." : "Nu există activitate încă. Recepționerul va începe să colecteze date imediat ce este activat."}
+            {demo
+              ? `Bine ați revenit, ${user}. Iată activitatea recentă.`
+              : `Bine ați revenit, ${user}. Nu există activitate încă.`}
           </p>
         </div>
         <div className="flex gap-1 p-1 rounded-lg" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
           {(["7d", "30d", "90d"] as const).map((p) => (
             <button
               key={p}
-              onClick={() => setPeriod(p)}
+              onClick={() => { setPeriod(p); setPage(1); }}
               className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200"
               style={{
                 background: period === p ? "rgba(124,58,237,0.15)" : "transparent",
@@ -147,216 +315,224 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Stats grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-        {stats.map((s, i) => (
+      {/* Stats grid - 4 cols */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+        {stats.map((s) => (
           <div
             key={s.label}
-            className="rounded-xl p-5 transition-all duration-200 hover:-translate-y-0.5"
-            style={{
-              background: `linear-gradient(135deg, ${statColors[i]}06, transparent)`,
-              border: `1px solid ${statColors[i]}15`,
-            }}
+            className="rounded-xl px-4 py-4 transition-all duration-200 hover:-translate-y-0.5"
+            style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
           >
-            <div className="flex items-center justify-between mb-3">
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center"
-                style={{ background: `${statColors[i]}10`, border: `1px solid ${statColors[i]}18` }}
-              >
-                {statIcons[i]}
-              </div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[11px] font-medium" style={{ color: "var(--text-dim)" }}>{s.label}</span>
               {s.change !== "--" && (
-                <span
-                  className="text-xs font-semibold px-2 py-0.5 rounded-full"
-                  style={{
-                    color: "#22c55e",
-                    background: "rgba(34,197,94,0.1)",
-                  }}
-                >
+                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style={{ color: s.color, background: `${s.color}12` }}>
                   {s.change}
                 </span>
               )}
             </div>
-            <p className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white mb-1">
-              {s.value}
-            </p>
-            <p className="text-xs" style={{ color: "var(--text-dim)" }}>
-              {s.label} · {s.period}
-            </p>
+            <p className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-white">{s.value}</p>
           </div>
         ))}
       </div>
 
-      {/* Chart */}
-      <div
-        className="rounded-xl p-6 mb-8"
-        style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
-      >
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="font-[family-name:var(--font-bricolage)] text-lg font-semibold text-white">
-            Activitate {period === "7d" ? "ultimele 7 zile" : period === "30d" ? "ultimele 30 zile" : "ultimele 90 zile"}
-          </h2>
-          <div className="flex items-center gap-4 text-xs" style={{ color: "var(--text-dim)" }}>
-            <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full" style={{ background: "var(--brand-light)" }} />
-              Apeluri
-            </span>
-            <span className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#818cf8" }} />
-              Mesaje
-            </span>
+      {/* Main grid: Conversations table + Recent calls */}
+      <div className="grid lg:grid-cols-[1fr,300px] gap-5 mb-6">
+        {/* Conversations table */}
+        <div className="rounded-xl overflow-hidden" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+          {/* Search */}
+          <div className="px-5 py-3 border-b flex items-center gap-3" style={{ borderColor: "var(--border)" }}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ opacity: 0.3 }}>
+              <circle cx="7" cy="7" r="5" stroke="var(--text-dim)" strokeWidth="1.3" />
+              <path d="M11 11l3 3" stroke="var(--text-dim)" strokeWidth="1.3" strokeLinecap="round" />
+            </svg>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+              placeholder="Caută conversații, programări..."
+              className="flex-1 bg-transparent text-sm text-white outline-none placeholder:text-[var(--text-xdim)]"
+            />
           </div>
-        </div>
-        <div className="flex items-end gap-3 h-[200px]">
-          {chartData.map((d) => (
-            <div key={d.day} className="flex-1 flex flex-col items-center gap-2">
-              <div className="w-full flex items-end justify-center gap-1.5" style={{ height: "170px" }}>
-                <div
-                  className="w-[40%] rounded-t-md transition-all duration-500"
-                  style={{
-                    height: `${(d.calls / maxChart) * 100}%`,
-                    background: demo ? "linear-gradient(180deg, var(--brand-light), var(--brand))" : "rgba(124,58,237,0.1)",
-                    minHeight: "4px",
-                  }}
-                  title={`${d.calls} apeluri`}
-                />
-                <div
-                  className="w-[40%] rounded-t-md transition-all duration-500"
-                  style={{
-                    height: `${(d.messages / maxChart) * 100}%`,
-                    background: demo ? "linear-gradient(180deg, #818cf8, #6366f1)" : "rgba(129,140,248,0.1)",
-                    minHeight: "4px",
-                  }}
-                  title={`${d.messages} mesaje`}
-                />
-              </div>
-              <span className="text-xs" style={{ color: "var(--text-xdim)" }}>{d.day}</span>
-            </div>
-          ))}
-        </div>
-      </div>
 
-      {/* Two columns: Recent calls + Recent messages */}
-      <div className="grid lg:grid-cols-2 gap-6">
-        {/* Recent calls */}
-        <div
-          className="rounded-xl overflow-hidden"
-          style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
-        >
-          <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: "var(--border)" }}>
-            <h2 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white">
-              Apeluri recente
-            </h2>
-            <Link href="/dashboard/apeluri" className="text-xs font-medium" style={{ color: "var(--brand-light)" }}>
-              Vezi toate
-            </Link>
+          {/* Table */}
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="border-b" style={{ borderColor: "var(--border)" }}>
+                  {["TIMP", "SESIUNE", "CANAL", "MESAJ", "RĂSPUNS", "STATUS"].map((h) => (
+                    <th key={h} className="text-left px-4 py-2.5 font-semibold tracking-wider" style={{ color: "var(--text-xdim)", fontSize: "10px" }}>
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {paged.length > 0 ? paged.map((c) => {
+                  const st = statusConfig[c.status];
+                  const ch = channelConfig[c.channel];
+                  return (
+                    <tr key={c.id} className="border-b transition-colors hover:bg-[rgba(124,58,237,0.03)] cursor-pointer" style={{ borderColor: "var(--border)" }}>
+                      <td className="px-4 py-3 whitespace-nowrap" style={{ color: "var(--text-dim)" }}>{c.time}</td>
+                      <td className="px-4 py-3">
+                        <code className="text-[10px] px-1.5 py-0.5 rounded" style={{ background: "rgba(255,255,255,0.04)", color: "var(--text-dim)" }}>
+                          {c.session}
+                        </code>
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full font-medium" style={{ background: ch.bg, color: ch.color }}>
+                          {c.channel}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 max-w-[180px]">
+                        <p className="truncate text-white" style={{ fontSize: "12px" }}>&ldquo;{c.message}&rdquo;</p>
+                      </td>
+                      <td className="px-4 py-3 max-w-[200px]">
+                        <p className="truncate" style={{ color: "var(--text-dim)", fontSize: "12px" }}>&ldquo;{c.response}&rdquo;</p>
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full font-medium" style={{ background: st.bg, color: st.color }}>
+                          {st.label}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                }) : (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-12 text-center text-sm" style={{ color: "var(--text-dim)" }}>
+                      Nu există conversații încă.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Pagination */}
+          {filteredConvos.length > 0 && (
+            <div className="px-5 py-3 border-t flex items-center justify-between" style={{ borderColor: "var(--border)" }}>
+              <span className="text-[11px]" style={{ color: "var(--text-xdim)" }}>
+                {(page - 1) * perPage + 1} - {Math.min(page * perPage, filteredConvos.length)} din {filteredConvos.length} conversații
+              </span>
+              <div className="flex gap-1">
+                <button
+                  onClick={() => setPage(Math.max(1, page - 1))}
+                  disabled={page === 1}
+                  className="px-2.5 py-1 rounded text-xs font-medium transition-colors disabled:opacity-30"
+                  style={{ color: "var(--text-dim)", background: "rgba(255,255,255,0.03)" }}
+                >
+                  Anterior
+                </button>
+                <button
+                  onClick={() => setPage(Math.min(totalPages, page + 1))}
+                  disabled={page === totalPages}
+                  className="px-2.5 py-1 rounded text-xs font-medium transition-colors disabled:opacity-30"
+                  style={{ color: "var(--text-dim)", background: "rgba(255,255,255,0.03)" }}
+                >
+                  Următor
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Recent Calls sidebar */}
+        <div className="rounded-xl overflow-hidden" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+          <div className="px-4 py-3 border-b" style={{ borderColor: "var(--border)" }}>
+            <h3 className="text-xs font-semibold text-white tracking-wide">APELURI RECENTE</h3>
           </div>
           {recentCalls.length > 0 ? (
             <div className="divide-y" style={{ borderColor: "var(--border)" }}>
-              {recentCalls.map((call) => (
-                <div key={call.id} className="px-6 py-3.5 flex items-center gap-4 transition-colors hover:bg-[rgba(124,58,237,0.03)]">
+              {recentCalls.map((call, i) => (
+                <div key={i} className="px-4 py-3 flex items-center gap-3 transition-colors hover:bg-[rgba(124,58,237,0.03)] cursor-pointer">
                   <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                    style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.15)" }}
+                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                    style={{
+                      background: call.type === "missed" ? "rgba(248,113,113,0.1)" : "rgba(34,197,94,0.1)",
+                      border: call.type === "missed" ? "1px solid rgba(248,113,113,0.15)" : "1px solid rgba(34,197,94,0.15)",
+                    }}
                   >
-                    <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-                      <path d="M4.5 3.5h3l1.5 3-1.8 1.2a9.4 9.4 0 004.6 4.6L13.5 10.5l3 1.5v3a1.5 1.5 0 01-1.5 1.5A13.5 13.5 0 013 4.5 1.5 1.5 0 014.5 3" stroke="#22c55e" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none">
+                      <path d="M4.5 3.5h3l1.5 3-1.8 1.2a9.4 9.4 0 004.6 4.6L13.5 10.5l3 1.5v3a1.5 1.5 0 01-1.5 1.5A13.5 13.5 0 013 4.5 1.5 1.5 0 014.5 3"
+                        stroke={call.type === "missed" ? "#f87171" : "#22c55e"}
+                        strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium text-white">{call.caller}</p>
-                      <span className="text-xs shrink-0" style={{ color: "var(--text-xdim)" }}>{call.time}</span>
-                    </div>
-                    <p className="text-xs mt-0.5 truncate" style={{ color: "var(--text-dim)" }}>{call.summary}</p>
-                    <span className="text-[10px] mt-1 inline-block" style={{ color: "var(--text-xdim)" }}>Durată: {call.duration}</span>
+                    <p className="text-xs font-medium text-white">{call.phone}</p>
+                    <p className="text-[10px]" style={{ color: "var(--text-xdim)" }}>
+                      {call.time} · {call.duration === "0:00" ? "Pierdut" : call.duration}
+                    </p>
                   </div>
+                  <span className="text-[10px] px-1.5 py-0.5 rounded-full font-medium"
+                    style={{
+                      background: call.type === "missed" ? "rgba(248,113,113,0.1)" : "rgba(129,140,248,0.08)",
+                      color: call.type === "missed" ? "#f87171" : "#818cf8",
+                    }}
+                  >
+                    {call.type === "missed" ? "Pierdut" : "Info"}
+                  </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="px-6 py-12 text-center">
-              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" className="mx-auto mb-3" style={{ opacity: 0.2 }}>
-                <path d="M8 6h6l3 6-3.5 2.5a18 18 0 009 9L25 20l6 3v6a3 3 0 01-3 3A27 27 0 015 9a3 3 0 013-3" stroke="var(--text-dim)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <p className="text-sm" style={{ color: "var(--text-dim)" }}>Nu există apeluri încă.</p>
-              <p className="text-xs mt-1" style={{ color: "var(--text-xdim)" }}>Apelurile vor apărea aici automat.</p>
+            <div className="px-4 py-10 text-center">
+              <p className="text-xs" style={{ color: "var(--text-dim)" }}>Nu există apeluri încă.</p>
             </div>
           )}
         </div>
+      </div>
 
-        {/* Recent messages */}
-        <div
-          className="rounded-xl overflow-hidden"
-          style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
-        >
-          <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: "var(--border)" }}>
-            <h2 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white">
-              Mesaje recente
-            </h2>
-            <Link href="/dashboard/mesaje" className="text-xs font-medium" style={{ color: "var(--brand-light)" }}>
-              Vezi toate
-            </Link>
-          </div>
-          {recentMessages.length > 0 ? (
-            <div className="divide-y" style={{ borderColor: "var(--border)" }}>
-              {recentMessages.map((msg) => (
-                <div key={msg.id} className="px-6 py-3.5 flex items-center gap-4 transition-colors hover:bg-[rgba(124,58,237,0.03)]">
-                  <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                    style={{
-                      background: msg.channel === "WhatsApp" ? "rgba(37,211,102,0.1)" : "rgba(129,140,248,0.1)",
-                      border: msg.channel === "WhatsApp" ? "1px solid rgba(37,211,102,0.15)" : "1px solid rgba(129,140,248,0.15)",
-                    }}
-                  >
-                    {msg.channel === "WhatsApp" ? (
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M8 1.5A6.5 6.5 0 001.5 8c0 1.14.3 2.22.82 3.15L1.5 14.5l3.35-.82A6.5 6.5 0 108 1.5z" stroke="#25d366" strokeWidth="1.2" strokeLinejoin="round" />
-                      </svg>
-                    ) : (
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path d="M2 4a1.5 1.5 0 011.5-1.5h9A1.5 1.5 0 0114 4v6a1.5 1.5 0 01-1.5 1.5H6.5L4 13.5V11.5H3.5A1.5 1.5 0 012 10V4z" stroke="#818cf8" strokeWidth="1.2" strokeLinejoin="round" />
-                      </svg>
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <p className="text-sm font-medium text-white">{msg.from}</p>
-                        <span
-                          className="text-[10px] px-1.5 py-0.5 rounded-full font-medium"
-                          style={{
-                            background: msg.channel === "WhatsApp" ? "rgba(37,211,102,0.1)" : "rgba(129,140,248,0.1)",
-                            color: msg.channel === "WhatsApp" ? "#25d366" : "#818cf8",
-                          }}
-                        >
-                          {msg.channel}
-                        </span>
-                      </div>
-                      <span className="text-xs shrink-0" style={{ color: "var(--text-xdim)" }}>{msg.time}</span>
-                    </div>
-                    <p className="text-xs mt-0.5 truncate" style={{ color: "var(--text-dim)" }}>{msg.preview}</p>
-                    {msg.replied && (
-                      <span className="text-[10px] mt-1 inline-flex items-center gap-1" style={{ color: "#22c55e" }}>
-                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                          <path d="M2 5l2.5 2.5L8 3" stroke="#22c55e" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        Răspuns trimis
-                      </span>
-                    )}
-                  </div>
-                </div>
+      {/* Bottom row: Area chart + Donut chart */}
+      <div className="grid lg:grid-cols-[1fr,360px] gap-5">
+        {/* Conversations this period - area chart */}
+        <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+          <div className="flex items-center justify-between mb-5">
+            <h3 className="font-[family-name:var(--font-bricolage)] text-sm font-semibold text-white">
+              Conversații {period === "7d" ? "săptămâna aceasta" : period === "30d" ? "luna aceasta" : "ultimele 3 luni"}
+            </h3>
+            <div className="flex items-center gap-3">
+              {[
+                { label: "Apeluri", color: "#22c55e" },
+                { label: "WhatsApp", color: "#25d366" },
+                { label: "Chat", color: "#818cf8" },
+              ].map((l) => (
+                <span key={l.label} className="flex items-center gap-1 text-[10px]" style={{ color: "var(--text-dim)" }}>
+                  <span className="w-2 h-2 rounded-full" style={{ background: l.color }} />
+                  {l.label}
+                </span>
               ))}
             </div>
-          ) : (
-            <div className="px-6 py-12 text-center">
-              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" className="mx-auto mb-3" style={{ opacity: 0.2 }}>
-                <path d="M5 10a4 4 0 014-4h22a4 4 0 014 4v14a4 4 0 01-4 4H16l-7 5v-5H9a4 4 0 01-4-4V10z" stroke="var(--text-dim)" strokeWidth="1.8" strokeLinejoin="round" />
-              </svg>
-              <p className="text-sm" style={{ color: "var(--text-dim)" }}>Nu există mesaje încă.</p>
-              <p className="text-xs mt-1" style={{ color: "var(--text-xdim)" }}>Mesajele vor apărea aici automat.</p>
-            </div>
-          )}
+          </div>
+          <AreaChart
+            labels={chartD.labels}
+            datasets={[
+              { data: chartD.voice, color: "#22c55e", label: "Voice" },
+              { data: chartD.whatsapp, color: "#25d366", label: "WhatsApp" },
+              { data: chartD.chat, color: "#818cf8", label: "Chat" },
+            ]}
+          />
+        </div>
+
+        {/* Channel distribution - donut */}
+        <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+          <h3 className="font-[family-name:var(--font-bricolage)] text-sm font-semibold text-white mb-4">
+            Distribuție pe canale
+          </h3>
+          <DonutChart data={distD} />
+          <div className="flex items-center justify-center gap-5 mt-4">
+            {[
+              { label: "Apeluri", color: "#22c55e", value: distD.voice },
+              { label: "WhatsApp", color: "#25d366", value: distD.whatsapp },
+              { label: "Chat", color: "#818cf8", value: distD.chat },
+            ].map((l) => (
+              <div key={l.label} className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-sm" style={{ background: l.color }} />
+                <span className="text-[11px]" style={{ color: "var(--text-dim)" }}>{l.label}</span>
+                <span className="text-[11px] font-semibold text-white">{l.value}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
