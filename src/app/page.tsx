@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
 import { VERTICALS } from "@/components/hero/verticals";
-import CallFlowVideo from "@/components/CallFlowVideo";
+import ChannelFlow from "@/components/flow/ChannelFlow";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import StatsSection from "./StatsSection";
 import FAQSection from "./FAQSection";
@@ -925,7 +925,7 @@ export default function HomePage() {
       <Hero />
       <StatsSection />
       <ProblemSection />
-      <CallFlowVideo />
+      <ChannelFlow />
       <HowItWorks />
       <Benefits />
       <Industries />
