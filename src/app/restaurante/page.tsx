@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
+import { VERTICALS } from "@/components/hero/verticals";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata: Metadata = {
@@ -485,7 +486,7 @@ function BottomCTA() {
 ───────────────────────────────────────────── */
 export default function RestaurantePage() {
   return (
-    <PageShell>
+    <PageShell teardown business={VERTICALS["restaurante"].business} script={[...VERTICALS["restaurante"].script]}>
       <Hero />
       <Problems />
       <Solution />

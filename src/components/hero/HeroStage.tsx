@@ -1,119 +1,80 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useScrollStage, usePrefersReducedMotion } from "./useScrollStage";
 import { VERTICALS, type VerticalKey } from "./verticals";
 
-// WebGL never runs on the server, and keeping it out of the initial bundle
-// means the headline paints before three.js is fetched.
-const PhoneScene = dynamic(() => import("./PhoneScene"), { ssr: false });
-
-function activeStage(progress: number, stages: readonly { at: number }[]) {
-  let index = 0;
-  for (let i = 0; i < stages.length; i++) {
-    if (progress >= stages[i].at) index = i;
-  }
-  return index;
-}
-
+/**
+ * The hero copy only.
+ *
+ * The device itself is a fixed 3D layer behind the whole document
+ * (`TeardownStage`, mounted in `PageShell`), so the teardown runs across the
+ * entire page scroll rather than inside one tall section.
+ */
 export default function HeroStage({
   vertical = "general",
 }: {
   vertical?: VerticalKey;
 }) {
   const config = VERTICALS[vertical];
-  const { ref, progress } = useScrollStage<HTMLDivElement>();
-  const reduced = usePrefersReducedMotion();
-  const index = activeStage(progress, config.stages);
-  const stage = config.stages[index];
 
   return (
-    <section ref={ref} className="relative h-[420vh]" aria-label="Cum funcționează Recepta">
-      <div className="sticky top-0 h-screen overflow-hidden">
-        <div className="mx-auto grid h-full max-w-[1200px] grid-cols-1 items-center gap-4 px-6 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-          {/* Copy */}
-          <div className="relative z-10 order-2 lg:order-1">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-[13px] text-[var(--text-dim)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
-              {config.eyebrow}
-            </p>
-
-            <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(2.4rem,5.4vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-              {config.headline.map((line, i) => (
-                <span key={line} className="block">
-                  {i === config.headline.length - 1 ? (
-                    <span className="text-[var(--brand-light)]">{line}</span>
-                  ) : (
-                    line
-                  )}
-                </span>
-              ))}
-            </h1>
-
-            {/* The narration that tracks the phone opening. */}
-            <div className="mt-9 min-h-[132px] max-w-[46ch]">
-              <div key={stage.part} className="stage-in">
-                <p className="mb-2.5 flex items-center gap-2.5 text-[13px] text-[var(--brand-light)]">
-                  <span className="h-px w-7 bg-[var(--brand-light)] opacity-50" />
-                  {stage.part}
-                </p>
-                <p className="font-[family-name:var(--font-bricolage)] text-2xl font-semibold">
-                  {stage.title}
-                </p>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--text-dim)]">
-                  {stage.body}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/demo"
-                className="rounded-full bg-[var(--brand)] px-7 py-3.5 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03]"
-              >
-                Solicită un demo
-              </Link>
-              <Link
-                href="/proces"
-                className="rounded-full border border-[var(--border)] px-7 py-3.5 text-[15px] text-[var(--text-dim)] transition-colors hover:border-[var(--border-hover)] hover:text-white"
-              >
-                Vezi cum funcționează
-              </Link>
-            </div>
-
-            {/* Progress through the five stages. */}
-            <div className="mt-10 flex gap-1.5" aria-hidden>
-              {config.stages.map((s, i) => (
-                <span
-                  key={s.part}
-                  className="h-[3px] w-9 rounded-full transition-colors duration-500"
-                  style={{
-                    background:
-                      i <= index ? "var(--brand)" : "rgba(255,255,255,0.09)",
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* The object */}
-          <div className="order-1 h-[46vh] w-full lg:order-2 lg:h-[86vh]">
-            <PhoneScene
-              progress={progress}
-              reduced={reduced}
-              business={config.business}
-              script={config.script}
-            />
-          </div>
-        </div>
-
-        {!reduced && (
-          <p className="pointer-events-none absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 text-[13px] text-[var(--text-xdim)]">
-            <span className="scroll-hint h-4 w-px bg-[var(--text-xdim)]" />
-            Derulează
+    <section className="relative flex min-h-[92vh] items-center pt-28">
+      <div className="mx-auto w-full max-w-[1200px] px-6 md:px-12">
+        <div className="max-w-[54%] min-w-[320px] max-lg:max-w-full">
+          <p className="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[rgba(6,2,18,0.5)] px-3.5 py-1.5 text-[13px] text-[var(--text-dim)] backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
+            {config.eyebrow}
           </p>
-        )}
+
+          <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(2.5rem,5.6vw,4.6rem)] font-semibold leading-[1.0] tracking-[-0.035em]">
+            {config.headline.map((line, i) => (
+              <span
+                key={line}
+                className="hero-in block"
+                style={{ animationDelay: `${120 + i * 90}ms` }}
+              >
+                {i === config.headline.length - 1 ? (
+                  <span className="text-[var(--brand-light)]">{line}</span>
+                ) : (
+                  line
+                )}
+              </span>
+            ))}
+          </h1>
+
+          <p
+            className="hero-in mt-7 max-w-[46ch] text-[16.5px] leading-relaxed text-[var(--text-dim)]"
+            style={{ animationDelay: "420ms" }}
+          >
+            {config.lede}
+          </p>
+
+          <div
+            className="hero-in mt-9 flex flex-wrap items-center gap-3"
+            style={{ animationDelay: "520ms" }}
+          >
+            <Link
+              href="/demo"
+              className="rounded-full bg-[var(--brand)] px-7 py-3.5 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03]"
+            >
+              Solicită un demo
+            </Link>
+            <Link
+              href="/proces"
+              className="rounded-full border border-[var(--border)] bg-[rgba(6,2,18,0.35)] px-7 py-3.5 text-[15px] text-[var(--text-dim)] backdrop-blur-sm transition-colors hover:border-[var(--border-hover)] hover:text-white"
+            >
+              Vezi cum funcționează
+            </Link>
+          </div>
+
+          <p
+            className="hero-in mt-10 flex items-center gap-2.5 text-[13px] text-[var(--text-xdim)]"
+            style={{ animationDelay: "700ms" }}
+          >
+            <span className="scroll-hint h-4 w-px bg-[var(--text-xdim)]" />
+            Derulează ca să desfaci aparatul
+          </p>
+        </div>
       </div>
     </section>
   );

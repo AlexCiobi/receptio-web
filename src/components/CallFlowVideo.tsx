@@ -64,7 +64,14 @@ export default function CallFlowVideo() {
               className="block h-auto w-full"
             />
           ) : (
-            <div className="aspect-video w-full" aria-hidden />
+            <div
+              className="aspect-video w-full"
+              aria-hidden
+              style={{
+                background:
+                  "radial-gradient(ellipse 60% 55% at 45% 50%, rgba(124,58,237,0.14), transparent 65%)",
+              }}
+            />
           )}
         </div>
       </div>

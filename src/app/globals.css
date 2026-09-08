@@ -140,7 +140,11 @@ body {
 }
 
 /* ====== REVEALS ====== */
-.rv { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); will-change: opacity, transform; }
+.rv {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+}
 .rv.vis { opacity: 1; transform: translate3d(0, 0, 0); will-change: auto; }
 .stg > .rv:nth-child(1){transition-delay:0s;}
 .stg > .rv:nth-child(2){transition-delay:0.05s;}
@@ -194,12 +198,13 @@ body {
 .sec-tag .td { width: 5px; height: 5px; border-radius: 50%; background: var(--brand-light); opacity: 0.6; }
 
 /* ====== HERO STAGE ====== */
-.stage-in {
-  animation: stageIn 520ms var(--ease) both;
+/* Hero copy resolves once, as one orchestrated entrance. */
+.hero-in {
+  animation: heroIn 900ms var(--ease) both;
 }
-@keyframes stageIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
 }
 
 .scroll-hint {
@@ -232,4 +237,24 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* Scroll progress bar across the top of every page: removed.
+   Replaced by ScrollRail, which names the component being lifted out. */
+.scroll-prog { display: none; }
+
+/* Content sitting over the 3D layer needs its own ground, or the parts
+   travelling behind it turn the copy into soup. */
+.over-3d {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 2, 18, 0) 0%,
+    rgba(6, 2, 18, 0.82) 12%,
+    rgba(6, 2, 18, 0.92) 50%,
+    rgba(6, 2, 18, 0.82) 88%,
+    rgba(6, 2, 18, 0) 100%
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }

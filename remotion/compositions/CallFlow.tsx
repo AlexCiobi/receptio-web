@@ -214,18 +214,9 @@ function Outcome({ delay }: { delay: number }) {
 }
 
 export default function CallFlow() {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-
-  const fadeOut = interpolate(
-    frame,
-    [durationInFrames - 18, durationInFrames],
-    [1, 0],
-    { extrapolateLeft: "clamp" },
-  );
 
   return (
-    <AbsoluteFill style={{ background: INK, opacity: fadeOut }}>
+    <AbsoluteFill style={{ background: INK }}>
       {/* ambient wash */}
       <AbsoluteFill
         style={{
