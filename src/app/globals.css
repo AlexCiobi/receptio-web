@@ -9,6 +9,11 @@
 }
 
 :root {
+  /* Without this the browser paints its own light-themed scrollbar, form
+     controls and canvas backdrop, which is the grey strip down the right
+     edge of an otherwise dark page. */
+  color-scheme: dark;
+
   --brand: #7C3AED;
   --brand-light: #a78bfa;
   --brand-dark: #5b21b6;
@@ -295,4 +300,35 @@ html {
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
   will-change: opacity;
+}
+
+
+/* ====== SCROLLBAR ======
+   color-scheme already darkens it; this makes it belong to the page rather
+   than to the browser. Kept visible on purpose: hiding the scrollbar removes
+   the only cue for how long the teardown runs. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.28) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.22);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.4);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
 }

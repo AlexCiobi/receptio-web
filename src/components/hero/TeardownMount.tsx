@@ -10,6 +10,7 @@ const TeardownStage = dynamic(() => import("./TeardownStage"), { ssr: false });
 export default function TeardownMount(props: {
   business?: string;
   script?: Line[];
+  object?: "phone" | "headset";
 }) {
   return <TeardownStage {...props} />;
 }

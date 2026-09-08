@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 import Teardown from "./Teardown";
+import HeadsetTeardown from "./HeadsetTeardown";
 import type { Line } from "./screenTexture";
 
 /** Progress (0..1) through the entire document, not one section. */
@@ -146,9 +147,12 @@ function veil(p: number, wide: boolean) {
 export default function TeardownStage({
   business,
   script,
+  object = "phone",
 }: {
   business?: string;
   script?: Line[];
+  /** Which device comes apart. `headset` is the local comparison build. */
+  object?: "phone" | "headset";
 }) {
   const progress = usePageProgress();
   const reduced = usePrefersReducedMotion();
@@ -181,14 +185,21 @@ export default function TeardownStage({
         <directionalLight position={[-8, -3, 5]} intensity={0.9} color="#22d3ee" />
         <directionalLight position={[0, 4, -8]} intensity={1.1} color="#7C3AED" />
         <pointLight position={[-2, 1, 4]} intensity={14} color="#a78bfa" distance={14} />
+        {/* Rim light: matte plastic and foam otherwise disappear into the
+            near-black ground, leaving only the metal parts readable. */}
+        <directionalLight position={[-3, 2, -6]} intensity={1.5} color="#c4b5fd" />
 
-        <Teardown
-          progress={progress}
-          reduced={reduced}
-          wide={wide}
-          business={business}
-          script={script}
-        />
+        {object === "headset" ? (
+          <HeadsetTeardown progress={progress} reduced={reduced} wide={wide} />
+        ) : (
+          <Teardown
+            progress={progress}
+            reduced={reduced}
+            wide={wide}
+            business={business}
+            script={script}
+          />
+        )}
       </Canvas>
     </div>
   );

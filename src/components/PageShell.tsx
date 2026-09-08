@@ -12,6 +12,7 @@ export default function PageShell({
   rail = false,
   business,
   script,
+  object,
 }: {
   children: ReactNode;
   /** Opt in on the story pages; dense pages (pricing, legal) stay flat. */
@@ -20,11 +21,13 @@ export default function PageShell({
   rail?: boolean;
   business?: string;
   script?: Line[];
+  /** Which device the teardown uses. */
+  object?: "phone" | "headset";
 }) {
   return (
     <>
       <Background />
-      {teardown && <TeardownMount business={business} script={script} />}
+      {teardown && <TeardownMount business={business} script={script} object={object} />}
       <Navbar />
       {teardown && rail && <ScrollRail />}
       <main className="relative z-10">{children}</main>
