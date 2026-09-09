@@ -486,7 +486,7 @@ function BottomCTA() {
 ───────────────────────────────────────────── */
 export default function RestaurantePage() {
   return (
-    <PageShell teardown rail business={VERTICALS["restaurante"].business} script={[...VERTICALS["restaurante"].script]}>
+    <PageShell scene="restaurante">
       <Hero />
       <Problems />
       <Solution />

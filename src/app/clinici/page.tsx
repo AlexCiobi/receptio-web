@@ -484,7 +484,7 @@ function BottomCTA() {
 ───────────────────────────────────────────── */
 export default function CliniciPage() {
   return (
-    <PageShell teardown rail business={VERTICALS["clinici"].business} script={[...VERTICALS["clinici"].script]}>
+    <PageShell scene="clinici">
       <Hero />
       <Problems />
       <Solution />

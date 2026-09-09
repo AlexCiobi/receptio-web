@@ -482,7 +482,7 @@ function BottomCTA() {
 ───────────────────────────────────────────── */
 export default function SaloanePage() {
   return (
-    <PageShell teardown rail business={VERTICALS["saloane"].business} script={[...VERTICALS["saloane"].script]}>
+    <PageShell scene="saloane">
       <Hero />
       <Problems />
       <Solution />

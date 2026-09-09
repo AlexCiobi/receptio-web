@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { VERTICALS, type VerticalKey } from "./verticals";
+import { VERTICAL_SCENES } from "./verticalScenes";
 
 /**
  * The hero copy only.
@@ -16,13 +17,19 @@ export default function HeroStage({
   vertical?: VerticalKey;
 }) {
   const config = VERTICALS[vertical];
+  // Niche pages take a second hue from their own trade; the homepage stays
+  // pure brand violet.
+  const accent =
+    vertical in VERTICAL_SCENES
+      ? VERTICAL_SCENES[vertical as keyof typeof VERTICAL_SCENES].accent
+      : "var(--brand-light)";
 
   return (
     <section className="relative flex min-h-[92vh] min-h-[92dvh] items-center pt-28">
       <div className="mx-auto w-full max-w-[1200px] px-6 md:px-12">
         <div className="max-w-[54%] min-w-[320px] max-lg:max-w-full">
           <p className="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[rgba(27,20,64,0.55)] px-3.5 py-1.5 text-[13px] text-[var(--text-dim)] backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
             {config.eyebrow}
           </p>
 
@@ -34,7 +41,7 @@ export default function HeroStage({
                 style={{ animationDelay: `${120 + i * 90}ms` }}
               >
                 {i === config.headline.length - 1 ? (
-                  <span className="text-[var(--brand-light)]">{line}</span>
+                  <span style={{ color: accent }}>{line}</span>
                 ) : (
                   line
                 )}
@@ -72,7 +79,9 @@ export default function HeroStage({
             style={{ animationDelay: "700ms" }}
           >
             <span className="scroll-hint h-4 w-px bg-[var(--text-xdim)]" />
-            Derulează ca să desfaci aparatul
+            {vertical === "general"
+              ? "Derulează ca să desfaci aparatul"
+              : "Derulează"}
           </p>
         </div>
       </div>
