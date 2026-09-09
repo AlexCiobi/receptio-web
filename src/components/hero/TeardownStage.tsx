@@ -190,7 +190,13 @@ export default function TeardownStage({
         <directionalLight position={[-3, 2, -6]} intensity={1.5} color="#c4b5fd" />
 
         {object === "headset" ? (
-          <HeadsetTeardown progress={progress} reduced={reduced} wide={wide} />
+          <HeadsetTeardown
+            progress={progress}
+            reduced={reduced}
+            wide={wide}
+            business={business}
+            script={script}
+          />
         ) : (
           <Teardown
             progress={progress}

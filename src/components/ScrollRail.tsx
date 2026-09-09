@@ -10,12 +10,12 @@ import { useEffect, useState } from "react";
  * the 3D teardown read as the same thing.
  */
 const MARKS = [
-  { at: 0.0, label: "Aparat întreg" },
-  { at: 0.16, label: "Carcasă" },
-  { at: 0.3, label: "Cameră" },
-  { at: 0.44, label: "Baterie" },
-  { at: 0.58, label: "Procesor" },
-  { at: 0.72, label: "Ecran" },
+  { at: 0.0, label: "Cască întreagă" },
+  { at: 0.16, label: "Bandă" },
+  { at: 0.3, label: "Pernițe" },
+  { at: 0.44, label: "Carcase" },
+  { at: 0.58, label: "Difuzoare" },
+  { at: 0.72, label: "Microfon" },
   { at: 0.88, label: "Reasamblat" },
 ] as const;
 

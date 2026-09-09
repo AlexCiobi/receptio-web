@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -15,6 +15,7 @@ import {
   MicBoom,
   Slider,
 } from "./HeadsetParts";
+import { createScreenTexture, type Line } from "./screenTexture";
 
 function smooth(t: number, from: number, to: number) {
   const x = THREE.MathUtils.clamp((t - from) / (to - from), 0, 1);
@@ -79,14 +80,71 @@ function SoundRings({ reveal }: { reveal: number }) {
   );
 }
 
+/**
+ * The call the headset is on, as a panel floating beside it.
+ *
+ * The phone build carried this on its screen. A headset has no display, so the
+ * per-vertical conversation would have been lost in the swap; it lives here
+ * instead, which keeps the "same brain, different knowledge per business"
+ * story visible on every niche page.
+ */
+function CallPanel({
+  business,
+  script,
+  reveal,
+}: {
+  business?: string;
+  script?: Line[];
+  reveal: number;
+}) {
+  const screen = useMemo(
+    () => createScreenTexture(business, script),
+    [business, script],
+  );
+  const mat = useRef<THREE.MeshBasicMaterial>(null);
+  const group = useRef<THREE.Group>(null);
+
+  useEffect(() => screen.dispose, [screen]);
+
+  useFrame((state) => {
+    screen.draw(state.clock.elapsedTime, 0.5 + reveal * 0.5);
+    mat.current?.color.setScalar(reveal);
+    if (group.current) {
+      const t = state.clock.elapsedTime;
+      group.current.position.y = 0.15 + Math.sin(t * 0.55) * 0.06;
+      group.current.rotation.y = -0.32 + Math.sin(t * 0.4) * 0.03;
+    }
+  });
+
+  if (reveal <= 0.01) return null;
+
+  return (
+    <group ref={group} position={[1.78, 0.15, 1.5]} scale={0.82}>
+      {/* bezel */}
+      <mesh position={[0, 0, -0.02]}>
+        <planeGeometry args={[1.62, 3.24]} />
+        <meshBasicMaterial color="#120c22" transparent opacity={0.92 * reveal} />
+      </mesh>
+      <mesh>
+        <planeGeometry args={[1.52, 3.12]} />
+        <meshBasicMaterial ref={mat} map={screen.texture} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
 export default function HeadsetTeardown({
   progress,
   reduced,
   wide,
+  business,
+  script,
 }: {
   progress: number;
   reduced: boolean;
   wide: boolean;
+  business?: string;
+  script?: Line[];
 }) {
   const root = useRef<THREE.Group>(null);
 
@@ -226,6 +284,15 @@ export default function HeadsetTeardown({
       >
         <MicBoom />
       </Part>
+
+      {/* ---- the call itself ---- */}
+      {wide && (
+        <CallPanel
+          business={business}
+          script={script}
+          reveal={Math.min(1, spread * 1.4)}
+        />
+      )}
 
       {/* ---- cable ---- */}
       <Part

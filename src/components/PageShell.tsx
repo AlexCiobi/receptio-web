@@ -12,7 +12,7 @@ export default function PageShell({
   rail = false,
   business,
   script,
-  object,
+  object = "headset",
 }: {
   children: ReactNode;
   /** Opt in on the story pages; dense pages (pricing, legal) stay flat. */
@@ -21,7 +21,7 @@ export default function PageShell({
   rail?: boolean;
   business?: string;
   script?: Line[];
-  /** Which device the teardown uses. */
+  /** Which device the teardown uses. Headset is the site default. */
   object?: "phone" | "headset";
 }) {
   return (
