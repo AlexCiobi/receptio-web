@@ -132,7 +132,9 @@ const nav = [
 
 function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { user, logout } = useAuth();
+  const { profile, signOut } = useAuth();
+  const user = profile?.displayName ?? "";
+  const logout = signOut;
 
   // Don't show shell on login page
   if (pathname === "/dashboard/login") {

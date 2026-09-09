@@ -1,24 +1,42 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useAuth } from "../auth";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 
-export default function LoginPage() {
-  const [username, setUsername] = useState("");
+function LoginForm() {
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(false);
-  const { login } = useAuth();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const router = useRouter();
+  const params = useSearchParams();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(false);
-    if (login(username, password)) {
-      router.replace("/dashboard");
-    } else {
-      setError(true);
+    setError(null);
+    setBusy(true);
+
+    // Trim the identifier but never the password: a trailing space in a pasted
+    // password is the user's problem to see, not ours to silently swallow.
+    const { error: authError } = await createClient().auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    });
+
+    setBusy(false);
+
+    if (authError) {
+      setError(
+        authError.message.toLowerCase().includes("invalid")
+          ? "Email sau parolă incorectă."
+          : "Nu ne-am putut conecta. Încearcă din nou.",
+      );
+      return;
     }
+
+    router.replace(params.get("next") ?? "/dashboard");
+    router.refresh();
   };
 
   return (
@@ -81,13 +99,18 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
               <label className="text-xs font-medium block mb-1.5" style={{ color: "var(--text-dim)" }}>
-                Utilizator
+                Email
               </label>
               <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Introduceți utilizatorul"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                autoComplete="email"
+                required
+                placeholder="nume@firma.ro"
                 className="w-full px-4 py-3 rounded-xl text-sm text-white outline-none transition-all duration-200 placeholder:text-[var(--text-xdim)]"
                 style={{
                   background: "rgba(255,255,255,0.03)",
@@ -105,6 +128,8 @@ export default function LoginPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                required
                 placeholder="Introduceți parola"
                 className="w-full px-4 py-3 rounded-xl text-sm text-white outline-none transition-all duration-200 placeholder:text-[var(--text-xdim)]"
                 style={{
@@ -116,7 +141,7 @@ export default function LoginPage() {
 
             {error && (
               <p className="text-xs text-center" style={{ color: "#f87171" }}>
-                Utilizator sau parolă incorectă.
+                {error}
               </p>
             )}
 
@@ -138,5 +163,13 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }

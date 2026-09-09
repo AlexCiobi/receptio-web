@@ -1,48 +1,91 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 
-type AuthCtx = {
-  user: string | null;
-  login: (username: string, password: string) => boolean;
-  logout: () => void;
+/**
+ * Real session state.
+ *
+ * What was here before was `{ alex: "12345678" }` compared in the browser and
+ * a username in localStorage: anyone could set the key by hand, and the guard
+ * ran after the dashboard had already rendered. The route guard now lives in
+ * middleware; this only exposes who is signed in.
+ */
+type Profile = {
+  id: string;
+  username: string;
+  displayName: string;
+  businessId: string | null;
+  businessName: string | null;
 };
 
-const AuthContext = createContext<AuthCtx>({ user: null, login: () => false, logout: () => {} });
-
-const ACCOUNTS: Record<string, string> = {
-  alex: "12345678",
+type Ctx = {
+  profile: Profile | null;
+  loading: boolean;
+  signOut: () => Promise<void>;
 };
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+const AuthContext = createContext<Ctx>({
+  profile: null,
+  loading: true,
+  signOut: async () => {},
+});
 
-  useEffect(() => {
-    const stored = localStorage.getItem("recepta_user");
-    if (stored) setUser(stored);
-    setReady(true);
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
+  const router = useRouter();
+
+  const load = useCallback(async () => {
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      setProfile(null);
+      setLoading(false);
+      return;
+    }
+
+    const { data } = await supabase
+      .from("profiles")
+      .select("id, username, display_name, business_id, businesses(name)")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    setProfile({
+      id: user.id,
+      // display_name keeps the casing the person typed; username is citext,
+      // so the lookup is case-insensitive at the column level.
+      username: data?.username ?? user.email?.split("@")[0] ?? "",
+      displayName:
+        data?.display_name ?? user.user_metadata?.display_name ?? user.email ?? "",
+      businessId: data?.business_id ?? null,
+      businessName:
+        (data?.businesses as { name?: string } | null)?.name ?? null,
+    });
+    setLoading(false);
   }, []);
 
-  const login = (username: string, password: string) => {
-    if (ACCOUNTS[username] && ACCOUNTS[username] === password) {
-      setUser(username);
-      localStorage.setItem("recepta_user", username);
-      return true;
-    }
-    return false;
-  };
+  useEffect(() => {
+    void load();
+    const supabase = createClient();
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange(() => void load());
+    return () => subscription.unsubscribe();
+  }, [load]);
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem("recepta_user");
-  };
-
-  if (!ready) return null;
+  const signOut = useCallback(async () => {
+    await createClient().auth.signOut();
+    setProfile(null);
+    router.replace("/dashboard/login");
+  }, [router]);
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ profile, loading, signOut }}>
       {children}
     </AuthContext.Provider>
   );
@@ -52,22 +95,19 @@ export function useAuth() {
   return useContext(AuthContext);
 }
 
-export function RequireAuth({ children }: { children: ReactNode }) {
-  const { user } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (user === null) {
-      router.replace("/dashboard/login");
-    }
-  }, [user, router]);
-
-  if (!user) return null;
-  return <>{children}</>;
+/**
+ * Kept so the pages that still render mock arrays keep working while they are
+ * migrated one at a time. Those pages are not wired to real data yet; the
+ * Knowledge Base is the first that is.
+ */
+export function isDemo() {
+  if (typeof window === "undefined") return false;
+  return ["localhost", "127.0.0.1"].includes(window.location.hostname);
 }
 
-export function isDemo(): boolean {
-  if (typeof window === "undefined") return false;
-  const host = window.location.hostname;
-  return host === "localhost" || host === "127.0.0.1";
+/** The route guard now lives in middleware; this only avoids a flash of UI. */
+export function RequireAuth({ children }: { children: React.ReactNode }) {
+  const { loading } = useAuth();
+  if (loading) return null;
+  return <>{children}</>;
 }

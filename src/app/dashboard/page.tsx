@@ -262,7 +262,8 @@ export default function DashboardPage() {
   const [demo, setDemo] = useState(false);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const { user } = useAuth();
+  const { profile } = useAuth();
+  const user = profile?.displayName ?? "";
   const perPage = 8;
 
   useEffect(() => { setDemo(isDemo()); }, []);
