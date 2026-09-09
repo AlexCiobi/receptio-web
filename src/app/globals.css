@@ -18,11 +18,11 @@
   --brand-light: #a78bfa;
   --brand-dark: #5b21b6;
   --emerald: #22c55e;
-  --bg: #060212;
-  --surface: rgba(255,255,255,0.025);
-  --surface-hover: rgba(124,58,237,0.04);
-  --border: rgba(167,139,250,0.07);
-  --border-hover: rgba(167,139,250,0.18);
+  --bg: #1B1440;
+  --surface: rgba(255,255,255,0.055);
+  --surface-hover: rgba(167,139,250,0.09);
+  --border: rgba(167,139,250,0.14);
+  --border-hover: rgba(167,139,250,0.3);
   /* Text is tinted toward the brand hue rather than being flat white alpha.
      Neutral greys go muddy on this violet-black ground; the logo reads crisp
      because it is solid, so the body copy is given the same family of tones
@@ -51,16 +51,16 @@ body {
 .bg-scene {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(124,58,237,0.07), transparent 50%),
-    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(99,102,241,0.05), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(99,102,241,0.03), transparent 60%),
-    radial-gradient(ellipse 90% 70% at 60% 20%, rgba(124,58,237,0.04), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 30% 70%, rgba(79,70,229,0.03), transparent 50%),
-    linear-gradient(180deg, #060212 0%, #0a0520 30%, #0b0425 50%, #080318 70%, #060212 100%);
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(139,92,246,0.14), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(99,102,241,0.11), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(124,58,237,0.07), transparent 62%),
+    radial-gradient(ellipse 90% 70% at 60% 20%, rgba(139,92,246,0.09), transparent 58%),
+    radial-gradient(ellipse 70% 50% at 30% 70%, rgba(99,102,241,0.07), transparent 55%),
+    linear-gradient(180deg, #1B1440 0%, #241A54 30%, #271C5C 50%, #20164A 70%, #1B1440 100%);
 }
 .bg-vignette {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 50%, rgba(6,2,18,0.5) 100%);
+  background: radial-gradient(ellipse 92% 84% at 50% 50%, transparent 68%, rgba(12,8,30,0.18) 100%);
 }
 .noise {
   position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.025;
@@ -258,11 +258,11 @@ body {
 .over-3d {
   background: linear-gradient(
     180deg,
-    rgba(6, 2, 18, 0) 0%,
-    rgba(6, 2, 18, 0.82) 12%,
-    rgba(6, 2, 18, 0.92) 50%,
-    rgba(6, 2, 18, 0.82) 88%,
-    rgba(6, 2, 18, 0) 100%
+    rgba(27, 20, 64, 0) 0%,
+    rgba(27, 20, 64, 0.82) 12%,
+    rgba(27, 20, 64, 0.92) 50%,
+    rgba(27, 20, 64, 0.82) 88%,
+    rgba(27, 20, 64, 0) 100%
   );
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);

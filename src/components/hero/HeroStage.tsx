@@ -21,7 +21,7 @@ export default function HeroStage({
     <section className="relative flex min-h-[92vh] min-h-[92dvh] items-center pt-28">
       <div className="mx-auto w-full max-w-[1200px] px-6 md:px-12">
         <div className="max-w-[54%] min-w-[320px] max-lg:max-w-full">
-          <p className="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[rgba(6,2,18,0.5)] px-3.5 py-1.5 text-[13px] text-[var(--text-dim)] backdrop-blur-sm">
+          <p className="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[rgba(27,20,64,0.55)] px-3.5 py-1.5 text-[13px] text-[var(--text-dim)] backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald)]" />
             {config.eyebrow}
           </p>
@@ -61,7 +61,7 @@ export default function HeroStage({
             </Link>
             <Link
               href="/proces"
-              className="rounded-full border border-[var(--border)] bg-[rgba(6,2,18,0.35)] px-7 py-3.5 text-[15px] text-[var(--text-dim)] backdrop-blur-sm transition-colors hover:border-[var(--border-hover)] hover:text-white"
+              className="rounded-full border border-[var(--border)] bg-[rgba(27,20,64,0.4)] px-7 py-3.5 text-[15px] text-[var(--text-dim)] backdrop-blur-sm transition-colors hover:border-[var(--border-hover)] hover:text-white"
             >
               Vezi cum funcționează
             </Link>

@@ -10,14 +10,14 @@ import * as THREE from "three";
  * headband steel and the sliders.
  */
 
-const SHELL = "#3a3054";
-const SHELL_LIGHT = "#4d4170";
-const STEEL = "#b6b1c9";
-const DARK_STEEL = "#6b6485";
-const FOAM = "#2a2438";
+const SHELL = "#6b5d93";
+const SHELL_LIGHT = "#8375ad";
+const STEEL = "#d3cfe2";
+const DARK_STEEL = "#948db2";
+const FOAM = "#4a4166";
 const COPPER = "#b87333";
 const GOLD = "#c9a227";
-const MEMBRANE = "#8a7fb0";
+const MEMBRANE = "#a99ecb";
 
 /* ------------------------------------------------------------- ear cushion */
 
@@ -33,7 +33,7 @@ export function EarCushion({ flip = 1 }: { flip?: number }) {
       <mesh position={[0.02, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
         <circleGeometry args={[0.36, 32]} />
         <meshStandardMaterial
-          color="#1a1526"
+          color="#332b4a"
           roughness={0.85}
           side={THREE.DoubleSide}
         />
@@ -71,7 +71,7 @@ export function Driver({ live = false }: { live?: boolean }) {
       {/* magnet */}
       <mesh position={[0, -0.09, 0]}>
         <cylinderGeometry args={[0.22, 0.22, 0.11, 24]} />
-        <meshStandardMaterial color="#2e2840" metalness={0.95} roughness={0.28} />
+        <meshStandardMaterial color="#4d4568" metalness={0.95} roughness={0.28} />
       </mesh>
       {/* voice-coil leads */}
       {[-0.12, 0.12].map((x) => (
@@ -229,7 +229,7 @@ export function Cable() {
   return (
     <group>
       <mesh geometry={geometry}>
-        <meshStandardMaterial color="#2b2540" roughness={0.8} metalness={0.1} />
+        <meshStandardMaterial color="#473e63" roughness={0.8} metalness={0.1} />
       </mesh>
       {/* inline control pod */}
       <RoundedBox
@@ -258,7 +258,7 @@ export function CupBoard() {
   return (
     <group rotation={[0, Math.PI / 2, 0]}>
       <RoundedBox args={[0.6, 0.6, 0.04]} radius={0.04} smoothness={4}>
-        <meshStandardMaterial color="#14331f" metalness={0.25} roughness={0.66} />
+        <meshStandardMaterial color="#245536" metalness={0.25} roughness={0.66} />
       </RoundedBox>
       {/* DSP chip */}
       <RoundedBox

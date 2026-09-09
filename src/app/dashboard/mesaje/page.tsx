@@ -156,7 +156,7 @@ export default function MesajePage() {
         </div>
 
         {/* Chat view */}
-        <div className="flex flex-col max-h-[calc(100vh-160px)]" style={{ background: "rgba(6,2,18,0.4)" }}>
+        <div className="flex flex-col max-h-[calc(100vh-160px)]" style={{ background: "rgba(27,20,64,0.45)" }}>
           {active ? (
             <>
               <div className="px-6 py-4 border-b flex items-center gap-3" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>

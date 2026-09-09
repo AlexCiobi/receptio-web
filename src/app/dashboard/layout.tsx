@@ -145,7 +145,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
         {/* Sidebar */}
         <aside
           className="hidden md:flex flex-col w-[260px] shrink-0 border-r sticky top-0 h-screen"
-          style={{ borderColor: "var(--border)", background: "rgba(6,2,18,0.6)" }}
+          style={{ borderColor: "var(--border)", background: "rgba(27,20,64,0.65)" }}
         >
           {/* Logo */}
           <div className="px-6 py-6 border-b" style={{ borderColor: "var(--border)" }}>
@@ -216,7 +216,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile header */}
         <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 border-b"
-          style={{ borderColor: "var(--border)", background: "rgba(6,2,18,0.95)", backdropFilter: "blur(12px)" }}
+          style={{ borderColor: "var(--border)", background: "rgba(27,20,64,0.95)", backdropFilter: "blur(12px)" }}
         >
           <Link href="/dashboard" className="flex items-center gap-2">
             <div

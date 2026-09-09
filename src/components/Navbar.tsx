@@ -26,8 +26,8 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-[1000] flex items-center justify-between px-6 md:px-12 transition-all duration-400 ${
         scrolled
-          ? "py-2.5 bg-[rgba(6,2,18,0.88)] shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
-          : "py-3.5 bg-[rgba(6,2,18,0.3)]"
+          ? "py-2.5 bg-[rgba(27,20,64,0.9)] shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
+          : "py-3.5 bg-[rgba(27,20,64,0.35)]"
       }`}
       style={{
         backdropFilter: "blur(30px) saturate(1.4)",
@@ -88,7 +88,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-[rgba(6,2,18,0.96)] p-6 flex flex-col gap-3 md:hidden"
+        <div className="absolute top-full left-0 right-0 bg-[rgba(27,20,64,0.97)] p-6 flex flex-col gap-3 md:hidden"
           style={{ backdropFilter: "blur(24px)" }}
         >
           {[
