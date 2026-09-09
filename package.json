@@ -8,14 +8,17 @@
     "start": "next start",
     "lint": "eslint",
     "remotion": "remotion studio remotion/index.ts",
-    "remotion:render": "remotion render remotion/index.ts CallFlow out/call-flow.mp4",
-    "check:browsers": "node scripts/browser-check.mjs"
+    "check:browsers": "node scripts/browser-check.mjs",
+    "video": "remotion render remotion/index.ts Launch out/recepta-launch.mp4",
+    "video:vertical": "remotion render remotion/index.ts LaunchVertical out/recepta-launch-vertical.mp4"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",
     "@react-three/fiber": "^9.7.0",
     "@remotion/cli": "^4.0.522",
+    "@remotion/google-fonts": "^4.0.523",
     "@remotion/player": "^4.0.522",
+    "@remotion/transitions": "^4.0.523",
     "next": "16.2.9",
     "react": "19.2.4",
     "react-dom": "19.2.4",
