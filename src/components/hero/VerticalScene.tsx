@@ -99,18 +99,25 @@ function Rig({ reduced }: { reduced: boolean }) {
   return null;
 }
 
-function usePageProgress() {
-  const [progress, setProgress] = useState(0);
+/**
+ * How far the hero has scrolled away, 0..1.
+ *
+ * Measured against the viewport rather than total page height: these props
+ * belong to the hero, and page length varies per niche, so a page-progress
+ * fraction would leave them hanging over the cards on a short page.
+ */
+function useHeroExit() {
+  const [exit, setExit] = useState(0);
 
   useEffect(() => {
     let frame = 0;
     let last = -1;
     const tick = () => {
-      const travel = document.documentElement.scrollHeight - window.innerHeight;
-      const next = travel <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / travel));
-      if (Math.abs(next - last) > 0.001) {
+      const span = window.innerHeight * 0.72;
+      const next = Math.min(1, Math.max(0, window.scrollY / span));
+      if (Math.abs(next - last) > 0.004) {
         last = next;
-        setProgress(next);
+        setExit(next);
       }
       frame = requestAnimationFrame(tick);
     };
@@ -118,7 +125,7 @@ function usePageProgress() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  return progress;
+  return exit;
 }
 
 function useMedia(query: string) {
@@ -139,7 +146,7 @@ function useMedia(query: string) {
 
 export default function VerticalScene({ scene }: { scene: SceneKey }) {
   const config = VERTICAL_SCENES[scene];
-  const progress = usePageProgress();
+  const exit = useHeroExit();
   const wide = useMedia("(min-width: 1024px)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)") ?? false;
 
@@ -166,13 +173,15 @@ export default function VerticalScene({ scene }: { scene: SceneKey }) {
       className="teardown-layer pointer-events-none fixed inset-0 z-[2]"
       aria-hidden
       style={{
-        opacity: wide
-          ? Math.max(0.3, 1 - progress * 0.9)
-          : Math.max(0.14, 0.45 - progress * 0.5),
-        transition: "opacity 220ms linear",
+        opacity: (wide ? 1 : 0.5) * (1 - exit),
+        // Off the compositor entirely once faded, rather than an invisible
+        // full-screen layer sitting over the content.
+        visibility: exit >= 1 ? "hidden" : "visible",
+        transition: "opacity 200ms linear",
       }}
     >
       <Canvas
+        frameloop={exit >= 1 ? "never" : "always"}
         dpr={wide ? [1, 1.6] : [1, 1.25]}
         camera={{ position: [0, 0, wide ? 9.4 : 10.5], fov: 32 }}
         gl={{ antialias: true, alpha: true }}
@@ -201,7 +210,7 @@ export default function VerticalScene({ scene }: { scene: SceneKey }) {
             {...layout[i]}
             spin={[0.06 + i * 0.02, 0.11 - i * 0.03, 0.03]}
             phase={i * 4.2}
-            progress={progress}
+            progress={exit}
             reduced={reduced}
           >
             {node}
