@@ -95,16 +95,6 @@ export function useAuth() {
   return useContext(AuthContext);
 }
 
-/**
- * Kept so the pages that still render mock arrays keep working while they are
- * migrated one at a time. Those pages are not wired to real data yet; the
- * Knowledge Base is the first that is.
- */
-export function isDemo() {
-  if (typeof window === "undefined") return false;
-  return ["localhost", "127.0.0.1"].includes(window.location.hostname);
-}
-
 /** The route guard now lives in middleware; this only avoids a flash of UI. */
 export function RequireAuth({ children }: { children: React.ReactNode }) {
   const { loading } = useAuth();

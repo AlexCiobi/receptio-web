@@ -1,39 +1,119 @@
-"use client";
+import { session } from "@/lib/dashboard/session";
+import { EmptyState } from "@/components/dashboard/EmptyState";
 
-import { useState, useEffect } from "react";
-import { isDemo } from "../auth";
+export const dynamic = "force-dynamic";
 
-const weeklyData = [
-  { day: "Lun", calls: 12, messages: 18, appointments: 5 },
-  { day: "Mar", calls: 15, messages: 22, appointments: 8 },
-  { day: "Mie", calls: 9, messages: 14, appointments: 3 },
-  { day: "Joi", calls: 18, messages: 25, appointments: 10 },
-  { day: "Vin", calls: 14, messages: 20, appointments: 7 },
-  { day: "Sam", calls: 6, messages: 8, appointments: 2 },
-  { day: "Dum", calls: 2, messages: 4, appointments: 0 },
+type Report = {
+  days: { day: string; calls: number; messages: number; appointments: number }[];
+  totals: {
+    calls: number;
+    messages: number;
+    appointments: number;
+    cancelled: number;
+    talk_seconds: number;
+  };
+  by_channel: Record<string, number>;
+  top_services: { name: string; count: number }[];
+  peak_hours: { hour: number; count: number }[];
+};
+
+const PERIODS = [
+  { key: "7", label: "7 zile" },
+  { key: "30", label: "30 zile" },
+  { key: "90", label: "90 zile" },
 ];
 
-const topServices = [
-  { name: "Consultatie dentara", count: 24, pct: 32 },
-  { name: "Control periodic", count: 18, pct: 24 },
-  { name: "Detartrare", count: 14, pct: 19 },
-  { name: "Albire dentara", count: 10, pct: 13 },
-  { name: "Ortodontie", count: 9, pct: 12 },
-];
+const DAY_NAMES = ["Dum", "Lun", "Mar", "Mie", "Joi", "Vin", "Sâm"];
 
-const peakHours = [
-  { hour: "08:00", value: 3 }, { hour: "09:00", value: 12 }, { hour: "10:00", value: 18 },
-  { hour: "11:00", value: 15 }, { hour: "12:00", value: 8 }, { hour: "13:00", value: 14 },
-  { hour: "14:00", value: 16 }, { hour: "15:00", value: 13 }, { hour: "16:00", value: 17 },
-  { hour: "17:00", value: 10 }, { hour: "18:00", value: 5 }, { hour: "19:00", value: 2 },
-];
+/** A number and how it moved, or nothing at all if there is no comparison yet. */
+function delta(current: number, previous: number): string {
+  if (previous === 0) return "";
+  const change = current - previous;
+  if (change === 0) return "la fel ca perioada anterioară";
+  const sign = change > 0 ? "+" : "";
+  return `${sign}${change} față de perioada anterioară`;
+}
 
-export default function RapoartePage() {
-  const [period, setPeriod] = useState<"7d" | "30d" | "90d">("30d");
-  const [demo, setDemo] = useState(false);
-  useEffect(() => { setDemo(isDemo()); }, []);
+/**
+ * Rapoarte, computed by the database.
+ *
+ * Everything here is counted from rows that exist. The page used to open with
+ * "96.8% rata de răspuns" and "+2.1% vs luna trecută" on an account that had
+ * never taken a call, which is the one number a report must never invent.
+ */
+export default async function RapoartePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ zile?: string }>;
+}) {
+  const { supabase, businessId } = await session();
+  const params = await searchParams;
+  const days = PERIODS.some((p) => p.key === params.zile) ? Number(params.zile) : 30;
 
-  const maxHour = Math.max(...peakHours.map((h) => h.value));
+  // One call over twice the window, split in half: the comparison comes free.
+  const { data } = await supabase.rpc("dashboard_report", {
+    p_business: businessId,
+    p_days: days * 2,
+  });
+
+  const report = (data ?? { days: [], totals: {}, by_channel: {}, top_services: [], peak_hours: [] }) as Report;
+  const series = report.days ?? [];
+  const current = series.slice(-days);
+  const previous = series.slice(0, Math.max(series.length - days, 0));
+
+  const sum = (rows: typeof series, key: "calls" | "messages" | "appointments") =>
+    rows.reduce((s, r) => s + (r[key] ?? 0), 0);
+
+  const calls = sum(current, "calls");
+  const messages = sum(current, "messages");
+  const appointments = sum(current, "appointments");
+
+  const { count: escalated } = await supabase
+    .from("conversations")
+    .select("id", { count: "exact", head: true })
+    .eq("business_id", businessId)
+    .not("escalated_at", "is", null);
+
+  const { count: conversations } = await supabase
+    .from("conversations")
+    .select("id", { count: "exact", head: true })
+    .eq("business_id", businessId);
+
+  const escalationRate =
+    conversations && conversations > 0 ? Math.round(((escalated ?? 0) / conversations) * 100) : 0;
+
+  const empty = calls + messages + appointments === 0;
+
+  const kpis = [
+    {
+      label: "Programări create",
+      value: String(appointments),
+      color: "#f59e0b",
+      sub: delta(appointments, sum(previous, "appointments")),
+    },
+    {
+      label: "Apeluri preluate",
+      value: String(calls),
+      color: "#22c55e",
+      sub: delta(calls, sum(previous, "calls")),
+    },
+    {
+      label: "Mesaje primite",
+      value: String(messages),
+      color: "var(--brand-light)",
+      sub: delta(messages, sum(previous, "messages")),
+    },
+    {
+      label: "Escaladări la om",
+      value: `${escalationRate}%`,
+      color: "#f87171",
+      sub: conversations ? `din ${conversations} conversații` : "",
+    },
+  ];
+
+  const maxDay = Math.max(1, ...current.map((d) => d.calls + d.messages + d.appointments));
+  const maxHour = Math.max(1, ...(report.peak_hours ?? []).map((h) => h.count));
+  const totalServices = (report.top_services ?? []).reduce((s, t) => s + t.count, 0);
 
   return (
     <div className="max-w-[1400px] mx-auto">
@@ -41,130 +121,152 @@ export default function RapoartePage() {
         <div>
           <h1 className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white">Rapoarte</h1>
           <p className="text-sm mt-1" style={{ color: "var(--text-dim)" }}>
-            Statistici detaliate despre activitatea receptionerului AI.
+            Ce a făcut recepționerul în ultimele {days} de zile.
           </p>
         </div>
         <div className="flex gap-1 p-1 rounded-lg" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-          {(["7d", "30d", "90d"] as const).map((p) => (
-            <button
-              key={p}
-              onClick={() => setPeriod(p)}
+          {PERIODS.map((p) => (
+            <a
+              key={p.key}
+              href={`/dashboard/rapoarte?zile=${p.key}`}
               className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200"
               style={{
-                background: period === p ? "rgba(124,58,237,0.15)" : "transparent",
-                color: period === p ? "var(--brand-light)" : "var(--text-dim)",
+                background: String(days) === p.key ? "rgba(124,58,237,0.15)" : "transparent",
+                color: String(days) === p.key ? "var(--brand-light)" : "var(--text-dim)",
               }}
             >
-              {p === "7d" ? "7 zile" : p === "30d" ? "30 zile" : "90 zile"}
-            </button>
+              {p.label}
+            </a>
           ))}
         </div>
       </div>
 
-      {/* KPI cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        {[
-          { label: "Rata de raspuns", value: demo ? "96.8%" : "0%", color: "#22c55e", sub: demo ? "+2.1% vs luna trecuta" : "" },
-          { label: "Timp mediu raspuns", value: demo ? "1.2s" : "0s", color: "var(--brand-light)", sub: demo ? "-0.3s vs luna trecuta" : "" },
-          { label: "Programari create", value: demo ? "47" : "0", color: "#f59e0b", sub: demo ? "+12 vs luna trecuta" : "" },
-          { label: "Escaladari la om", value: demo ? "3.2%" : "0%", color: "#f87171", sub: demo ? "-0.8% vs luna trecuta" : "" },
-        ].map((s) => (
+        {kpis.map((s) => (
           <div key={s.label} className="rounded-xl px-5 py-4" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
             <p className="font-[family-name:var(--font-bricolage)] text-2xl font-bold" style={{ color: s.color }}>{s.value}</p>
             <p className="text-xs mt-0.5" style={{ color: "var(--text-dim)" }}>{s.label}</p>
-            {s.sub && <p className="text-[10px] mt-1" style={{ color: "rgba(34,197,94,0.8)" }}>{s.sub}</p>}
+            {s.sub ? <p className="text-[10px] mt-1" style={{ color: "var(--text-xdim)" }}>{s.sub}</p> : null}
           </div>
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-6 mb-6">
-        {/* Weekly bar chart */}
-        <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-          <h3 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white mb-4">Activitate saptamanala</h3>
-          {demo ? (
-            <div className="flex items-end gap-3 h-[200px]">
-              {weeklyData.map((d) => {
-                const max = 25;
-                return (
-                  <div key={d.day} className="flex-1 flex flex-col items-center gap-1">
-                    <div className="w-full flex flex-col gap-0.5">
-                      <div className="w-full rounded-t" style={{ height: `${(d.calls / max) * 150}px`, background: "rgba(34,197,94,0.6)" }} />
-                      <div className="w-full" style={{ height: `${(d.messages / max) * 150}px`, background: "rgba(124,58,237,0.5)" }} />
-                      <div className="w-full rounded-b" style={{ height: `${(d.appointments / max) * 150}px`, background: "rgba(245,158,11,0.5)" }} />
+      {empty ? (
+        <div className="rounded-xl" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+          <EmptyState
+            title="Încă nu e nimic de raportat"
+            hint="Graficele se completează singure pe măsură ce recepționerul preia apeluri și mesaje."
+            action={{ label: "Vezi integrările", href: "/dashboard/integrari" }}
+          />
+        </div>
+      ) : (
+        <>
+          <div className="grid lg:grid-cols-2 gap-6 mb-6">
+            {/* Activity per day */}
+            <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+              <h3 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white mb-4">
+                Activitate zilnică
+              </h3>
+              <div className="flex items-end gap-1 h-[200px] overflow-x-auto">
+                {current.map((d) => (
+                  <div key={d.day} className="flex-1 min-w-[8px] flex flex-col items-center gap-1 justify-end h-full">
+                    <div className="w-full flex flex-col gap-0.5 justify-end">
+                      <div className="w-full rounded-t" style={{ height: `${(d.calls / maxDay) * 150}px`, background: "rgba(34,197,94,0.6)" }} />
+                      <div className="w-full" style={{ height: `${(d.messages / maxDay) * 150}px`, background: "rgba(124,58,237,0.5)" }} />
+                      <div className="w-full rounded-b" style={{ height: `${(d.appointments / maxDay) * 150}px`, background: "rgba(245,158,11,0.5)" }} />
                     </div>
-                    <span className="text-[10px]" style={{ color: "var(--text-xdim)" }}>{d.day}</span>
+                    {days <= 7 ? (
+                      <span className="text-[10px]" style={{ color: "var(--text-xdim)" }}>
+                        {DAY_NAMES[new Date(d.day).getDay()]}
+                      </span>
+                    ) : null}
                   </div>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="h-[200px] flex items-center justify-center">
-              <p className="text-sm" style={{ color: "var(--text-dim)" }}>Nu exista date.</p>
-            </div>
-          )}
-          <div className="flex items-center gap-4 mt-3">
-            {[{ label: "Apeluri", color: "rgba(34,197,94,0.6)" }, { label: "Mesaje", color: "rgba(124,58,237,0.5)" }, { label: "Programari", color: "rgba(245,158,11,0.5)" }].map((l) => (
-              <div key={l.label} className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm" style={{ background: l.color }} />
-                <span className="text-[10px]" style={{ color: "var(--text-dim)" }}>{l.label}</span>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Peak hours heatmap */}
-        <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-          <h3 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white mb-4">Ore de varf</h3>
-          {demo ? (
-            <div className="flex flex-col gap-2">
-              {peakHours.map((h) => (
-                <div key={h.hour} className="flex items-center gap-3">
-                  <span className="text-xs w-12 shrink-0" style={{ color: "var(--text-dim)" }}>{h.hour}</span>
-                  <div className="flex-1 h-6 rounded-md overflow-hidden" style={{ background: "rgba(255,255,255,0.03)" }}>
-                    <div
-                      className="h-full rounded-md transition-all"
-                      style={{
-                        width: `${(h.value / maxHour) * 100}%`,
-                        background: h.value > 14 ? "rgba(124,58,237,0.5)" : h.value > 8 ? "rgba(124,58,237,0.3)" : "rgba(124,58,237,0.15)",
-                      }}
-                    />
+              <div className="flex items-center gap-4 mt-3">
+                {[
+                  { label: "Apeluri", color: "rgba(34,197,94,0.6)" },
+                  { label: "Mesaje", color: "rgba(124,58,237,0.5)" },
+                  { label: "Programări", color: "rgba(245,158,11,0.5)" },
+                ].map((l) => (
+                  <div key={l.label} className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-sm" style={{ background: l.color }} />
+                    <span className="text-[10px]" style={{ color: "var(--text-dim)" }}>{l.label}</span>
                   </div>
-                  <span className="text-xs w-6 text-right" style={{ color: "var(--text-dim)" }}>{h.value}</span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="h-[200px] flex items-center justify-center">
-              <p className="text-sm" style={{ color: "var(--text-dim)" }}>Nu exista date.</p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Top services */}
-      <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-        <h3 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white mb-4">Top servicii solicitate</h3>
-        {demo ? (
-          <div className="flex flex-col gap-3">
-            {topServices.map((s, i) => (
-              <div key={s.name} className="flex items-center gap-4">
-                <span className="text-xs font-bold w-6 text-center" style={{ color: "var(--brand-light)" }}>#{i + 1}</span>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm text-white">{s.name}</span>
-                    <span className="text-xs" style={{ color: "var(--text-dim)" }}>{s.count} solicitari ({s.pct}%)</span>
-                  </div>
-                  <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.03)" }}>
-                    <div className="h-full rounded-full" style={{ width: `${s.pct}%`, background: "var(--brand)" }} />
-                  </div>
-                </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* When people book */}
+            <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+              <h3 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white mb-4">
+                Orele cele mai cerute
+              </h3>
+              {(report.peak_hours ?? []).length === 0 ? (
+                <div className="h-[200px] flex items-center justify-center">
+                  <p className="text-sm" style={{ color: "var(--text-dim)" }}>Nicio programare în această perioadă.</p>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  {report.peak_hours.map((h) => (
+                    <div key={h.hour} className="flex items-center gap-3">
+                      <span className="text-xs w-12 shrink-0" style={{ color: "var(--text-dim)" }}>
+                        {String(h.hour).padStart(2, "0")}:00
+                      </span>
+                      <div className="flex-1 h-6 rounded-md overflow-hidden" style={{ background: "rgba(255,255,255,0.03)" }}>
+                        <div
+                          className="h-full rounded-md"
+                          style={{
+                            width: `${(h.count / maxHour) * 100}%`,
+                            background: "rgba(124,58,237,0.45)",
+                          }}
+                        />
+                      </div>
+                      <span className="text-xs w-6 text-right" style={{ color: "var(--text-dim)" }}>{h.count}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
-        ) : (
-          <p className="text-sm py-8 text-center" style={{ color: "var(--text-dim)" }}>Nu exista date.</p>
-        )}
-      </div>
+
+          {/* Top services */}
+          <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+            <h3 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white mb-4">
+              Cele mai cerute servicii
+            </h3>
+            {(report.top_services ?? []).length === 0 ? (
+              <p className="text-sm py-8 text-center" style={{ color: "var(--text-dim)" }}>
+                Nicio programare în această perioadă.
+              </p>
+            ) : (
+              <div className="flex flex-col gap-3">
+                {report.top_services.map((s, i) => {
+                  const pct = totalServices > 0 ? Math.round((s.count / totalServices) * 100) : 0;
+                  return (
+                    <div key={s.name} className="flex items-center gap-4">
+                      <span className="text-xs font-bold w-6 text-center" style={{ color: "var(--brand-light)" }}>
+                        #{i + 1}
+                      </span>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="text-sm text-white">{s.name}</span>
+                          <span className="text-xs" style={{ color: "var(--text-dim)" }}>
+                            {s.count} {s.count === 1 ? "programare" : "programări"} ({pct}%)
+                          </span>
+                        </div>
+                        <div className="h-2 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.03)" }}>
+                          <div className="h-full rounded-full" style={{ width: `${pct}%`, background: "var(--brand)" }} />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 }

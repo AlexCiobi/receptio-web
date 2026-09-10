@@ -109,12 +109,11 @@ const nav = [
     ),
   },
   {
-    label: "Facturare",
-    href: "/dashboard/facturare",
+    label: "Utilizare",
+    href: "/dashboard/utilizare",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <rect x="3" y="3" width="14" height="14" rx="2" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M10 6v8M7.5 8.5c0-1.1.9-2 2.5-2s2.5.9 2.5 2-.9 1.5-2.5 2-2.5.9-2.5 2 .9 2 2.5 2 2.5-.9 2.5-2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M4 16V9M10 16V4M16 16v-5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -200,7 +199,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-white truncate">{user}</p>
                 <p className="text-xs truncate" style={{ color: "var(--text-xdim)" }}>
-                  Pachet Business
+                  {profile?.businessName ?? ""}
                 </p>
               </div>
               <button
