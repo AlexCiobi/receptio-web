@@ -14,6 +14,11 @@ export const dynamic = "force-dynamic";
 export default async function IntegrariPage() {
   const { business } = await session();
 
+  // The widget is only installable once there is a host to load it from. Saying
+  // "gata de instalat" while no API is deployed hands the client a script tag
+  // that fails silently on their own website.
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
+
   const googleConnected = business.booking_adapter === "google" && Boolean(business.google_calendar_id);
 
   const integrations: Integration[] = [
@@ -41,9 +46,9 @@ export default async function IntegrariPage() {
       name: "Chat pe site",
       description: "Un singur script pe site. Răspunde din aceeași bază de cunoștințe și poate face programări.",
       category: "Site",
-      connected: true,
-      detail: "gata de instalat",
-      whenMissing: "",
+      connected: Boolean(apiUrl),
+      detail: apiUrl ? "gata de instalat" : null,
+      whenMissing: "Serviciul care răspunde în chat nu este încă publicat.",
     },
     {
       id: "calendar",
@@ -67,5 +72,11 @@ export default async function IntegrariPage() {
     },
   ];
 
-  return <IntegrariClient integrations={integrations} widgetKey={business.widget_key} />;
+  return (
+    <IntegrariClient
+      integrations={integrations}
+      widgetKey={business.widget_key}
+      apiUrl={apiUrl}
+    />
+  );
 }

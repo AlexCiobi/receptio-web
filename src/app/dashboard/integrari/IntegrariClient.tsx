@@ -13,20 +13,20 @@ export type Integration = {
   whenMissing: string;
 };
 
-const WIDGET_HOST = process.env.NEXT_PUBLIC_API_URL ?? "https://api.recepta.ro";
-
 export function IntegrariClient({
   integrations,
   widgetKey,
+  apiUrl,
 }: {
   integrations: Integration[];
   widgetKey: string;
+  apiUrl: string;
 }) {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactTitle, setContactTitle] = useState("");
   const [toast, setToast] = useState("");
 
-  const snippet = `<script src="${WIDGET_HOST}/widget/embed.js" data-recepta-key="${widgetKey}" async></script>`;
+  const snippet = `<script src="${apiUrl}/widget/embed.js" data-recepta-key="${widgetKey}" async></script>`;
 
   const connected = integrations.filter((i) => i.connected);
   const missing = integrations.filter((i) => !i.connected);
@@ -113,7 +113,8 @@ export function IntegrariClient({
         </div>
       ) : null}
 
-      {/* The one integration a client can finish alone. */}
+      {/* The one integration a client can finish alone — once there is a host. */}
+      {apiUrl ? (
       <div className="rounded-xl p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
         <h2 className="text-sm font-semibold text-white">Instalarea chatului pe site</h2>
         <p className="text-xs mt-1 mb-3" style={{ color: "var(--text-dim)" }}>
@@ -133,6 +134,7 @@ export function IntegrariClient({
           Copiază codul
         </button>
       </div>
+      ) : null}
 
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} title={contactTitle} />
       <Toast message={toast} visible={!!toast} />
