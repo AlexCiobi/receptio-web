@@ -4,6 +4,12 @@ import { useState } from "react";
 import { EmptyState } from "@/components/dashboard/EmptyState";
 import { CHANNEL_LABEL, CHANNEL_STYLE, formatDate, formatTime } from "@/lib/dashboard/format";
 
+/** Whether the customer was told — read from what was actually sent, never assumed. */
+export type Notice = {
+  confirmation?: { channel: string; at: string };
+  reminder?: { at: string; sent: boolean };
+};
+
 export type Appointment = {
   id: string;
   client: string;
@@ -13,7 +19,34 @@ export type Appointment = {
   startsAt: string;
   status: string;
   source: string;
+  notice: Notice;
 };
+
+function NoticeCell({ notice, timezone }: { notice: Notice; timezone: string }) {
+  const { confirmation, reminder } = notice;
+  if (!confirmation && !reminder) {
+    return <span className="text-xs" style={{ color: "var(--text-xdim)" }}>—</span>;
+  }
+  return (
+    <div className="flex flex-col gap-0.5 text-xs">
+      {confirmation &&
+        (confirmation.channel === "none" ? (
+          <span style={{ color: "#f59e0b" }}>Fără număr — n-a putut fi anunțat</span>
+        ) : (
+          <span style={{ color: "#22c55e" }}>
+            Confirmare · {CHANNEL_LABEL[confirmation.channel] ?? confirmation.channel},{" "}
+            {formatTime(confirmation.at, timezone)}
+          </span>
+        ))}
+      {reminder && (
+        <span style={{ color: reminder.sent ? "#22c55e" : "var(--text-dim)" }}>
+          Reamintire · {reminder.sent ? "trimisă" : "programată"} {formatDate(reminder.at, timezone)},{" "}
+          {formatTime(reminder.at, timezone)}
+        </span>
+      )}
+    </div>
+  );
+}
 
 const statusStyles: Record<string, { bg: string; color: string; label: string }> = {
   confirmed: { bg: "rgba(34,197,94,0.1)", color: "#22c55e", label: "Confirmată" },
@@ -102,7 +135,7 @@ export function ProgramariClient({
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                  {["Client", "Serviciu", "Coleg", "Data", "Ora", "Sursă", "Status"].map((h) => (
+                  {["Client", "Serviciu", "Coleg", "Data", "Ora", "Sursă", "Status", "Client anunțat"].map((h) => (
                     <th key={h} className="text-left px-5 py-3 text-xs font-semibold" style={{ color: "var(--text-dim)" }}>
                       {h}
                     </th>
@@ -140,6 +173,9 @@ export function ProgramariClient({
                         <span className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ background: st.bg, color: st.color }}>
                           {st.label}
                         </span>
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <NoticeCell notice={a.notice} timezone={timezone} />
                       </td>
                     </tr>
                   );

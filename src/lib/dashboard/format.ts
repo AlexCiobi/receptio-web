@@ -72,6 +72,8 @@ export const CHANNEL_LABEL: Record<string, string> = {
   whatsapp: "WhatsApp",
   web: "Chat",
   manual: "Manual",
+  sms: "SMS",
+  email: "email",
 };
 
 export const CHANNEL_STYLE: Record<string, { bg: string; color: string }> = {
