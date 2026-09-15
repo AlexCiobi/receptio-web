@@ -30,7 +30,7 @@ export default async function IntegrariPage() {
       category: "Voce",
       connected: Boolean(business.voice_number),
       detail: business.voice_number ?? null,
-      whenMissing: "Trebuie un număr de telefon direcționat către Recepta.",
+      whenMissing: "Trebuie un număr de telefon direcționat către Receptio.",
     },
     {
       id: "whatsapp",
@@ -58,7 +58,7 @@ export default async function IntegrariPage() {
       category: "Calendar",
       connected: googleConnected,
       detail: googleConnected ? business.google_calendar_id : null,
-      whenMissing: "Fără conectare, programările se țin în agenda Recepta.",
+      whenMissing: "Fără conectare, programările se țin în agenda Receptio.",
     },
     {
       id: "reviews",

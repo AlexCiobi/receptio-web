@@ -54,7 +54,7 @@ export function SignOff({ frame, fps }: { frame: number; fps: number }) {
             color: TEXT,
           }}
         >
-          recepta
+          receptio
         </div>
       </div>
 
@@ -85,7 +85,7 @@ export function SignOff({ frame, fps }: { frame: number; fps: number }) {
           transform: `translateY(${interpolate(url, [0, 1], [18, 0])}px)`,
         }}
       >
-        recepta.ro
+        receptio.ro
       </div>
     </AbsoluteFill>
   );

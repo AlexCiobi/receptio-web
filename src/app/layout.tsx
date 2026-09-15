@@ -14,8 +14,8 @@ const body = DM_Sans({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const SITE_URL = "https://recepta.ro";
-const TITLE = "Recepta | Recepționerul AI care răspunde non-stop";
+const SITE_URL = "https://receptio.ro";
+const TITLE = "Receptio | Recepționerul AI care răspunde non-stop";
 const DESCRIPTION =
   "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.";
 
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: TITLE,
-    template: "%s | Recepta",
+    template: "%s | Receptio",
   },
   description: DESCRIPTION,
-  applicationName: "Recepta",
+  applicationName: "Receptio",
   openGraph: {
     type: "website",
     locale: "ro_RO",
-    siteName: "Recepta",
+    siteName: "Receptio",
     url: SITE_URL,
     title: TITLE,
     description: DESCRIPTION,

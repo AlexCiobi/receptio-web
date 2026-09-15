@@ -8,7 +8,7 @@ type LogoProps = {
 };
 
 /**
- * Recepta wordmark: speech-bubble mark with a signal arc, plus the name.
+ * Receptio wordmark: speech-bubble mark with a signal arc, plus the name.
  * Inline SVG so it stays crisp at any size, inherits the theme, and costs
  * ~2 KB instead of the 1 MB raster it replaces.
  */
@@ -23,7 +23,7 @@ export default function Logo({ height = 36, className = "", muted = false }: Log
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Recepta"
+      aria-label="Receptio"
       className={className}
       style={muted ? { opacity: 0.4 } : undefined}
     >
@@ -56,7 +56,7 @@ export default function Logo({ height = 36, className = "", muted = false }: Log
         fontWeight="600"
         letterSpacing="-0.4"
       >
-        recepta
+        receptio
       </text>
     </svg>
   );

@@ -158,7 +158,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                 R
               </div>
               <span className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
-                recepta
+                receptio
               </span>
             </Link>
           </div>
@@ -227,7 +227,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
               R
             </div>
             <span className="font-[family-name:var(--font-bricolage)] text-base font-bold text-white">
-              recepta
+              receptio
             </span>
           </Link>
           <div className="flex items-center gap-2">

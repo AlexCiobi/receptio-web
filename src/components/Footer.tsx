@@ -43,7 +43,7 @@ export default function Footer() {
       </div>
 
       <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p className="text-[12px] text-[var(--text-xdim)]">&copy; 2026 Recepta. Toate drepturile rezervate.</p>
+        <p className="text-[12px] text-[var(--text-xdim)]">&copy; 2026 Receptio. Toate drepturile rezervate.</p>
         <div className="flex gap-5">
           <Link href="/termeni" className="text-[12px] text-[var(--text-xdim)] hover:text-[var(--brand-light)] transition">Termeni</Link>
           <Link href="/confidentialitate" className="text-[12px] text-[var(--text-xdim)] hover:text-[var(--brand-light)] transition">Confidențialitate</Link>

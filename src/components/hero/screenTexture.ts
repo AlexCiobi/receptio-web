@@ -78,7 +78,7 @@ export function createScreenTexture(
     ctx.fillText("R", 49, 141);
 
     ctx.font = "600 27px system-ui, sans-serif";
-    ctx.fillText("Recepta AI", 100, 126);
+    ctx.fillText("Receptio AI", 100, 126);
 
     ctx.fillStyle = "#22c55e";
     ctx.beginPath();

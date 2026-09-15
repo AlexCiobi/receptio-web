@@ -26,7 +26,7 @@ export function IntegrariClient({
   const [contactTitle, setContactTitle] = useState("");
   const [toast, setToast] = useState("");
 
-  const snippet = `<script src="${apiUrl}/widget/embed.js" data-recepta-key="${widgetKey}" async></script>`;
+  const snippet = `<script src="${apiUrl}/widget/embed.js" data-receptio-key="${widgetKey}" async></script>`;
 
   const connected = integrations.filter((i) => i.connected);
   const missing = integrations.filter((i) => !i.connected);

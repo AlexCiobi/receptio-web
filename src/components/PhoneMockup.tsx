@@ -69,7 +69,7 @@ export default function PhoneMockup() {
               R
             </div>
             <div>
-              <div className="text-white text-[13px] font-semibold">Recepta AI</div>
+              <div className="text-white text-[13px] font-semibold">Receptio AI</div>
               <div className="text-[var(--emerald)] text-[10px] font-medium flex items-center gap-1.5">
                 <span
                   className="w-1.5 h-1.5 bg-[var(--emerald)] rounded-full"
@@ -124,7 +124,7 @@ export default function PhoneMockup() {
               >
                 {m.type === "ai" && (
                   <div className="text-[8px] font-bold tracking-[0.1em] uppercase text-[var(--brand-light)] mb-0.5">
-                    Recepta
+                    Receptio
                   </div>
                 )}
                 {m.text}

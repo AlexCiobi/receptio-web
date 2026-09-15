@@ -17,7 +17,7 @@ const LINES: {
 }[] = [
   { at: 8, hold: 52, text: "21:40", sub: "Recepția e închisă.", size: 128 },
   { at: 74, hold: 48, text: "Apel pierdut", sub: "Clientul sună în altă parte.", colour: RED, size: 96 },
-  { at: 140, hold: 60, text: "Recepta răspunde", sub: "La primul apel.", size: 92 },
+  { at: 140, hold: 60, text: "Receptio răspunde", sub: "La primul apel.", size: 92 },
   { at: 244, hold: 62, text: "Și pe WhatsApp", sub: "Aceleași date, același răspuns.", size: 90 },
 ];
 

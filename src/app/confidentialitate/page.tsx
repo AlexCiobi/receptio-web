@@ -24,7 +24,7 @@ export default function ConfidentialitatePage() {
 
             <div>
               <p className="text-base leading-relaxed">
-                Recepta SRL respectă și protejează confidențialitatea datelor tale cu caracter personal în
+                Receptio SRL respectă și protejează confidențialitatea datelor tale cu caracter personal în
                 conformitate cu Regulamentul (UE) 2016/679 (GDPR) și legislația română aplicabilă. Această
                 politică explică ce date colectăm, de ce le colectăm și cum le folosim.
               </p>
@@ -35,7 +35,7 @@ export default function ConfidentialitatePage() {
                 1. Date pe care le colectăm
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                Colectăm următoarele categorii de date, în funcție de modul în care interacționezi cu Recepta:
+                Colectăm următoarele categorii de date, în funcție de modul în care interacționezi cu Receptio:
               </p>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
                 <li><strong className="text-white">Date de cont:</strong> nume, adresă de email, număr de telefon, denumirea afacerii, datele de facturare.</li>
@@ -51,7 +51,7 @@ export default function ConfidentialitatePage() {
                 2. Cum folosim datele
               </h2>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
-                <li>Furnizarea, mentinerea și imbunatatirea Serviciului Recepta.</li>
+                <li>Furnizarea, mentinerea și imbunatatirea Serviciului Receptio.</li>
                 <li>Procesarea platilor și gestionarea abonamentelor.</li>
                 <li>Trimiterea de notificări operationale și mesaje de suport tehnic.</li>
                 <li>Analiza statisticilor agregate de utilizare pentru dezvoltarea platformei.</li>
@@ -161,11 +161,11 @@ export default function ConfidentialitatePage() {
                 }}
               >
                 <p><strong className="text-white">Email DPO:</strong>{" "}
-                  <a href="mailto:dpo@recepta.ro" className="transition-colors hover:text-white" style={{ color: "var(--brand-light)" }}>
-                    dpo@recepta.ro
+                  <a href="mailto:dpo@receptio.ro" className="transition-colors hover:text-white" style={{ color: "var(--brand-light)" }}>
+                    dpo@receptio.ro
                   </a>
                 </p>
-                <p><strong className="text-white">Adresa:</strong> Recepta SRL, România</p>
+                <p><strong className="text-white">Adresa:</strong> Receptio SRL, România</p>
               </div>
             </div>
 

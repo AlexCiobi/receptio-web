@@ -32,7 +32,7 @@ const KEYS: Key[] = [
   { at: 68, z: -180, x: 0, y: 0, rotY: -46, rotX: 4, rotZ: 5 },
   { at: 76, z: -340, x: 30, y: -10, rotY: 16, rotX: -2, rotZ: -3 },
   { at: 118, z: -520, x: -40, y: 10, rotY: -6, rotX: 3, rotZ: 2 },
-  // whip: Recepta picks up
+  // whip: Receptio picks up
   { at: 132, z: -120, x: 0, y: 0, rotY: 52, rotX: -6, rotZ: -7 },
   { at: 146, z: -300, x: -20, y: 0, rotY: -14, rotX: 2, rotZ: 2 },
   { at: 205, z: -420, x: 40, y: -14, rotY: 18, rotX: -5, rotZ: -3 },

@@ -203,7 +203,7 @@ function Solution() {
                   R
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-white">Recepta</div>
+                  <div className="text-sm font-semibold text-white">Receptio</div>
                   <div
                     className="text-xs flex items-center gap-1.5"
                     style={{ color: "var(--emerald)" }}

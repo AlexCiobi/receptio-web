@@ -231,7 +231,7 @@ function Answered({ frame, fps }: { frame: number; fps: number }) {
       />
 
       <div style={{ fontFamily: HEADING, fontWeight: 600, fontSize: 38, color: TEXT }}>
-        Recepta
+        Receptio
       </div>
 
       <div
@@ -316,7 +316,7 @@ function ChatScreen({ frame, fps }: { frame: number; fps: number }) {
         </div>
         <div>
           <div style={{ fontFamily: HEADING, fontWeight: 600, fontSize: 22, color: TEXT }}>
-            Recepta
+            Receptio
           </div>
           <div style={{ fontFamily: BODY, fontSize: 17, color: GREEN }}>online</div>
         </div>

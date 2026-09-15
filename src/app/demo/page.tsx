@@ -5,7 +5,7 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 import DemoForm from "./DemoForm";
 
 export const metadata: Metadata = {
-  title: "Demo Recepta",
+  title: "Demo Receptio",
   description:
     "Solicită un demo personalizat. Îți arătăm cum funcționează recepționerul, adaptat afacerii tale.",
 };

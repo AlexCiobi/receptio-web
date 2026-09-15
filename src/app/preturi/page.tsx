@@ -569,7 +569,7 @@ function ROISection() {
                 </div>
               </div>
 
-              {/* Recepta */}
+              {/* Receptio */}
               <div
                 className="flex flex-col gap-4 p-7 rounded-2xl"
                 style={{
@@ -590,7 +590,7 @@ function ROISection() {
                     </svg>
                   </div>
                   <span className="font-[family-name:var(--font-bricolage)] text-base font-semibold" style={{ color: "var(--brand-light)" }}>
-                    Recepta Business
+                    Receptio Business
                   </span>
                 </div>
                 <div className="font-[family-name:var(--font-bricolage)] text-4xl font-bold text-white">

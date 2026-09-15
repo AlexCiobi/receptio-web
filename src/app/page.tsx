@@ -9,7 +9,7 @@ import StatsSection from "./StatsSection";
 import FAQSection from "./FAQSection";
 
 export const metadata: Metadata = {
-  title: "Recepta | Recepționerul AI care răspunde non-stop",
+  title: "Receptio | Recepționerul AI care răspunde non-stop",
   description:
     "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.",
 };

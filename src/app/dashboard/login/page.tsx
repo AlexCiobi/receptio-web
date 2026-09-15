@@ -76,7 +76,7 @@ function LoginForm() {
             R
           </div>
           <span className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white">
-            recepta
+            receptio
           </span>
         </div>
 
@@ -159,7 +159,7 @@ function LoginForm() {
         </div>
 
         <p className="text-xs text-center mt-6" style={{ color: "var(--text-xdim)" }}>
-          recepta.ro · Panou de administrare
+          receptio.ro · Panou de administrare
         </p>
       </div>
     </div>

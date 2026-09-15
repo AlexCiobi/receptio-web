@@ -36,7 +36,7 @@ export function ContactModal({ open, onClose, title }: { open: boolean; onClose:
 
         <div className="flex flex-col gap-3">
           <a
-            href="mailto:contact@recepta.ro"
+            href="mailto:contact@receptio.ro"
             className="flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all hover:-translate-y-0.5"
             style={{ background: "rgba(124,58,237,0.06)", border: "1px solid rgba(124,58,237,0.15)" }}
           >
@@ -48,7 +48,7 @@ export function ContactModal({ open, onClose, title }: { open: boolean; onClose:
             </div>
             <div>
               <p className="text-sm font-medium text-white">Email</p>
-              <p className="text-xs" style={{ color: "var(--brand-light)" }}>contact@recepta.ro</p>
+              <p className="text-xs" style={{ color: "var(--brand-light)" }}>contact@receptio.ro</p>
             </div>
           </a>
 
