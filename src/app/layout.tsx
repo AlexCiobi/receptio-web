@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const heading = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -14,7 +15,6 @@ const body = DM_Sans({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const SITE_URL = "https://receptio.ro";
 const TITLE = "Receptio | Recepționerul AI care răspunde non-stop";
 const DESCRIPTION =
   "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.";
