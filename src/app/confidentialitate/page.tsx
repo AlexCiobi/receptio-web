@@ -128,7 +128,7 @@ export default function ConfidentialitatePage() {
             </div>
 
             <div>
-              <h2 className="font-[family-name:var(--font-bricolage)] text-xl font-semibold text-white mb-3">
+              <h2 id="cookie-uri" className="font-[family-name:var(--font-bricolage)] text-xl font-semibold text-white mb-3 scroll-mt-28">
                 7. Cookie-uri
               </h2>
               <p className="text-sm leading-relaxed mb-3">

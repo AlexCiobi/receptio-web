@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Recepționerul funcționează și pe WhatsApp?",
-    a: "Da, modulul WhatsApp este disponibil separat (400 RON/lună) sau inclus în pachetele Duo, Business și Total. Botul WhatsApp răspunde la mesaje, face programări și trimite confirmări.",
+    a: "Da, modulul WhatsApp este disponibil separat sau inclus în pachetele Duo, Business și Total. Botul WhatsApp răspunde la mesaje, face programări și trimite confirmări. Pentru preț, scrie-ne pe contact@receptio.ro.",
   },
   {
     q: "Pot anula oricând?",

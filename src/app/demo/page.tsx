@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import DemoForm from "./DemoForm";
@@ -189,15 +188,15 @@ function BottomCTA() {
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 text-center">
         <RevealOnScroll>
           <p className="text-sm mb-3" style={{ color: "var(--text-dim)" }}>
-            Preferi să afli mai intai preturile?
+            Preferi să afli mai întâi prețul?
           </p>
-          <Link
-            href="/preturi"
+          <a
+            href="mailto:contact@receptio.ro"
             className="text-sm font-semibold transition-colors hover:text-white"
             style={{ color: "var(--brand-light)" }}
           >
-            Vezi planurile și preturile →
-          </Link>
+            Scrie-ne pe contact@receptio.ro →
+          </a>
         </RevealOnScroll>
       </div>
     </section>

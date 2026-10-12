@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const values = [
   {
     title: "Transparență",
-    desc: "Prețuri clare, afișate public, fără costuri ascunse. Știi exact ce plătești în fiecare lună, încă din prima zi.",
+    desc: "Ofertă clară, fără costuri ascunse. Știi exact ce plătești în fiecare lună, încă din prima zi.",
     icon: (
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
         <path
@@ -85,109 +85,38 @@ export default function DesprePage() {
 
       {/* Story */}
       <section className="py-20 md:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-            <RevealOnScroll>
-              <div
-                className="relative rounded-3xl overflow-hidden aspect-square max-w-[460px]"
-                style={{
-                  background: "linear-gradient(135deg, rgba(124,58,237,0.12), rgba(99,102,241,0.06))",
-                  border: "1px solid rgba(124,58,237,0.18)",
-                }}
-              >
-                {/* Founder avatar illustration */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg width="240" height="280" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    {/* Decorative rings behind */}
-                    <circle cx="120" cy="120" r="110" stroke="rgba(167,139,250,0.06)" strokeWidth="1" strokeDasharray="6 4" />
-                    <circle cx="120" cy="120" r="95" stroke="rgba(167,139,250,0.04)" strokeWidth="0.8" />
-                    {/* Head */}
-                    <ellipse cx="120" cy="105" rx="42" ry="46" fill="url(#skin)" />
-                    {/* Ears */}
-                    <ellipse cx="78" cy="108" rx="6" ry="9" fill="url(#skin)" />
-                    <ellipse cx="162" cy="108" rx="6" ry="9" fill="url(#skin)" />
-                    {/* Hair */}
-                    <path d="M78 95c0-25 19-44 42-44s42 19 42 44c0 2-0.5 4-1 6 0-23-17-41-41-41s-41 18-41 41c-0.5-2-1-4-1-6z" fill="#1c1425" />
-                    <path d="M82 100c-1-20 15-40 38-40s39 20 38 40" fill="#1c1425" opacity="0.7" />
-                    <path d="M80 98c2-22 18-38 40-38s38 16 40 38" fill="#241830" opacity="0.4" />
-                    {/* Eyes */}
-                    <ellipse cx="106" cy="108" rx="4" ry="4.5" fill="#1c1425" />
-                    <ellipse cx="134" cy="108" rx="4" ry="4.5" fill="#1c1425" />
-                    <ellipse cx="107" cy="107" rx="1.5" ry="1.5" fill="rgba(255,255,255,0.3)" />
-                    <ellipse cx="135" cy="107" rx="1.5" ry="1.5" fill="rgba(255,255,255,0.3)" />
-                    {/* Eyebrows */}
-                    <path d="M99 98c2-2 6-3 11-2" stroke="#1c1425" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-                    <path d="M130 96c5-1 9 0 11 2" stroke="#1c1425" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-                    {/* Nose */}
-                    <path d="M118 112c1 4 2 7 2 7s2-1 4 0" stroke="#c4956a" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.5" />
-                    {/* Smile */}
-                    <path d="M110 122c4 5 16 5 20 0" stroke="#c4956a" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-                    {/* Neck */}
-                    <rect x="110" y="148" width="20" height="14" rx="4" fill="url(#skin)" />
-                    {/* Body / shirt */}
-                    <path d="M64 260c0-35 25-62 56-62s56 27 56 62" fill="url(#shirt)" />
-                    {/* Collar */}
-                    <path d="M105 198l15 14 15-14" stroke="rgba(167,139,250,0.3)" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                    <path d="M110 198l10 10 10-10" stroke="rgba(167,139,250,0.15)" strokeWidth="1" fill="none" strokeLinecap="round" />
-                    {/* Brand icon on shirt */}
-                    <circle cx="120" cy="228" r="8" fill="rgba(124,58,237,0.2)" stroke="rgba(167,139,250,0.15)" strokeWidth="0.8" />
-                    <text x="120" y="232" textAnchor="middle" fill="rgba(167,139,250,0.4)" fontSize="10" fontWeight="700">R</text>
-                    <defs>
-                      <linearGradient id="skin" x1="120" y1="60" x2="120" y2="160" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#dba67a" />
-                        <stop offset="100%" stopColor="#c9956b" />
-                      </linearGradient>
-                      <linearGradient id="shirt" x1="120" y1="198" x2="120" y2="260" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#4c1d95" />
-                        <stop offset="100%" stopColor="#6d28d9" />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                </div>
-                <div className="absolute bottom-8 left-8 right-8">
-                  <div
-                    className="rounded-2xl px-5 py-4"
-                    style={{
-                      background: "rgba(0,0,0,0.4)",
-                      border: "1px solid rgba(167,139,250,0.1)",
-                      backdropFilter: "blur(12px)",
-                    }}
-                  >
-                    <p className="text-sm font-semibold text-white mb-0.5">Alexandru Ciobanu</p>
-                    <p className="text-xs" style={{ color: "var(--text-xdim)" }}>Fondator, Receptio</p>
-                  </div>
-                </div>
+        <div className="max-w-[720px] mx-auto px-6 md:px-12">
+          <RevealOnScroll>
+            <div className="flex flex-col gap-6">
+              <span className="sec-tag self-start">Povestea noastră</span>
+              <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold text-white leading-tight">
+                Construit de un antreprenor,{" "}
+                <span style={{ color: "var(--brand-light)" }}>pentru antreprenori.</span>
+              </h2>
+              <div className="flex flex-col gap-4 text-base leading-relaxed" style={{ color: "var(--text-dim)" }}>
+                <p>
+                  Receptio a pornit de la o observație concretă: micro-întreprinderile românești:
+                  cabinetele dentare, salonele, restaurantele, service-urile auto, pierd zilnic clienți
+                  pentru ca nu au pe cineva disponibil să preia fiecare apel. Un recepționer uman costa
+                  între 3.500 și 5.000 RON pe lună și lucrează opt ore pe zi. Clienții sună și la 21:00.
+                </p>
+                <p>
+                  Misiunea Receptio este simplă: să aducă tehnologia AI la îndemâna oricărei afaceri mici,
+                  la un preț accesibil și cu o experiență de utilizare cu adevărat simplă. Nu vrem să vindem
+                  software complicat. Vrem să rezolvăm o problemă reală pentru oameni care au treabă de făcut.
+                </p>
+                <p>
+                  Construim Receptio din România, cu România în minte. Limbajul, nuanțele, felul în care
+                  vorbesc oamenii la telefon, toate contează. Nu e un produs generic tradus în română. E
+                  făcut de la zero pentru piața locală.
+                </p>
               </div>
-            </RevealOnScroll>
-
-            <RevealOnScroll>
-              <div className="flex flex-col gap-6">
-                <span className="sec-tag">Povestea noastră</span>
-                <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold text-white leading-tight">
-                  Construit de un antreprenor,{" "}
-                  <span style={{ color: "var(--brand-light)" }}>pentru antreprenori.</span>
-                </h2>
-                <div className="flex flex-col gap-4 text-base leading-relaxed" style={{ color: "var(--text-dim)" }}>
-                  <p>
-                    Receptio a pornit de la o observație concretă: micro-întreprinderile românești:
-                    cabinetele dentare, salonele, restaurantele, service-urile auto, pierd zilnic clienți
-                    pentru ca nu au pe cineva disponibil să preia fiecare apel. Un recepționer uman costa
-                    între 3.500 și 5.000 RON pe lună și lucrează opt ore pe zi. Clienții sună și la 21:00.
-                  </p>
-                  <p>
-                    Misiunea Receptio este simplă: să aducă tehnologia AI la îndemâna oricărei afaceri mici,
-                    la un preț accesibil și cu o experiență de utilizare cu adevărat simplă. Nu vrem să vindem
-                    software complicat. Vrem să rezolvăm o problemă reală pentru oameni care au treabă de făcut.
-                  </p>
-                  <p>
-                    Construim Receptio din România, cu România în minte. Limbajul, nuanțele, felul în care
-                    vorbesc oamenii la telefon, toate contează. Nu e un produs generic tradus în română. E
-                    făcut de la zero pentru piața locală.
-                  </p>
-                </div>
+              <div className="pt-2">
+                <p className="text-base font-semibold text-white">Alexandru Ciobanu</p>
+                <p className="text-sm" style={{ color: "var(--text-xdim)" }}>Fondator, Receptio</p>
               </div>
-            </RevealOnScroll>
-          </div>
+            </div>
+          </RevealOnScroll>
         </div>
       </section>
 

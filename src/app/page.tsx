@@ -11,7 +11,7 @@ import FAQSection from "./FAQSection";
 export const metadata: Metadata = {
   title: "Receptio | Recepționerul AI care răspunde non-stop",
   description:
-    "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.",
+    "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop.",
 };
 
 /* ─────────────────────────────────────────────
@@ -362,7 +362,6 @@ function Modules() {
     {
       emoji: "📞",
       name: "Agent vocal",
-      price: "800",
       desc: "Preia apeluri telefonice non-stop, face programări direct în calendar și trimite SMS de confirmare. Voce naturală în română.",
       features: ["Disponibil 24/7", "Programări automate", "SMS confirmare", "Transfer la om"],
       span: "md:col-span-2 md:row-span-2",
@@ -371,7 +370,6 @@ function Modules() {
     {
       emoji: "💬",
       name: "WhatsApp Business",
-      price: "400",
       desc: "Răspunde instant pe WhatsApp. Programări, întrebări, remindere, toate automat.",
       features: ["Răspunsuri instant", "Remindere automate"],
       span: "",
@@ -380,7 +378,6 @@ function Modules() {
     {
       emoji: "🌐",
       name: "Chat pe site",
-      price: "250",
       desc: "Widget de chat integrat pe site-ul tău. Vizitatorii primesc răspuns în secunde.",
       features: ["Widget personalizabil", "Lead capture"],
       span: "",
@@ -389,7 +386,6 @@ function Modules() {
     {
       emoji: "⭐",
       name: "Răspunsuri review-uri",
-      price: "200",
       desc: "Răspunsuri personalizate la review-urile de pe Google, automat.",
       features: ["Google Business", "Ton personalizat"],
       span: "",
@@ -398,7 +394,6 @@ function Modules() {
     {
       emoji: "📧",
       name: "Email automation",
-      price: "200",
       desc: "Confirmări, remindere și follow-up-uri trimise automat prin email.",
       features: ["Confirmări automate", "Follow-up-uri"],
       span: "",
@@ -474,11 +469,8 @@ function Modules() {
               </ul>
 
               <div className="flex items-end justify-between mt-auto">
-                <div className="font-[family-name:var(--font-bricolage)] text-4xl font-bold text-white">
-                  800{" "}
-                  <span className="text-base font-normal" style={{ color: "var(--text-dim)" }}>
-                    RON/lună
-                  </span>
+                <div className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white">
+                  Preț la cerere
                 </div>
                 <Link
                   href="/demo"
@@ -505,8 +497,8 @@ function Modules() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xl">{mod.emoji}</span>
-                  <span className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
-                    {mod.price} <span className="text-xs font-normal" style={{ color: "var(--text-xdim)" }}>RON</span>
+                  <span className="text-xs" style={{ color: "var(--text-xdim)" }}>
+                    Preț la cerere
                   </span>
                 </div>
                 <h3 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white">
@@ -540,7 +532,7 @@ function Modules() {
 function Comparison() {
   const rows = [
     { feature: "Disponibilitate", us: "24/7, inclusiv sărbători", them: "8h/zi, 5 zile/săpt." },
-    { feature: "Cost lunar", us: "De la 400 RON", them: "~4.000 RON" },
+    { feature: "Cost lunar", us: "Mult sub un salariu", them: "~4.000 RON" },
     { feature: "Timp de răspuns", us: "< 3 secunde", them: "Variabil" },
     { feature: "Limbi vorbite", us: "Română, engleză + altele la cerere", them: "O singură limbă" },
     { feature: "Scalabilitate", us: "Nelimitat", them: "1 apel la un moment dat" },
@@ -599,85 +591,34 @@ function Comparison() {
    PRICING PREVIEW
 ───────────────────────────────────────────── */
 function PricingPreview() {
-  const plans = [
-    {
-      name: "Duo",
-      price: "1.000",
-      desc: "Voice + WhatsApp",
-      popular: false,
-    },
-    {
-      name: "Business",
-      price: "1.100",
-      desc: "Voice + WhatsApp + Chat",
-      popular: true,
-    },
-    {
-      name: "Total",
-      price: "1.500",
-      desc: "Toate modulele",
-      popular: false,
-    },
-  ];
-
   return (
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <RevealOnScroll className="text-center mb-14">
+        <RevealOnScroll className="text-center mb-10">
           <span className="sec-tag">
             <span className="td" />
             PREȚURI
           </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
-            Simplu și transparent
+            Ofertă făcută pe afacerea ta
           </h2>
-          <p className="text-base max-w-[440px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Plătești lunar, anulezi oricând. Fără surprize.
+          <p className="text-base max-w-[480px] mx-auto" style={{ color: "var(--text-dim)" }}>
+            Prețul depinde de canalele de care ai nevoie. Scrie-ne și îți trimitem oferta.
           </p>
         </RevealOnScroll>
 
-        <RevealOnScroll stagger className="grid md:grid-cols-3 gap-5 max-w-[900px] mx-auto">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`rv relative flex flex-col items-center gap-4 p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 text-center ${
-                plan.popular ? "md:-translate-y-2" : ""
-              }`}
-              style={{
-                background: plan.popular
-                  ? "linear-gradient(135deg, rgba(124,58,237,0.12), rgba(99,102,241,0.06))"
-                  : "var(--surface)",
-                border: plan.popular
-                  ? "1px solid rgba(124,58,237,0.25)"
-                  : "1px solid var(--border)",
-                boxShadow: plan.popular ? "0 0 60px rgba(124,58,237,0.08)" : "none",
-              }}
-            >
-              {plan.popular && (
-                <span
-                  className="absolute -top-3 text-[10px] font-bold px-4 py-1.5 rounded-full tracking-wider"
-                  style={{
-                    background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                    color: "#fff",
-                    boxShadow: "0 0 16px rgba(124,58,237,0.4)",
-                  }}
-                >
-                  CEL MAI POPULAR
-                </span>
-              )}
-              <div className={`font-[family-name:var(--font-bricolage)] text-lg font-semibold text-white ${plan.popular ? "mt-2" : ""}`}>
-                {plan.name}
-              </div>
-              <div className="font-[family-name:var(--font-bricolage)] text-4xl font-bold text-white">
-                {plan.price}{" "}
-                <span className="text-base font-normal" style={{ color: "var(--text-dim)" }}>RON/lună</span>
-              </div>
-              <div className="text-sm" style={{ color: "var(--text-dim)" }}>{plan.desc}</div>
-            </div>
-          ))}
-        </RevealOnScroll>
-
-        <RevealOnScroll className="text-center mt-8">
+        <RevealOnScroll className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="mailto:contact@receptio.ro"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1"
+            style={{
+              background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
+              boxShadow: "0 0 32px rgba(124,58,237,0.4)",
+            }}
+          >
+            Scrie-ne pe contact@receptio.ro
+            <ArrowRight />
+          </a>
           <Link
             href="/preturi"
             className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
@@ -687,7 +628,7 @@ function PricingPreview() {
               background: "var(--surface)",
             }}
           >
-            Vezi toate pachetele
+            Vezi modulele și pachetele
             <ArrowRight />
           </Link>
         </RevealOnScroll>
@@ -720,7 +661,7 @@ function Benefits() {
         </svg>
       ),
       title: "Costuri reduse semnificativ",
-      desc: "De la 400 RON/lună, comparativ cu peste 4.000 RON pentru un recepționer angajat. Aceeași calitate, fără costuri salariale.",
+      desc: "Mult sub cei peste 4.000 RON pe lună ai unui recepționer angajat. Aceeași calitate, fără costuri salariale.",
       color: "#a78bfa",
     },
     {

@@ -83,7 +83,7 @@ export default function TermeniPage() {
                 4. Plăți și facturare
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                Serviciul este facturat lunar, în avans, conform planului selectat. Prețurile sunt afișate în RON
+                Serviciul este facturat lunar, în avans, conform ofertei acceptate. Prețurile sunt cele din oferta transmisă clientului, în RON,
                 cu TVA inclus, cu excepția cazurilor în care se specifică altfel. Factura este generată automat
                 la începutul fiecărei perioade de facturare.
               </p>

@@ -7,7 +7,7 @@ import PricingFAQ from "./PricingFAQ";
 export const metadata: Metadata = {
   title: "Prețuri",
   description:
-    "Prețuri transparente, fără surprize. Module individuale sau pachete cu discount. Plătești lunar, anulezi oricând.",
+    "Prețuri la cerere: module individuale sau pachete, cu ofertă făcută pe afacerea ta. Scrie-ne pe contact@receptio.ro.",
 };
 
 /* ─────────────────────────────────────────────
@@ -43,7 +43,7 @@ function Hero() {
             PREȚURI
           </span>
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white mt-4 mb-5">
-            Transparent.{" "}
+            Prețuri la cerere.{" "}
             <span
               className="inline-block bg-clip-text text-transparent"
               style={{
@@ -56,9 +56,20 @@ function Hero() {
             </span>
           </h1>
           <p className="text-lg max-w-[520px] mx-auto leading-relaxed" style={{ color: "var(--text-dim)" }}>
-            Alegi modulele de care ai nevoie sau un pachet cu discount.
+            Fiecare afacere are alte nevoi, așa că îți facem o ofertă pe măsură.
             Plătești lunar, anulezi oricând.
           </p>
+          <a
+            href="mailto:contact@receptio.ro"
+            className="inline-flex items-center gap-2 mt-8 px-8 py-4 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1"
+            style={{
+              background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
+              boxShadow: "0 0 32px rgba(124,58,237,0.4)",
+            }}
+          >
+            Scrie-ne pe contact@receptio.ro
+            <ArrowRight />
+          </a>
         </RevealOnScroll>
       </div>
     </section>
@@ -72,7 +83,6 @@ function IndividualModules() {
   const modules = [
     {
       name: "Agent vocal AI",
-      price: "800",
       desc: "Preia apelurile, răspunde la întrebări, programează în calendar. Voce naturală în română.",
       color: "#a78bfa",
       icon: (
@@ -84,7 +94,6 @@ function IndividualModules() {
     },
     {
       name: "WhatsApp Chatbot",
-      price: "400",
       desc: "Răspuns instant pe WhatsApp, 24/7. Programări, întrebări, confirmări automate.",
       color: "#22c55e",
       icon: (
@@ -96,7 +105,6 @@ function IndividualModules() {
     },
     {
       name: "Chat pe site",
-      price: "250",
       desc: "Widget de chat integrat pe site-ul tău. Vizitatorii primesc răspuns în secunde.",
       color: "#818cf8",
       icon: (
@@ -109,7 +117,6 @@ function IndividualModules() {
     },
     {
       name: "Răspunsuri review-uri",
-      price: "200",
       desc: "Răspunsuri personalizate la review-uri Google, generate automat.",
       color: "#facc15",
       icon: (
@@ -121,7 +128,6 @@ function IndividualModules() {
     },
     {
       name: "Email automation",
-      price: "200",
       desc: "Confirmări, remindere și follow-up-uri trimise automat prin email.",
       color: "#f472b6",
       icon: (
@@ -143,7 +149,7 @@ function IndividualModules() {
             Plătești doar ce folosești
           </h2>
           <p className="text-base max-w-[480px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Fiecare modul funcționează independent. Combină-le cum vrei sau alege un pachet cu discount.
+            Fiecare modul funcționează independent. Combină-le cum vrei sau alege un pachet.
           </p>
         </RevealOnScroll>
 
@@ -191,11 +197,8 @@ function IndividualModules() {
                   {mod.desc}
                 </p>
               </div>
-              <div className="mt-auto pt-2 flex items-end gap-1">
-                <span className="font-[family-name:var(--font-bricolage)] text-3xl font-bold text-white">
-                  {mod.price}
-                </span>
-                <span className="text-sm mb-1" style={{ color: "var(--text-dim)" }}>RON/lună</span>
+              <div className="mt-auto pt-2 font-[family-name:var(--font-bricolage)] text-xl font-bold text-white">
+                Preț la cerere
               </div>
             </div>
           ))}
@@ -227,11 +230,8 @@ function IndividualModules() {
               <p className="text-[13px] leading-relaxed" style={{ color: "var(--text-dim)" }}>
                 {mod.desc}
               </p>
-              <div className="mt-auto pt-1 flex items-end gap-1">
-                <span className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white">
-                  {mod.price}
-                </span>
-                <span className="text-xs mb-0.5" style={{ color: "var(--text-dim)" }}>RON/lună</span>
+              <div className="mt-auto pt-1 font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
+                Preț la cerere
               </div>
             </div>
           ))}
@@ -249,13 +249,10 @@ function Bundles() {
     {
       name: "Duo",
       tagline: "Voice + WhatsApp",
-      price: "1.000",
-      oldPrice: "1.200",
-      savings: "200",
       color: "#a78bfa",
       features: [
-        "Agent vocal AI (800 RON)",
-        "WhatsApp Chatbot (400 RON)",
+        "Agent vocal AI",
+        "WhatsApp Chatbot",
         "Knowledge base personalizat",
         "Dashboard cu analytics",
         "Google Calendar sync",
@@ -269,14 +266,11 @@ function Bundles() {
     {
       name: "Business",
       tagline: "Voice + WhatsApp + Chat",
-      price: "1.100",
-      oldPrice: "1.450",
-      savings: "350",
       color: "#c084fc",
       features: [
-        "Agent vocal AI (800 RON)",
-        "WhatsApp Chatbot (400 RON)",
-        "Chat pe site (250 RON)",
+        "Agent vocal AI",
+        "WhatsApp Chatbot",
+        "Chat pe site",
         "Knowledge base personalizat",
         "Dashboard cu analytics",
         "Google Calendar sync",
@@ -290,14 +284,11 @@ function Bundles() {
     {
       name: "Digital",
       tagline: "Chat + Reviews + Email",
-      price: "500",
-      oldPrice: "650",
-      savings: "150",
       color: "#818cf8",
       features: [
-        "Chat pe site (250 RON)",
-        "Răspunsuri review-uri (200 RON)",
-        "Email automation (200 RON)",
+        "Chat pe site",
+        "Răspunsuri review-uri",
+        "Email automation",
         "Knowledge base personalizat",
         "Dashboard cu analytics",
         "Suport email",
@@ -310,16 +301,13 @@ function Bundles() {
     {
       name: "Total",
       tagline: "Absolut tot, un singur preț",
-      price: "1.500",
-      oldPrice: "1.850",
-      savings: "350",
       color: "#22c55e",
       features: [
-        "Agent vocal AI (800 RON)",
-        "WhatsApp Chatbot (400 RON)",
-        "Chat pe site (250 RON)",
-        "Răspunsuri review-uri (200 RON)",
-        "Email automation (200 RON)",
+        "Agent vocal AI",
+        "WhatsApp Chatbot",
+        "Chat pe site",
+        "Răspunsuri review-uri",
+        "Email automation",
         "Knowledge base avansat",
         "Calendar sync bidirecțional",
         "Manager cont dedicat",
@@ -335,13 +323,13 @@ function Bundles() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">Pachete cu discount</span>
+          <span className="sec-tag">Pachete</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
             Combină și{" "}
             <span style={{ color: "var(--brand-light)" }}>economisești</span>
           </h2>
           <p className="text-base max-w-[520px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Alege un pachet preconfigurat cu discount față de modulele individuale.
+            Pachete gata făcute, mai avantajoase decât modulele luate separat.
           </p>
         </RevealOnScroll>
 
@@ -376,37 +364,17 @@ function Bundles() {
 
               {/* Header */}
               <div className={plan.popular ? "mt-2" : ""}>
-                <div className="flex items-center gap-3 mb-1">
-                  <h3 className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-white">
-                    {plan.name}
-                  </h3>
-                  <span
-                    className="text-[10px] font-bold px-2.5 py-0.5 rounded-full"
-                    style={{
-                      background: "rgba(34,197,94,0.1)",
-                      color: "var(--emerald)",
-                      border: "1px solid rgba(34,197,94,0.15)",
-                    }}
-                  >
-                    -{plan.savings} RON
-                  </span>
-                </div>
+                <h3 className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-white mb-1">
+                  {plan.name}
+                </h3>
                 <p className="text-sm" style={{ color: "var(--text-xdim)" }}>
                   {plan.tagline}
                 </p>
               </div>
 
               {/* Price */}
-              <div className="flex items-end gap-3 mt-5 mb-6">
-                <span className="font-[family-name:var(--font-bricolage)] text-5xl font-bold text-white leading-none">
-                  {plan.price}
-                </span>
-                <div className="flex flex-col mb-1">
-                  <span className="text-sm line-through" style={{ color: "var(--text-xdim)" }}>
-                    {plan.oldPrice} RON
-                  </span>
-                  <span className="text-sm" style={{ color: "var(--text-dim)" }}>RON/lună</span>
-                </div>
+              <div className="font-[family-name:var(--font-bricolage)] text-3xl font-bold text-white mt-5 mb-6">
+                Preț la cerere
               </div>
 
               {/* Features */}
@@ -456,36 +424,16 @@ function Bundles() {
               }}
             >
               {/* Header */}
-              <div className="flex items-center gap-3 mb-1">
-                <h3 className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
-                  {plan.name}
-                </h3>
-                <span
-                  className="text-[10px] font-bold px-2.5 py-0.5 rounded-full"
-                  style={{
-                    background: "rgba(34,197,94,0.1)",
-                    color: "var(--emerald)",
-                    border: "1px solid rgba(34,197,94,0.15)",
-                  }}
-                >
-                  -{plan.savings} RON
-                </span>
-              </div>
+              <h3 className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white mb-1">
+                {plan.name}
+              </h3>
               <p className="text-sm mb-4" style={{ color: "var(--text-xdim)" }}>
                 {plan.tagline}
               </p>
 
               {/* Price */}
-              <div className="flex items-end gap-2.5 mb-5">
-                <span className="font-[family-name:var(--font-bricolage)] text-4xl font-bold text-white leading-none">
-                  {plan.price}
-                </span>
-                <div className="flex flex-col mb-0.5">
-                  <span className="text-xs line-through" style={{ color: "var(--text-xdim)" }}>
-                    {plan.oldPrice} RON
-                  </span>
-                  <span className="text-xs" style={{ color: "var(--text-dim)" }}>RON/lună</span>
-                </div>
+              <div className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white mb-5">
+                Preț la cerere
               </div>
 
               {/* Features */}
@@ -513,114 +461,6 @@ function Bundles() {
               </Link>
             </div>
           ))}
-        </RevealOnScroll>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   ROI
-───────────────────────────────────────────── */
-function ROISection() {
-  return (
-    <section className="py-24">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <RevealOnScroll className="text-center mb-12">
-          <span className="sec-tag">Comparație</span>
-          <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
-            Cât costă să{" "}
-            <span style={{ color: "#f87171" }}>nu</span> ai un recepționer AI?
-          </h2>
-        </RevealOnScroll>
-
-        <RevealOnScroll>
-          <div className="max-w-[800px] mx-auto">
-            <div className="grid sm:grid-cols-2 gap-6 mb-6">
-              {/* Human receptionist */}
-              <div
-                className="flex flex-col gap-4 p-7 rounded-2xl"
-                style={{
-                  background: "linear-gradient(135deg, rgba(248,113,113,0.06), rgba(239,68,68,0.02))",
-                  border: "1px solid rgba(248,113,113,0.15)",
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ background: "rgba(248,113,113,0.1)", border: "1px solid rgba(248,113,113,0.2)" }}
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <circle cx="12" cy="8" r="4" stroke="#f87171" strokeWidth="1.5" />
-                      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#f87171" strokeWidth="1.5" strokeLinecap="round" />
-                    </svg>
-                  </div>
-                  <span className="font-[family-name:var(--font-bricolage)] text-base font-semibold" style={{ color: "#fca5a5" }}>
-                    Recepționer full-time
-                  </span>
-                </div>
-                <div className="font-[family-name:var(--font-bricolage)] text-4xl font-bold text-white">
-                  ~4.000 <span className="text-base font-normal" style={{ color: "var(--text-dim)" }}>RON/lună</span>
-                </div>
-                <div className="flex flex-col gap-1.5 text-sm" style={{ color: "var(--text-dim)" }}>
-                  <span>8h/zi, doar luni-vineri</span>
-                  <span>Concedii, zile libere, fluctuație</span>
-                  <span>Un singur canal (telefon)</span>
-                </div>
-              </div>
-
-              {/* Receptio */}
-              <div
-                className="flex flex-col gap-4 p-7 rounded-2xl"
-                style={{
-                  background: "linear-gradient(135deg, rgba(124,58,237,0.08), rgba(99,102,241,0.03))",
-                  border: "1px solid rgba(124,58,237,0.2)",
-                  boxShadow: "0 0 40px rgba(124,58,237,0.06)",
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ background: "rgba(124,58,237,0.1)", border: "1px solid rgba(124,58,237,0.2)" }}
-                  >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <rect x="4" y="4" width="16" height="16" rx="4" stroke="#a78bfa" strokeWidth="1.5" />
-                      <circle cx="12" cy="12" r="3" stroke="#a78bfa" strokeWidth="1.5" />
-                      <path d="M12 4v3M12 17v3M4 12h3M17 12h3" stroke="#a78bfa" strokeWidth="1.2" strokeLinecap="round" />
-                    </svg>
-                  </div>
-                  <span className="font-[family-name:var(--font-bricolage)] text-base font-semibold" style={{ color: "var(--brand-light)" }}>
-                    Receptio Business
-                  </span>
-                </div>
-                <div className="font-[family-name:var(--font-bricolage)] text-4xl font-bold text-white">
-                  1.100 <span className="text-base font-normal" style={{ color: "var(--text-dim)" }}>RON/lună</span>
-                </div>
-                <div className="flex flex-col gap-1.5 text-sm" style={{ color: "var(--text-dim)" }}>
-                  <span>24h/zi, 7 zile pe săptămână</span>
-                  <span>Niciodată absent, niciodată obosit</span>
-                  <span>3 canale: voce, WhatsApp, chat</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Savings highlight */}
-            <div
-              className="p-6 rounded-2xl text-center"
-              style={{
-                background: "linear-gradient(135deg, rgba(34,197,94,0.06), rgba(34,197,94,0.02))",
-                border: "1px solid rgba(34,197,94,0.15)",
-              }}
-            >
-              <p className="text-sm" style={{ color: "var(--text-dim)" }}>Economie lunară cu pachetul Business</p>
-              <p className="font-[family-name:var(--font-bricolage)] text-4xl font-bold mt-1" style={{ color: "var(--emerald)" }}>
-                ~2.900 RON/lună
-              </p>
-              <p className="text-sm mt-1" style={{ color: "var(--text-xdim)" }}>
-                Plus 16 ore extra de acoperire zilnică.
-              </p>
-            </div>
-          </div>
         </RevealOnScroll>
       </div>
     </section>
@@ -666,23 +506,36 @@ function PricingCTA() {
               </div>
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold text-white max-w-[600px] leading-tight">
-                Solicită un demo.{" "}
+                Cere oferta.{" "}
                 <span style={{ color: "var(--brand-light)" }}>Fără obligații.</span>
               </h2>
               <p className="text-base max-w-[440px]" style={{ color: "var(--text-dim)" }}>
-                Îți arătăm recepționerul în acțiune, adaptat pe specificul afacerii tale. Tu testezi, decizi.
+                Spune-ne ce afacere ai și pe ce canale te caută clienții. Îți trimitem oferta și, dacă vrei, un demo.
               </p>
-              <Link
-                href="/demo"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-white transition-all duration-300 hover:-translate-y-1"
-                style={{
-                  background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                  boxShadow: "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
-                }}
-              >
-                Solicită demo
-                <ArrowRight />
-              </Link>
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                <a
+                  href="mailto:contact@receptio.ro"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-white transition-all duration-300 hover:-translate-y-1"
+                  style={{
+                    background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
+                    boxShadow: "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
+                  }}
+                >
+                  Scrie-ne pe contact@receptio.ro
+                  <ArrowRight />
+                </a>
+                <Link
+                  href="/demo"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:-translate-y-1"
+                  style={{
+                    border: "1px solid var(--border-hover)",
+                    color: "var(--text-dim)",
+                    background: "var(--surface)",
+                  }}
+                >
+                  Solicită demo
+                </Link>
+              </div>
             </div>
           </div>
         </RevealOnScroll>
@@ -700,7 +553,6 @@ export default function PreturiPage() {
       <Hero />
       <IndividualModules />
       <Bundles />
-      <ROISection />
       <PricingFAQ />
       <PricingCTA />
     </PageShell>

@@ -254,7 +254,6 @@ function Modules() {
     {
       emoji: "💬",
       title: "WhatsApp",
-      price: "350",
       popular: true,
       desc: "Bot conversațional care preia programări pe WhatsApp non-stop, răspunde la întrebări despre prețuri și stiliști și trimite remindere automate.",
       features: ["Disponibil 24/7", "Programări automate", "Remindere no-show", "Informații prețuri"],
@@ -262,7 +261,6 @@ function Modules() {
     {
       emoji: "🌐",
       title: "Chat pe site",
-      price: "250",
       popular: false,
       desc: "Widget de chat AI integrat direct pe site-ul salonului tău. Clienții pot face programări și află informații fără să te sune.",
       features: ["Răspunsuri instant", "Programări online", "Disponibil 24/7", "Design personalizat"],
@@ -323,11 +321,8 @@ function Modules() {
                 >
                   {mod.emoji}
                 </div>
-                <div className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white">
-                  {mod.price}{" "}
-                  <span className="text-sm font-normal" style={{ color: "var(--text-dim)" }}>
-                    RON/lună
-                  </span>
+                <div className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
+                  Preț la cerere
                 </div>
               </div>
 
@@ -366,15 +361,15 @@ function Modules() {
         <RevealOnScroll className="text-center mt-10">
           <p className="text-sm" style={{ color: "var(--text-xdim)" }}>
             Combinatia recomandata:{" "}
-            <span style={{ color: "var(--brand-light)" }}>WhatsApp + Chat pe site = 600 RON/lună</span>
-            {" "}· Toate modulele disponibile pe{" "}
-            <Link
-              href="/preturi"
+            <span style={{ color: "var(--brand-light)" }}>WhatsApp + Chat pe site</span>
+            {" "}· Pentru preț, scrie-ne pe{" "}
+            <a
+              href="mailto:contact@receptio.ro"
               className="underline transition-colors hover:text-white"
               style={{ color: "var(--brand-light)" }}
             >
-              pagina de prețuri
-            </Link>
+              contact@receptio.ro
+            </a>
           </p>
         </RevealOnScroll>
       </div>

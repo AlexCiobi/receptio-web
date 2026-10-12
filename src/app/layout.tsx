@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
+import CookieBanner from "@/components/CookieBanner";
 
 const heading = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -17,7 +18,7 @@ const body = DM_Sans({
 
 const TITLE = "Receptio | Recepționerul AI care răspunde non-stop";
 const DESCRIPTION =
-  "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop. De la 400 RON/lună.";
+  "Preluăm apelurile, răspundem pe WhatsApp și facem programări automat, în română și engleză, non-stop.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,6 +56,7 @@ export default function RootLayout({
     <html lang="ro" className={`${heading.variable} ${body.variable}`}>
       <body className="font-[family-name:var(--font-dm-sans)] antialiased">
         {children}
+        <CookieBanner />
       </body>
     </html>
   );
