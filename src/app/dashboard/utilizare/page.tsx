@@ -16,7 +16,7 @@ export default async function UtilizarePage() {
   const now = new Date();
   const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
 
-  const [calls, conversations, appointments, reviews] = await Promise.all([
+  const [calls, conversations, appointments, reviews, whatsappMessages, analystQuestions] = await Promise.all([
     supabase
       .from("calls")
       .select("duration_s")
@@ -37,6 +37,20 @@ export default async function UtilizarePage() {
       .select("published_at")
       .eq("business_id", businessId)
       .gte("created_at", monthStart),
+    // Every message both ways, not only the conversations they belong to.
+    supabase
+      .from("messages")
+      .select("id, conversations!inner(channel, business_id)", { count: "exact", head: true })
+      .eq("conversations.business_id", businessId)
+      .eq("conversations.channel", "whatsapp")
+      .gte("created_at", monthStart),
+    supabase
+      .from("analyst_messages")
+      .select("id", { count: "exact", head: true })
+      .eq("business_id", businessId)
+      .eq("role", "user")
+      .not("text", "is", null)
+      .gte("created_at", monthStart),
   ]);
 
   const callRows = (calls.data ?? []) as { duration_s: number | null }[];
@@ -56,7 +70,7 @@ export default async function UtilizarePage() {
     {
       label: "Conversații WhatsApp",
       value: conversationRows.filter((c) => c.channel === "whatsapp").length,
-      sub: "conversații începute luna aceasta",
+      sub: `conversații începute luna aceasta · ${whatsappMessages.count ?? 0} mesaje`,
     },
     {
       label: "Conversații pe site",
@@ -69,6 +83,9 @@ export default async function UtilizarePage() {
       value: reviewRows.filter((r) => r.published_at).length,
       sub: `din ${reviewRows.length} recenzii primite`,
     },
+    ...(analystQuestions.count
+      ? [{ label: "Întrebări puse Analistului", value: analystQuestions.count, sub: "luna aceasta" }]
+      : []),
   ];
 
   return (

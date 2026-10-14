@@ -68,6 +68,16 @@ const nav = [
     ),
   },
   {
+    label: "Analist",
+    href: "/dashboard/analist",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2.5l1.6 3.9 3.9 1.6-3.9 1.6L10 13.5l-1.6-3.9L4.5 8l3.9-1.6L10 2.5z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M15.5 13l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
     label: "Automatizări",
     href: "/dashboard/automatizari",
     icon: (
@@ -118,6 +128,16 @@ const nav = [
     ),
   },
   {
+    label: "Facturi",
+    href: "/dashboard/facturi",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M5 2.5h10v15l-2-1.3-1.5 1.3-1.5-1.3-1.5 1.3L7 16.2l-2 1.3v-15z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        <path d="M7.5 6.5h5M7.5 9.5h5M7.5 12.5h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
     label: "Setări",
     href: "/dashboard/setari",
     icon: (
@@ -128,6 +148,9 @@ const nav = [
     ),
   },
 ];
+
+/** The few pages the phone header has room for. */
+const MOBILE = ["/dashboard", "/dashboard/apeluri", "/dashboard/mesaje", "/dashboard/programari", "/dashboard/analist"];
 
 function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -231,7 +254,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
           <div className="flex items-center gap-2">
-            {nav.slice(0, 4).map((item) => {
+            {nav.filter((item) => MOBILE.includes(item.href)).map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
