@@ -73,16 +73,6 @@ export default function HeroStage({
               Vezi cum funcționează
             </Link>
           </div>
-
-          <p
-            className="hero-in mt-10 flex items-center gap-2.5 text-[13px] text-[var(--text-xdim)]"
-            style={{ animationDelay: "700ms" }}
-          >
-            <span className="scroll-hint h-4 w-px bg-[var(--text-xdim)]" />
-            {vertical === "general"
-              ? "Derulează ca să desfaci aparatul"
-              : "Derulează"}
-          </p>
         </div>
       </div>
     </section>
