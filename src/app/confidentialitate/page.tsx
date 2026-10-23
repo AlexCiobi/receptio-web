@@ -51,12 +51,12 @@ export default function ConfidentialitatePage() {
                 2. Cum folosim datele
               </h2>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
-                <li>Furnizarea, mentinerea și imbunatatirea Serviciului Receptio.</li>
-                <li>Procesarea platilor și gestionarea abonamentelor.</li>
-                <li>Trimiterea de notificări operationale și mesaje de suport tehnic.</li>
+                <li>Furnizarea, menținerea și îmbunătățirea Serviciului Receptio.</li>
+                <li>Procesarea plăților și gestionarea abonamentelor.</li>
+                <li>Trimiterea de notificări operaționale și mesaje de suport tehnic.</li>
                 <li>Analiza statisticilor agregate de utilizare pentru dezvoltarea platformei.</li>
                 <li>Respectarea obligațiilor legale și fiscale aplicabile în România și UE.</li>
-                <li>Prevenirea fraudelor și asigurarea securitatii platformei.</li>
+                <li>Prevenirea fraudelor și asigurarea securității platformei.</li>
               </ul>
             </div>
 
@@ -65,10 +65,10 @@ export default function ConfidentialitatePage() {
                 3. Baza legală (GDPR Art. 6)
               </h2>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
-                <li><strong className="text-white">Executarea contractului</strong> (Art. 6(1)(b)): furnizarea Serviciului pentru care te-ai inregistrat.</li>
-                <li><strong className="text-white">Interes legitim</strong> (Art. 6(1)(f)): securitatea platformei, prevenirea fraudelor, imbunatatirea Serviciului.</li>
-                <li><strong className="text-white">Obligatie legală</strong> (Art. 6(1)(c)): emiterea facturilor, arhivarea contabila, respectarea normelor ANAF.</li>
-                <li><strong className="text-white">Consimțământ</strong> (Art. 6(1)(a)): trimiterea comunicărilor de marketing, pentru care poți retragă consimțământul oricând.</li>
+                <li><strong className="text-white">Executarea contractului</strong> (Art. 6(1)(b)): furnizarea Serviciului pentru care te-ai înregistrat.</li>
+                <li><strong className="text-white">Interes legitim</strong> (Art. 6(1)(f)): securitatea platformei, prevenirea fraudelor, îmbunătățirea Serviciului.</li>
+                <li><strong className="text-white">Obligație legală</strong> (Art. 6(1)(c)): emiterea facturilor, arhivarea contabilă, respectarea normelor ANAF.</li>
+                <li><strong className="text-white">Consimțământ</strong> (Art. 6(1)(a)): trimiterea comunicărilor de marketing, pentru care poți retrage consimțământul oricând.</li>
               </ul>
             </div>
 
@@ -77,13 +77,13 @@ export default function ConfidentialitatePage() {
                 4. Partajarea datelor
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                Nu vindem și nu inchiriem datele tale. Putem partaja date cu terțe părți exclusiv în urmatoarele
+                Nu vindem și nu închiriem datele tale. Putem partaja date cu terțe părți exclusiv în următoarele
                 situații:
               </p>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
-                <li><strong className="text-white">Furnizori de servicii:</strong> procesatori de plati, furnizori de infrastructura cloud (UE), furnizori de telefonie și SMS, servicii de analytics, toți operand sub acorduri de prelucrare a datelor (DPA).</li>
-                <li><strong className="text-white">Obligații legale:</strong> atunci când suntem obligati prin lege, hotarare judecatoreasca sau cerere a autoritatilor competente.</li>
-                <li><strong className="text-white">Restructurare corporativa:</strong> în caz de fuziune sau achizitie, cu notificarea prealabila a utilizatorilor afectati.</li>
+                <li><strong className="text-white">Furnizori de servicii:</strong> procesatori de plăți, furnizori de infrastructură cloud (UE), furnizori de telefonie și SMS, servicii de analytics, toți operând sub acorduri de prelucrare a datelor (DPA).</li>
+                <li><strong className="text-white">Obligații legale:</strong> atunci când suntem obligați prin lege, hotărâre judecătorească sau cerere a autorităților competente.</li>
+                <li><strong className="text-white">Restructurare corporativă:</strong> în caz de fuziune sau achiziție, cu notificarea prealabilă a utilizatorilor afectați.</li>
               </ul>
             </div>
 
@@ -92,11 +92,11 @@ export default function ConfidentialitatePage() {
                 5. Securitate
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                Toate datele sunt stocate pe servere situate în Uniunea Europeana și sunt protejate prin:
+                Toate datele sunt stocate pe servere situate în Uniunea Europeană și sunt protejate prin:
               </p>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
                 <li>Criptare TLS 1.3 în tranzit și criptare AES-256 în repaus.</li>
-                <li>Autentificare mulți-factor pentru accesul intern la sisteme.</li>
+                <li>Autentificare multi-factor pentru accesul intern la sisteme.</li>
                 <li>Audituri de securitate periodice și teste de penetrare.</li>
                 <li>Acces la date strict limitat la personalul autorizat, pe baza principiului &ldquo;need-to-know&rdquo;.</li>
               </ul>
@@ -107,22 +107,22 @@ export default function ConfidentialitatePage() {
                 6. Drepturile tale (GDPR)
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                În conformitate cu GDPR, ai urmatoarele drepturi, pe care le poți exercita contactandu-ne la
+                În conformitate cu GDPR, ai următoarele drepturi, pe care le poți exercita contactându-ne la
                 adresa de mai jos:
               </p>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
                 <li><strong className="text-white">Dreptul de acces</strong>: poți solicita o copie a datelor pe care le deținem despre tine.</li>
                 <li><strong className="text-white">Dreptul la rectificare</strong>: poți corecta datele inexacte sau incomplete.</li>
-                <li><strong className="text-white">Dreptul la ștergere (&ldquo;dreptul de a fi uitat&rdquo;)</strong>: poți solicita ștergerea datelor tale, cu exceptia celor pe care suntem obligati legal să le păstrăm.</li>
-                <li><strong className="text-white">Dreptul la restricționarea prelucrării</strong>: poți solicita limitarea utilizarii datelor tale în anumite circumstanțe.</li>
+                <li><strong className="text-white">Dreptul la ștergere (&ldquo;dreptul de a fi uitat&rdquo;)</strong>: poți solicita ștergerea datelor tale, cu excepția celor pe care suntem obligați legal să le păstrăm.</li>
+                <li><strong className="text-white">Dreptul la restricționarea prelucrării</strong>: poți solicita limitarea utilizării datelor tale în anumite circumstanțe.</li>
                 <li><strong className="text-white">Dreptul la portabilitate</strong>: poți primi datele tale într-un format structurat, lizibil automat.</li>
                 <li><strong className="text-white">Dreptul de opoziție</strong>: te poți opune prelucrării bazate pe interesul nostru legitim sau în scopuri de marketing.</li>
-                <li><strong className="text-white">Dreptul de a retragă consimțământul</strong>: oricând, fără a afecta legalitatea prelucrării anterioare.</li>
+                <li><strong className="text-white">Dreptul de a retrage consimțământul</strong>: oricând, fără a afecta legalitatea prelucrării anterioare.</li>
               </ul>
               <p className="text-sm leading-relaxed mt-3">
                 Răspundem la orice cerere în termen de 30 de zile calendaristice. Ai de asemenea dreptul de a
-                depune o plangere la{" "}
-                <strong className="text-white">ANSPDCP</strong> (Autoritatea Nationala de Supraveghere a Prelucrării Datelor
+                depune o plângere la{" "}
+                <strong className="text-white">ANSPDCP</strong> (Autoritatea Națională de Supraveghere a Prelucrării Datelor
                 cu Caracter Personal), www.dataprotection.ro.
               </p>
             </div>
@@ -132,15 +132,15 @@ export default function ConfidentialitatePage() {
                 7. Cookie-uri
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                Utilizam urmatoarele categorii de cookie-uri:
+                Utilizăm următoarele categorii de cookie-uri:
               </p>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
-                <li><strong className="text-white">Cookie-uri strict necesare:</strong> esentiale pentru funcționarea platformei (autentificare, sesiune, securitate CSRF).</li>
-                <li><strong className="text-white">Cookie-uri de performanta:</strong> colectează date agregate și anonimizate despre modul de utilizare a site-ului.</li>
-                <li><strong className="text-white">Cookie-uri de preferinte:</strong> retin setările tale (limba, tema) pentru a imbunatati experiență.</li>
+                <li><strong className="text-white">Cookie-uri strict necesare:</strong> esențiale pentru funcționarea platformei (autentificare, sesiune, securitate CSRF).</li>
+                <li><strong className="text-white">Cookie-uri de performanță:</strong> colectează date agregate și anonimizate despre modul de utilizare a site-ului.</li>
+                <li><strong className="text-white">Cookie-uri de preferințe:</strong> rețin setările tale (limba, tema) pentru a îmbunătăți experiența.</li>
               </ul>
               <p className="text-sm leading-relaxed mt-3">
-                Poți gestiona sau dezactiva cookie-urile neessentiale din setările browserului tău în orice
+                Poți gestiona sau dezactiva cookie-urile neesențiale din setările browserului tău în orice
                 moment. Dezactivarea cookie-urilor strict necesare poate afecta funcționarea platformei.
               </p>
             </div>
@@ -150,8 +150,8 @@ export default function ConfidentialitatePage() {
                 8. Contact DPO
               </h2>
               <p className="text-sm leading-relaxed">
-                Pentru orice întrebare legata de prelucrarea datelor tale cu caracter personal sau pentru a-ti
-                exercita drepturile GDPR, poți contacta responsabilul nostru cu protectia datelor (DPO) la:
+                Pentru orice întrebare legată de prelucrarea datelor tale cu caracter personal sau pentru a-ți
+                exercita drepturile GDPR, poți contacta responsabilul nostru cu protecția datelor (DPO) la:
               </p>
               <div
                 className="rounded-2xl px-6 py-5 mt-4 text-sm leading-relaxed flex flex-col gap-1"
@@ -174,9 +174,9 @@ export default function ConfidentialitatePage() {
                 9. Modificări ale politicii
               </h2>
               <p className="text-sm leading-relaxed">
-                Aceasta politica poate fi actualizata periodic pentru a reflecta schimbari în practicile noastre
-                sau în legislatia aplicabilă. Modificările substantiale vor fi comunicate prin email cu cel
-                putin 14 zile înainte de intrarea în vigoare. Data ultimei actualizări este intotdeauna afisata
+                Această politică poate fi actualizată periodic pentru a reflecta schimbări în practicile noastre
+                sau în legislația aplicabilă. Modificările substanțiale vor fi comunicate prin email cu cel
+                puțin 14 zile înainte de intrarea în vigoare. Data ultimei actualizări este întotdeauna afișată
                 la începutul acestui document.
               </p>
             </div>

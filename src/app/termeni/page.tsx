@@ -24,7 +24,7 @@ export default function TermeniPage() {
 
             <div>
               <p className="text-base leading-relaxed">
-                Prezentii Termeni și Condiții guvernează accesul și utilizarea platformei Receptio, disponibilă
+                Prezenții Termeni și Condiții guvernează accesul și utilizarea platformei Receptio, disponibilă
                 la adresa receptio.ro, oferită de Receptio SRL, cu sediul în România. Prin accesarea sau utilizarea
                 Serviciului, ești de acord cu acești termeni în integralitatea lor. Dacă nu ești de acord, te
                 rugăm să nu utilizezi Serviciul.
@@ -37,10 +37,10 @@ export default function TermeniPage() {
               </h2>
               <ul className="flex flex-col gap-2 text-sm leading-relaxed">
                 <li><strong className="text-white">&ldquo;Serviciul&rdquo;</strong>: platforma software Receptio, inclusiv agentul vocal AI, modulul WhatsApp, chat-ul pe site și orice alte module disponibile.</li>
-                <li><strong className="text-white">&ldquo;Utilizatorul&rdquo; / &ldquo;Clientul&rdquo;</strong>: orice persoana fizica sau juridica care creeaza un cont și utilizeaza Serviciul.</li>
-                <li><strong className="text-white">&ldquo;Receptio SRL&rdquo;</strong>: societatea comerciala care oferă Serviciul, denumita în continuare &ldquo;noi&rdquo; sau &ldquo;Receptio&rdquo;.</li>
+                <li><strong className="text-white">&ldquo;Utilizatorul&rdquo; / &ldquo;Clientul&rdquo;</strong>: orice persoană fizică sau juridică care creează un cont și utilizează Serviciul.</li>
+                <li><strong className="text-white">&ldquo;Receptio SRL&rdquo;</strong>: societatea comercială care oferă Serviciul, denumită în continuare &ldquo;noi&rdquo; sau &ldquo;Receptio&rdquo;.</li>
                 <li><strong className="text-white">&ldquo;Conținut&rdquo;</strong>: orice date, texte, informații sau configurații introduse de Utilizator în platformă.</li>
-                <li><strong className="text-white">&ldquo;Apel&rdquo;</strong>: o convorbire telefonică preluata de agentul vocal Receptio în numele Utilizatorului.</li>
+                <li><strong className="text-white">&ldquo;Apel&rdquo;</strong>: o convorbire telefonică preluată de agentul vocal Receptio în numele Utilizatorului.</li>
               </ul>
             </div>
 
@@ -73,7 +73,7 @@ export default function TermeniPage() {
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
                 <li>Trebuie să ai cel puțin 18 ani sau capacitate juridică deplină pentru a încheia un contract.</li>
                 <li>Un cont poate fi utilizat de o singură entitate (persoană fizică sau juridică).</li>
-                <li>Ne rezervăm dreptul de a suspenda conturile care încalcă prezentii termeni.</li>
+                <li>Ne rezervăm dreptul de a suspenda conturile care încalcă prezenții termeni.</li>
                 <li>Ești responsabil pentru toate activitățile desfășurate prin contul tău.</li>
               </ul>
             </div>
@@ -90,7 +90,7 @@ export default function TermeniPage() {
               <ul className="flex flex-col gap-2 text-sm leading-relaxed list-disc list-inside">
                 <li>Plata se efectuează prin card bancar sau transfer bancar, conform opțiunii alese la înregistrare.</li>
                 <li>În caz de neplată, Serviciul poate fi suspendat după o notificare de 5 zile lucrătoare.</li>
-                <li>Receptio poate oferi, la discreția sa, o sesiune demo gratuită pentru prezentarea Serviciului. Aceasta nu constituie un abonament activ și nu implică obligații de plata.</li>
+                <li>Receptio poate oferi, la discreția sa, o sesiune demo gratuită pentru prezentarea Serviciului. Aceasta nu constituie un abonament activ și nu implică obligații de plată.</li>
                 <li>Nu oferim rambursări pentru perioadele de facturare deja consumate, cu excepția cazurilor de eroare tehnică dovedită din partea noastră.</li>
               </ul>
             </div>
@@ -100,8 +100,8 @@ export default function TermeniPage() {
                 5. Proprietate intelectuală
               </h2>
               <p className="text-sm leading-relaxed mb-3">
-                Platforma Receptio, inclusiv codul sursă, designul, algoritmii, brandingul și documentația, sunt
-                proprietatea exclusivă a Receptio SRL și sunt protejate de legislația românească și europeană
+                Platforma Receptio, inclusiv codul sursă, designul, algoritmii, brandingul și documentația, este
+                proprietatea exclusivă a Receptio SRL și este protejată de legislația românească și europeană
                 privind drepturile de autor și proprietatea intelectuală.
               </p>
               <p className="text-sm leading-relaxed">
@@ -143,7 +143,7 @@ export default function TermeniPage() {
               </p>
               <p className="text-sm leading-relaxed">
                 Receptio SRL își rezervă dreptul de a rezilia imediat accesul oricărui Utilizator care încalcă
-                prezentii termeni, utilizează Serviciul în scopuri ilegale sau prejudiciază alți utilizatori ori
+                prezenții termeni, utilizează Serviciul în scopuri ilegale sau prejudiciază alți utilizatori ori
                 terți.
               </p>
             </div>
@@ -153,7 +153,7 @@ export default function TermeniPage() {
                 8. Modificări ale termenilor
               </h2>
               <p className="text-sm leading-relaxed">
-                Ne rezervăm dreptul de a modifica prezentii termeni în orice moment. Modificările substanțiale
+                Ne rezervăm dreptul de a modifica prezenții termeni în orice moment. Modificările substanțiale
                 vor fi comunicate prin email cu cel puțin 14 zile înainte de intrarea în vigoare. Continuarea
                 utilizării Serviciului după data efectivă a modificărilor constituie acceptarea noilor termeni.
               </p>
@@ -164,7 +164,7 @@ export default function TermeniPage() {
                 9. Legea aplicabilă
               </h2>
               <p className="text-sm leading-relaxed">
-                Prezentii termeni sunt guvernați de legislația română. Orice litigiu care nu poate fi soluționat
+                Prezenții termeni sunt guvernați de legislația română. Orice litigiu care nu poate fi soluționat
                 pe cale amiabilă va fi supus jurisdicției exclusive a instanțelor competente din România. Înainte
                 de a iniția orice procedură judiciară, părțile se angajează să încerce soluționarea disputei
                 prin negociere directă timp de cel puțin 30 de zile.

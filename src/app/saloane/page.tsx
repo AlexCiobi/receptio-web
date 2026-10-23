@@ -31,7 +31,7 @@ function Problems() {
         </svg>
       ),
       title: "Clienți care vor programare la 22:00",
-      desc: "Clienții tăi nu se uită la ceas când vor să faca o programare. Sună sau trimit mesaje seara târziu, iar dacă nu primesc răspuns, merg în alta parte.",
+      desc: "Clienții tăi nu se uită la ceas când vor să facă o programare. Sună sau trimit mesaje seara târziu, iar dacă nu primesc răspuns, merg în altă parte.",
     },
     {
       icon: (
@@ -40,7 +40,7 @@ function Problems() {
         </svg>
       ),
       title: "Întrebări repetitive despre prețuri",
-      desc: "\"Cât costă o vopsea?\", \"Aveți disponibil stilistul X?\", \"Cât durează o tuns și coafat?\" Aceleași întrebări de zeci de ori pe zi consumă timp prețios.",
+      desc: "\"Cât costă o vopsea?\", \"Aveți disponibil stilistul X?\", \"Cât durează un tuns și coafat?\" Aceleași întrebări de zeci de ori pe zi consumă timp prețios.",
     },
     {
       icon: (
@@ -49,8 +49,8 @@ function Problems() {
           <path d="M4 19c0-3.866 3.134-7 7-7h0c3.866 0 7 3.134 7 7" stroke="#f87171" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       ),
-      title: "Disponibilitate stiliști necunoscuta",
-      desc: "Clienții vor să știe exact cu cine pot programa și când este disponibil. Gestionarea manuala a agendelor pentru mai mulți stiliști este un cosmar logistic.",
+      title: "Disponibilitate stiliști necunoscută",
+      desc: "Clienții vor să știe exact cu cine pot programa și când este disponibil. Gestionarea manuală a agendelor pentru mai mulți stiliști este un coșmar logistic.",
     },
     {
       icon: (
@@ -61,7 +61,7 @@ function Problems() {
         </svg>
       ),
       title: "No-shows care golesc agenda",
-      desc: "Clienții uită de programare și nu anunta. Stilistul așteaptă degeaba, oră e pierdută, iar veniturile scad. Reminderele manuale nu sunt scalabile.",
+      desc: "Clienții uită de programare și nu anunță. Stilistul așteaptă degeaba, ora e pierdută, iar veniturile scad. Reminderele manuale nu sunt scalabile.",
     },
   ];
 
@@ -116,7 +116,7 @@ function Problems() {
 ───────────────────────────────────────────── */
 function Solution() {
   const convo = [
-    { r: "user", t: "Buna! Vreau să fac o programare pentru vopsit și tuns." },
+    { r: "user", t: "Bună! Vreau să fac o programare pentru vopsit și tuns." },
     { r: "ai", t: "Bună seara! Cu plăcere. Aveți vreo preferinta de stilist?" },
     { r: "user", t: "Da, cu Andreea dacă se poate." },
     { r: "ai", t: "Andreea are disponibil joi la 14:00 sau sâmbăta la 11:00. Ce ziceti?" },
@@ -129,7 +129,7 @@ function Solution() {
 
   const benefits = [
     "Preia mesaje WhatsApp non-stop",
-    "Știe disponibilitatea fiecarui stilist",
+    "Știe disponibilitatea fiecărui stilist",
     "Răspunde instant la întrebări despre prețuri",
     "Elimină no-show-urile cu remindere automate",
     "Gestionează reprogramările fără stres",
@@ -147,7 +147,7 @@ function Solution() {
               <span style={{ color: "var(--brand-light)" }}>mereu online</span>
             </h2>
             <p className="text-base mb-7" style={{ color: "var(--text-dim)" }}>
-              Recepționerul știe programul fiecarui stilist, preturile și serviciile tale. Răspunde
+              Recepționerul știe programul fiecărui stilist, prețurile și serviciile tale. Răspunde
               clienților pe WhatsApp și chat exact ca un om, dar fără pauze și fără zile libere.
             </p>
             <ul className="flex flex-col gap-3">
@@ -262,7 +262,7 @@ function Modules() {
       emoji: "🌐",
       title: "Chat pe site",
       popular: false,
-      desc: "Widget de chat AI integrat direct pe site-ul salonului tău. Clienții pot face programări și află informații fără să te sune.",
+      desc: "Widget de chat AI integrat direct pe site-ul salonului tău. Clienții pot face programări și afla informații fără să te sune.",
       features: ["Răspunsuri instant", "Programări online", "Disponibil 24/7", "Design personalizat"],
     },
   ];
@@ -277,7 +277,7 @@ function Modules() {
             <span style={{ color: "var(--brand-light)" }}>saloane beauty</span>
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Combinatia WhatsApp + Chat pe site acopera toate canalele prin care clienții tăi te contactează.
+            Combinația WhatsApp + Chat pe site acoperă toate canalele prin care clienții tăi te contactează.
           </p>
         </RevealOnScroll>
 
@@ -360,7 +360,7 @@ function Modules() {
 
         <RevealOnScroll className="text-center mt-10">
           <p className="text-sm" style={{ color: "var(--text-xdim)" }}>
-            Combinatia recomandata:{" "}
+            Combinația recomandată:{" "}
             <span style={{ color: "var(--brand-light)" }}>WhatsApp + Chat pe site</span>
             {" "}· Pentru preț, scrie-ne pe{" "}
             <a
@@ -439,8 +439,8 @@ function BottomCTA() {
               </h2>
 
               <p className="text-base max-w-[480px]" style={{ color: "var(--text-dim)" }}>
-                Configurează-l în 15 minute. Agenda plină, no-shows eliminate, clienți fericiti
-                ca pot programa oricând.
+                Configurează-l în 15 minute. Agenda plină, no-shows eliminate, clienți fericiți
+                că se pot programa oricând.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 mt-2">

@@ -27,10 +27,10 @@ export function ContactModal({ open, onClose, title }: { open: boolean; onClose:
             </svg>
           </div>
           <h3 className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
-            {title || "Contacteaza-ne"}
+            {title || "Contactează-ne"}
           </h3>
           <p className="text-sm mt-1" style={{ color: "var(--text-dim)" }}>
-            Pentru modificari de plan, activari de module sau orice alta solicitare, contacteaza echipa noastra.
+            Pentru modificări de plan, activări de module sau orice altă solicitare, contactează echipa noastră.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export function ContactModal({ open, onClose, title }: { open: boolean; onClose:
         </div>
 
         <p className="text-[10px] text-center mt-4" style={{ color: "var(--text-xdim)" }}>
-          Raspundem in maxim 24 de ore in zilele lucratoare.
+          Răspundem în maximum 24 de ore, în zilele lucrătoare.
         </p>
       </div>
     </div>

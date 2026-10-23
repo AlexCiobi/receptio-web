@@ -97,7 +97,7 @@ function FormSection() {
         <div className="max-w-[760px] mx-auto">
           <RevealOnScroll className="mb-8">
             <h2 className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white mb-2">
-              Completeaza formularul
+              Completează formularul
             </h2>
             <p className="text-sm" style={{ color: "var(--text-dim)" }}>
               Te contactăm în 24 de ore și configurăm totul împreună.
@@ -120,17 +120,17 @@ function WhatHappensNext() {
     {
       num: "1",
       title: "Te contactăm în 24h",
-      desc: "Un specialist din echipa noastră îți va sună sau scrie pentru a intelege exact nevoile afacerii tale.",
+      desc: "Un specialist din echipa noastră te va suna sau îți va scrie pentru a înțelege exact nevoile afacerii tale.",
     },
     {
       num: "2",
       title: "Configurăm AI-ul în 48h",
-      desc: "Setam knowledge base-ul, tonul vocii, serviciile și programul. Tu aprovi, noi implementam.",
+      desc: "Setăm knowledge base-ul, tonul vocii, serviciile și programul. Tu aprobi, noi implementăm.",
     },
     {
       num: "3",
-      title: "Sunteți live cu recepționerul",
-      desc: "Redirectionezi apelurile și de acum Recepționerul preia tot. Monitorizezi din dashboard în timp real.",
+      title: "Ești live cu recepționerul",
+      desc: "Redirecționezi apelurile și de acum recepționerul preia tot. Monitorizezi din dashboard în timp real.",
     },
   ];
 
@@ -138,9 +138,9 @@ function WhatHappensNext() {
     <section className="py-16">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-12">
-          <span className="sec-tag">Urmatorii pasi</span>
+          <span className="sec-tag">Următorii pași</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
-            Ce se întâmplă dupa ce trimiți cererea
+            Ce se întâmplă după ce trimiți cererea
           </h2>
         </RevealOnScroll>
 

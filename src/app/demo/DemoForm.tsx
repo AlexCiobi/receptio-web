@@ -80,11 +80,11 @@ export default function DemoForm() {
         </div>
         <div>
           <h3 className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white mb-2">
-            Cerere trimisa cu succes!
+            Cerere trimisă cu succes!
           </h3>
           <p className="text-sm max-w-[380px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Te vom contacta în maxim 24 de ore pentru a stabili detaliile configurării.
-            Verifica și folderul de spam.
+            Te vom contacta în maximum 24 de ore pentru a stabili detaliile configurării.
+            Verifică și folderul de spam.
           </p>
         </div>
         <button
@@ -95,7 +95,7 @@ export default function DemoForm() {
           className="text-sm font-medium transition-colors hover:text-white"
           style={{ color: "var(--brand-light)" }}
         >
-          Trimite alta cerere
+          Trimite altă cerere
         </button>
       </div>
     );
@@ -149,7 +149,7 @@ export default function DemoForm() {
             <option value="" disabled>
               Alege domeniul
             </option>
-            <option value="clinica-dentara">Clinica dentara</option>
+            <option value="clinica-dentara">Clinică dentară</option>
             <option value="salon-beauty">Salon beauty</option>
             <option value="restaurant">Restaurant</option>
             <option value="service-auto">Service auto</option>
@@ -161,7 +161,7 @@ export default function DemoForm() {
       {/* Row 2: Apeluri */}
       <div>
         <label htmlFor="apeluri" className={labelClass}>
-          Numar estimat de apeluri / lună
+          Număr estimat de apeluri / lună
         </label>
         <select
           id="apeluri"

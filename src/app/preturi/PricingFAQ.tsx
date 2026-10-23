@@ -5,7 +5,7 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 
 const faqs = [
   {
-    q: "Se poate schimbă pachetul după înregistrare?",
+    q: "Se poate schimba pachetul după înregistrare?",
     a: "Da, oricând. Puteți face upgrade sau downgrade direct din dashboard, iar modificarea intră în vigoare din luna următoare. Nu există penalități pentru schimbare.",
   },
   {

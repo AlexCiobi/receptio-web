@@ -137,7 +137,7 @@ export default function ContactPage() {
                   >
                     Programează un demo live
                   </Link>{" "}
-                  și îți arătăm recepționerul în acțiune, adaptată afacerii tale.
+                  și îți arătăm recepționerul în acțiune, adaptat afacerii tale.
                 </div>
               </div>
             </RevealOnScroll>

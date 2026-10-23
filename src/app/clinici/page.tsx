@@ -31,7 +31,7 @@ function Problems() {
         </svg>
       ),
       title: "Apeluri pierdute în pauza de masă",
-      desc: "Pacienții sună exact când recepționera este la masă sau între consultații. Apelul se pierde și clientul merge la concurența.",
+      desc: "Pacienții sună exact când recepționera este la masă sau între consultații. Apelul se pierde și clientul merge la concurență.",
     },
     {
       icon: (
@@ -117,15 +117,15 @@ function Problems() {
 ───────────────────────────────────────────── */
 function Solution() {
   const convo = [
-    { r: "ai", t: "Bună ziua! Ati sunat la Cabinet Dental Dr. Popa. Cum va pot ajuta?" },
-    { r: "user", t: "Bună seara. As vrea să fac o programare pentru o consultație." },
-    { r: "ai", t: "Desigur! Pentru ce tip de consultație: control de rutină, curatare sau tratament?" },
-    { r: "user", t: "Un control de rutină și o curatare, va rog." },
+    { r: "ai", t: "Bună ziua! Ați sunat la Cabinet Dental Dr. Popa. Cum vă pot ajuta?" },
+    { r: "user", t: "Bună seara. Aș vrea să fac o programare pentru o consultație." },
+    { r: "ai", t: "Desigur! Pentru ce tip de consultație: control de rutină, curățare sau tratament?" },
+    { r: "user", t: "Un control de rutină și o curățare, vă rog." },
     { r: "ai", t: "Mâine avem disponibil joi la 11:00 sau vineri la 15:00. Care va convine?" },
     { r: "user", t: "Joi la 11 e perfect." },
     {
       r: "ai",
-      t: "V-am programat joi, oră 11:00. Trimit un SMS de confirmare pe numarul dumneavoastră acum.",
+      t: "V-am programat joi, ora 11:00. Trimit un SMS de confirmare pe numărul dumneavoastră acum.",
     },
   ];
 
@@ -279,7 +279,7 @@ function Modules() {
             <span style={{ color: "var(--brand-light)" }}>clinici dentare</span>
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Combinatia Voice + WhatsApp acopera 100% din canalele prin care pacienții te contactează.
+            Combinația Voice + WhatsApp acoperă 100% din canalele prin care pacienții te contactează.
           </p>
         </RevealOnScroll>
 
@@ -362,7 +362,7 @@ function Modules() {
 
         <RevealOnScroll className="text-center mt-10">
           <p className="text-sm" style={{ color: "var(--text-xdim)" }}>
-            Combinatia recomandata:{" "}
+            Combinația recomandată:{" "}
             <span style={{ color: "var(--brand-light)" }}>Voice + WhatsApp</span>
             {" "}· Pentru preț, scrie-ne pe{" "}
             <a
@@ -436,12 +436,12 @@ function BottomCTA() {
                     WebkitTextFillColor: "transparent",
                   }}
                 >
-                  Clinica Dentara
+                  Clinica Dentară
                 </span>
               </h2>
 
               <p className="text-base max-w-[480px]" style={{ color: "var(--text-dim)" }}>
-                Configurează-l în 15 minute și vei vedea diferenta din prima zi. Zero apeluri
+                Configurează-l în 15 minute și vei vedea diferența din prima zi. Zero apeluri
                 pierdute, pacienți confirmați, cabinet organizat.
               </p>
 

@@ -32,7 +32,7 @@ function Problems() {
         </svg>
       ),
       title: "Programări ITP în ultimul moment",
-      desc: "Clienții sună cu o zi înainte ca expirul să se împlinească. Volumul de programări ITP e imposibil de gestionat manual în sezonul de vârf.",
+      desc: "Clienții sună cu o zi înainte să le expire ITP-ul. Volumul de programări ITP e imposibil de gestionat manual în sezonul de vârf.",
     },
     {
       icon: (
@@ -53,7 +53,7 @@ function Problems() {
         </svg>
       ),
       title: "Întrebări despre disponibilitate piese",
-      desc: "\"Aveți garnituri pentru X?\", \"Cât durează să veniți cu piesă?\" Verificările de stoc și disponibilitate întrerup constant fluxul de lucru al echipei.",
+      desc: "\"Aveți garnituri pentru X?\", \"Cât durează să veniți cu piesa?\" Verificările de stoc și disponibilitate întrerup constant fluxul de lucru al echipei.",
     },
     {
       icon: (
@@ -118,9 +118,9 @@ function Problems() {
 ───────────────────────────────────────────── */
 function Solution() {
   const convo = [
-    { r: "ai", t: "Bună ziua! Ati sunat la AutoPro Service. Cum va pot ajuta?" },
+    { r: "ai", t: "Bună ziua! Ați sunat la AutoPro Service. Cum vă pot ajuta?" },
     { r: "user", t: "Bună ziua. Vreau să programez o revizie ITP pentru mașina mea." },
-    { r: "ai", t: "Cu plăcere! Ce marca și model aveti și în ce an a fost înmatriculată?" },
+    { r: "ai", t: "Cu plăcere! Ce marcă și model aveți și în ce an a fost înmatriculată?" },
     { r: "user", t: "Dacia Logan, 2019." },
     {
       r: "ai",
@@ -129,7 +129,7 @@ function Solution() {
     { r: "user", t: "Mâine la 9 e ok." },
     {
       r: "ai",
-      t: "Programat! Maine, 9:00, ITP Dacia Logan 2019. Vă trimit un SMS de confirmare și un reminder diseară.",
+      t: "Programat! Mâine, 9:00, ITP Dacia Logan 2019. Vă trimit un SMS de confirmare și un reminder diseară.",
     },
   ];
 
@@ -149,7 +149,7 @@ function Solution() {
           <RevealOnScroll>
             <span className="sec-tag">Soluția noastră</span>
             <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-5 text-white">
-              Receptionist auto AI,{" "}
+              Recepționist auto AI,{" "}
               <span style={{ color: "var(--brand-light)" }}>mereu la post</span>
             </h2>
             <p className="text-base mb-7" style={{ color: "var(--text-dim)" }}>
@@ -263,13 +263,13 @@ function Modules() {
       title: "Voice Agent",
       popular: true,
       desc: "Preia apeluri telefonice non-stop, face programări ITP și service, oferă estimări orientative și ține clienții la curent cu statusul mașinii.",
-      features: ["Programări ITP automate", "Estimări orientative", "Status mașina", "Disponibil 24/7"],
+      features: ["Programări ITP automate", "Estimări orientative", "Status mașină", "Disponibil 24/7"],
     },
     {
       emoji: "🌐",
       title: "Chat pe site",
       popular: false,
-      desc: "Widget de chat AI pe site-ul service-ului tău. Clienții pot programa, află prețuri orientative și verifica disponibilitate fără să sune.",
+      desc: "Widget de chat AI pe site-ul service-ului tău. Clienții pot programa, afla prețuri orientative și verifica disponibilitate fără să sune.",
       features: ["Programări online", "Prețuri orientative", "FAQ service", "Fără așteptare"],
     },
   ];
@@ -284,7 +284,7 @@ function Modules() {
             <span style={{ color: "var(--brand-light)" }}>service auto</span>
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Combinatia Voice + Chat pe site elibereaza mecanicii de întreruperi și asigura programări non-stop.
+            Combinația Voice + Chat pe site eliberează mecanicii de întreruperi și asigură programări non-stop.
           </p>
         </RevealOnScroll>
 
@@ -367,7 +367,7 @@ function Modules() {
 
         <RevealOnScroll className="text-center mt-10">
           <p className="text-sm" style={{ color: "var(--text-xdim)" }}>
-            Combinatia recomandata:{" "}
+            Combinația recomandată:{" "}
             <span style={{ color: "var(--brand-light)" }}>Voice + Chat pe site</span>
             {" "}· Pentru preț, scrie-ne pe{" "}
             <a
@@ -446,8 +446,8 @@ function BottomCTA() {
               </h2>
 
               <p className="text-base max-w-[480px]" style={{ color: "var(--text-dim)" }}>
-                Configurează-l în 15 minute. Mecanicii se concentreaza pe mașini, nu pe telefon.
-                Programări ITP non-stop, clienți informati automat.
+                Configurează-l în 15 minute. Mecanicii se concentrează pe mașini, nu pe telefon.
+                Programări ITP non-stop, clienți informați automat.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 mt-2">

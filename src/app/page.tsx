@@ -290,7 +290,7 @@ function Industries() {
       href: "/restaurante",
       emoji: "🍽️",
       title: "Restaurante",
-      desc: "Rezervări telefonice gestionate automat, chiar și în orele de vârf când toată echipă e ocupată.",
+      desc: "Rezervări telefonice gestionate automat, chiar și în orele de vârf când toată echipa e ocupată.",
     },
     {
       href: "/service-auto",

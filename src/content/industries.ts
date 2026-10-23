@@ -110,7 +110,7 @@ export const INDUSTRIES: readonly Industry[] = [
     accent: "#34d399",
     props: ["House", "Key", "Document"],
     problems: [
-      { title: "Suni în timpul unei vizionări", body: "Agentul e cu un client în apartament. Apelul următor, poate cel bun, se pierde." },
+      { title: "Te sună în timpul unei vizionări", body: "Agentul e cu un client în apartament. Apelul următor, poate cel bun, se pierde." },
       { title: "Weekendul e ora de vârf", body: "Sâmbăta se caută cel mai mult, exact când biroul e închis." },
       { title: "Aceleași întrebări despre anunț", body: "Etaj, an, comision, dacă se acceptă credit. Repetate la fiecare apel." },
     ],
@@ -197,7 +197,7 @@ export const INDUSTRIES: readonly Industry[] = [
     title: "Recepționer AI pentru săli de fitness",
     meta: "Răspunde despre abonamente, program și clase, și programează ședințele cu antrenorul personal.",
     eyebrow: "Pentru centre fitness și săli de sport",
-    headline: ["Răspunsuri despre abonamente,", "fără să iei fața de la sală"],
+    headline: ["Răspunsuri despre abonamente,", "fără să-ți iei ochii de la sală"],
     lede: "Răspunde despre abonamente, orarul claselor și accesul în sală, și programează ședințele cu antrenorul personal.",
     accent: "#a3e635",
     props: ["Dumbbell", "Stopwatch", "Bottle"],

@@ -95,9 +95,9 @@ export default function DesprePage() {
               </h2>
               <div className="flex flex-col gap-4 text-base leading-relaxed" style={{ color: "var(--text-dim)" }}>
                 <p>
-                  Receptio a pornit de la o observație concretă: micro-întreprinderile românești:
-                  cabinetele dentare, salonele, restaurantele, service-urile auto, pierd zilnic clienți
-                  pentru ca nu au pe cineva disponibil să preia fiecare apel. Un recepționer uman costa
+                  Receptio a pornit de la o observație concretă: microîntreprinderile românești
+                  (cabinetele dentare, salonele, restaurantele, service-urile auto) pierd zilnic clienți
+                  pentru că nu au pe cineva disponibil să preia fiecare apel. Un recepționer uman costă
                   între 3.500 și 5.000 RON pe lună și lucrează opt ore pe zi. Clienții sună și la 21:00.
                 </p>
                 <p>
@@ -176,7 +176,7 @@ export default function DesprePage() {
                 Vrei să lucrezi cu noi?
               </h2>
               <p className="text-base mb-8 max-w-[460px] mx-auto" style={{ color: "var(--text-dim)" }}>
-                Fie ca ai o întrebare, vrei un demo sau pur și simplu vrei să ne cunoști mai bine, suntem
+                Fie că ai o întrebare, vrei un demo sau pur și simplu vrei să ne cunoști mai bine, suntem
                 bucuroși să vorbim.
               </p>
               <Link

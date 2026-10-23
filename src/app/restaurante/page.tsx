@@ -42,7 +42,7 @@ function Problems() {
         </svg>
       ),
       title: "Întrebări meniu și alergeni",
-      desc: "\"Aveți opțiuni vegetariene?\", \"Ce conține pastele?\", \"Aveți gluten în...\" Întrebările despre meniu și alergeni vin constant și consumă timp valoros al ospătarilor.",
+      desc: "\"Aveți opțiuni vegetariene?\", \"Ce conțin pastele?\", \"Aveți gluten în...\" Întrebările despre meniu și alergeni vin constant și consumă timp valoros al ospătarilor.",
     },
     {
       icon: (
@@ -116,23 +116,23 @@ function Problems() {
 ───────────────────────────────────────────── */
 function Solution() {
   const convo = [
-    { r: "ai", t: "Bună seara! Ati sunat la La Piazzetta. Cum va pot ajuta?" },
+    { r: "ai", t: "Bună seara! Ați sunat la La Piazzetta. Cum vă pot ajuta?" },
     { r: "user", t: "Bună. Vreau să rezerv o masă pentru sâmbăta seara, 4 persoane." },
     { r: "ai", t: "Cu plăcere! La ce oră preferați? Avem disponibil de la 19:00 până la 21:30." },
     { r: "user", t: "La 20:00 ar fi ideal. Aveți și opțiuni fără gluten?" },
     {
       r: "ai",
-      t: "Da, avem mai multe preparate fără gluten. Vă trimit meniul pe WhatsApp. Confirmăm masă sâmbăta la 20:00 pentru 4 persoane?",
+      t: "Da, avem mai multe preparate fără gluten. Vă trimit meniul pe WhatsApp. Confirmăm masa sâmbăta la 20:00 pentru 4 persoane?",
     },
     { r: "user", t: "Perfect, da!" },
     {
       r: "ai",
-      t: "Rezervare confirmată! Sâmbăta, 20:00, 4 persoane. Vă așteptăm și va trimit un reminder sâmbăta dimineața.",
+      t: "Rezervare confirmată! Sâmbăta, 20:00, 4 persoane. Vă așteptăm și vă trimit un reminder sâmbăta dimineața.",
     },
   ];
 
   const benefits = [
-    "Preia rezervări non-stop, inclusiv învârf de sezon",
+    "Preia rezervări non-stop, inclusiv în vârf de sezon",
     "Răspunde instant la întrebări despre meniu și alergeni",
     "Colectează cereri pentru evenimente private",
     "Trimite confirmări și remindere automate",
@@ -281,7 +281,7 @@ function Modules() {
             <span style={{ color: "var(--brand-light)" }}>restaurante</span>
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Combinatia Voice + WhatsApp transforma restaurantul tău într-o mașina de rezervări non-stop.
+            Combinația Voice + WhatsApp transformă restaurantul tău într-o mașină de rezervări non-stop.
           </p>
         </RevealOnScroll>
 
@@ -364,7 +364,7 @@ function Modules() {
 
         <RevealOnScroll className="text-center mt-10">
           <p className="text-sm" style={{ color: "var(--text-xdim)" }}>
-            Combinatia recomandata:{" "}
+            Combinația recomandată:{" "}
             <span style={{ color: "var(--brand-light)" }}>Voice + WhatsApp</span>
             {" "}· Pentru preț, scrie-ne pe{" "}
             <a
@@ -444,7 +444,7 @@ function BottomCTA() {
 
               <p className="text-base max-w-[480px]" style={{ color: "var(--text-dim)" }}>
                 Configurează-l în 15 minute. Rezervări non-stop, telefon niciodată ocupat,
-                pacienți informati instant despre meniu.
+                clienți informați instant despre meniu.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 mt-2">

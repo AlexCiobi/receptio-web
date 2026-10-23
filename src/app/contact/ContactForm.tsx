@@ -48,7 +48,7 @@ export default function ContactForm() {
           Mesaj trimis!
         </h3>
         <p className="text-sm leading-relaxed" style={{ color: "var(--text-dim)" }}>
-          Mulțumim ca ne-ai contactat. Îți vom răspunde în cel mult 24 de ore lucrătoare.
+          Mulțumim că ne-ai contactat. Îți vom răspunde în cel mult 24 de ore lucrătoare.
         </p>
       </div>
     );
