@@ -203,7 +203,7 @@ function Scene({ images }: { images: Record<string, HTMLImageElement> }) {
 }
 
 /** A caption: pops in, holds, leaves. */
-function Caption({ from, to, title, sub, accent = BRAND_LIGHT }: { from: number; to: number; title: string; sub?: string; accent?: string }) {
+export function Caption({ from, to, title, sub, accent = BRAND_LIGHT }: { from: number; to: number; title: string; sub?: string; accent?: string }) {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (f < from - 2 || f > to + 8) return null;
