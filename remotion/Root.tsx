@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import Launch, { LAUNCH_DURATION, LAUNCH_FPS } from "./launch/Launch";
+import Social3D, { SOCIAL_DURATION, SOCIAL_FPS } from "./social3d/Social3D";
 
 /**
  * Remotion compositions live here so each scene is versionable and
@@ -24,6 +25,14 @@ export const RemotionRoot: React.FC = () => (
       component={Launch}
       durationInFrames={LAUNCH_DURATION}
       fps={LAUNCH_FPS}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="Social3D"
+      component={Social3D}
+      durationInFrames={SOCIAL_DURATION}
+      fps={SOCIAL_FPS}
       width={1080}
       height={1920}
     />

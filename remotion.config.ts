@@ -4,3 +4,6 @@ Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setCodec("h264");
 Config.setCrf(18);
+
+// Three.js scenes (social3d) need a real GL renderer in headless Chrome.
+Config.setChromiumOpenGlRenderer("angle");
