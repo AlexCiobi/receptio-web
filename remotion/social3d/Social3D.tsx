@@ -29,27 +29,27 @@ import {
 } from "./screens";
 
 export const SOCIAL_FPS = 30;
-export const SOCIAL_DURATION = 630; // 21 s
+export const SOCIAL_DURATION = 645; // 21.5 s
 
 /** The story, in frames. */
 const AT = {
   pickup: 96, // Receptio answers
-  question: 232, // the caller asks for a slot
-  answer: 306, // she gives it
-  channels: 372, // phone, WhatsApp, site chat: all of it lands in the diary
-  end: 525, // sign-off
+  question: 240, // the caller asks for a slot
+  answer: 352, // she gives it
+  channels: 392, // phone, WhatsApp, site chat: all of it lands in the diary
+  end: 540, // sign-off
 };
 
 const LINES: Line[] = [
-  { side: "ai", text: "Bună ziua! Ați sunat la Clinica DentPlus. Cu ce vă pot ajuta?", at: (AT.pickup + 8) / SOCIAL_FPS },
-  { side: "user", text: "Aveți loc liber mâine după-amiază?", at: (AT.question + 4) / SOCIAL_FPS },
-  { side: "ai", text: "Mâine avem loc pentru consultație între 9:00 și 13:30, cu dr. Ionescu.", at: (AT.answer + 6) / SOCIAL_FPS },
+  { side: "ai", text: "Bună seara! Ați sunat la Clinica DentPlus. Cu ce vă pot ajuta?", at: (AT.pickup + 8) / SOCIAL_FPS },
+  { side: "user", text: "Bună seara! Aveți loc mâine pentru o consultație?", at: (AT.question + 4) / SOCIAL_FPS },
+  { side: "ai", text: "Da, mâine la 11:30, cu dr. Ionescu. Vă programez?", at: (AT.answer + 6) / SOCIAL_FPS },
 ];
 
 const BOOKINGS: Booking[] = [
-  { time: "10:00", name: "Ana Popescu", what: "Albire", via: "Chat pe site", at: 400 / SOCIAL_FPS },
-  { time: "11:30", name: "Mihai Dobre", what: "Consultație", via: "Telefon, 21:40", at: 430 / SOCIAL_FPS },
-  { time: "15:30", name: "Elena Radu", what: "Detartraj", via: "WhatsApp", at: 460 / SOCIAL_FPS },
+  { time: "10:00", name: "Ana Popescu", what: "Albire", via: "Chat pe site", at: 420 / SOCIAL_FPS },
+  { time: "11:30", name: "Ioana Marin", what: "Consultație", via: "Telefon, 21:40", at: 470 / SOCIAL_FPS },
+  { time: "15:30", name: "Elena Radu", what: "Detartraj", via: "WhatsApp", at: 500 / SOCIAL_FPS },
 ];
 
 type V3 = [number, number, number];
@@ -128,7 +128,7 @@ function spreadAt(f: number) {
 /** She is speaking: the sound rings run. */
 function voiceAt(f: number) {
   const on = (a: number, b: number) => (f >= a && f <= b ? 1 : 0);
-  return Math.max(on(AT.pickup + 2, AT.pickup + 130), on(AT.answer, AT.answer + 222));
+  return Math.max(on(AT.pickup + 2, AT.pickup + 138), on(AT.answer, AT.answer + 154));
 }
 
 function Camera({ f }: { f: number }) {
@@ -344,8 +344,8 @@ export default function Social3D() {
       <Caption from={52} to={AT.pickup - 4} title="Un pacient sună." sub="Și nimeni nu răspunde?" accent="#f87171" />
       <Caption from={AT.pickup + 4} to={AT.question - 6} title="Receptio răspunde." sub="Instant. La orice oră." />
       <Caption from={AT.question + 4} to={AT.channels - 8} title="Atent la fiecare cuvânt." sub="Fără pauze. Fără grabă." />
-      <Caption from={AT.channels + 4} to={452} title="Telefon. WhatsApp. Chat." sub="Toate preluate, toate programate." />
-      <Caption from={456} to={AT.end - 6} title="Zero apeluri ratate." sub="Agenda se umple singură." accent={GREEN} />
+      <Caption from={AT.channels + 4} to={472} title="Telefon. WhatsApp. Chat." sub="Toate preluate, toate programate." />
+      <Caption from={476} to={AT.end - 6} title="Zero apeluri ratate." sub="Agenda se umple singură." accent={GREEN} />
       <SignOff />
       <Sound />
     </AbsoluteFill>
