@@ -51,7 +51,6 @@ export default function FAQSection() {
     <section id="faq" className="py-24 md:py-32">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">ÎNTREBĂRI</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 text-white">
             Întrebări frecvente
           </h2>

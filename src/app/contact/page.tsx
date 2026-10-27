@@ -57,7 +57,6 @@ export default function ContactPage() {
         <div className="max-w-[1200px] mx-auto px-6 md:px-12">
           <RevealOnScroll>
             <div className="max-w-[600px]">
-              <span className="sec-tag">Contact</span>
               <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.2rem] font-bold leading-[1.1] tracking-tight text-white mt-4 mb-5">
                 Hai să vorbim.
               </h1>

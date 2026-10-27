@@ -38,10 +38,6 @@ function Hero() {
     <section className="pt-36 pb-16">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 text-center">
         <RevealOnScroll>
-          <span className="sec-tag">
-            <span className="td" />
-            PREȚURI
-          </span>
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white mt-4 mb-5">
             Prețuri la cerere.{" "}
             <span
@@ -144,7 +140,6 @@ function IndividualModules() {
     <section className="pb-20">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-12">
-          <span className="sec-tag">Module individuale</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
             Plătești doar ce folosești
           </h2>
@@ -323,7 +318,6 @@ function Bundles() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">Pachete</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
             Combină și{" "}
             <span style={{ color: "var(--brand-light)" }}>economisești</span>
@@ -493,17 +487,6 @@ function PricingCTA() {
             />
 
             <div className="relative z-10 flex flex-col items-center gap-5">
-              <div
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold"
-                style={{
-                  background: "rgba(34,197,94,0.1)",
-                  border: "1px solid rgba(34,197,94,0.2)",
-                  color: "var(--emerald)",
-                }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--emerald)]" style={{ animation: "pulseG 2s ease-in-out infinite" }} />
-                Configurare în 24-48h
-              </div>
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold text-white max-w-[600px] leading-tight">
                 Cere oferta.{" "}

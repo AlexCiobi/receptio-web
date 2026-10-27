@@ -69,7 +69,6 @@ export default function DesprePage() {
         <div className="max-w-[1200px] mx-auto px-6 md:px-12">
           <RevealOnScroll>
             <div className="max-w-[700px]">
-              <span className="sec-tag">Despre noi</span>
               <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.2rem] font-bold leading-[1.1] tracking-tight text-white mt-4 mb-6">
                 Fiecare afacere merită un recepționer care nu doarme.
               </h1>
@@ -88,7 +87,6 @@ export default function DesprePage() {
         <div className="max-w-[720px] mx-auto px-6 md:px-12">
           <RevealOnScroll>
             <div className="flex flex-col gap-6">
-              <span className="sec-tag self-start">Povestea noastră</span>
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold text-white leading-tight">
                 Construit de un antreprenor,{" "}
                 <span style={{ color: "var(--brand-light)" }}>pentru antreprenori.</span>
@@ -124,7 +122,6 @@ export default function DesprePage() {
       <section className="py-20 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12">
           <RevealOnScroll className="text-center mb-14">
-            <span className="sec-tag">Valorile noastre</span>
             <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold text-white mt-4">
               Ce ne ghidează în tot ce facem
             </h2>

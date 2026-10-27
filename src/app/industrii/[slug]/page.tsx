@@ -41,10 +41,6 @@ export default async function IndustryPage({
       <section className="relative flex min-h-[88vh] min-h-[88dvh] items-center pt-28">
         <div className="mx-auto w-full max-w-[1200px] px-6 md:px-12">
           <div className="max-w-[54%] min-w-[320px] max-lg:max-w-full">
-            <p className="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[rgba(27,20,64,0.55)] px-3.5 py-1.5 text-[13px] text-[var(--text-dim)] backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
-              {industry.eyebrow}
-            </p>
 
             <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(2.3rem,5vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em]">
               <span className="hero-in block" style={{ animationDelay: "120ms" }}>

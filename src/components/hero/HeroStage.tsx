@@ -28,10 +28,6 @@ export default function HeroStage({
     <section className="relative flex min-h-[92vh] min-h-[92dvh] items-center pt-28">
       <div className="mx-auto w-full max-w-[1200px] px-6 md:px-12">
         <div className="max-w-[54%] min-w-[320px] max-lg:max-w-full">
-          <p className="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[rgba(27,20,64,0.55)] px-3.5 py-1.5 text-[13px] text-[var(--text-dim)] backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
-            {config.eyebrow}
-          </p>
 
           <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(2.5rem,5.6vw,4.6rem)] font-semibold leading-[1.0] tracking-[-0.035em]">
             {config.headline.map((line, i) => (

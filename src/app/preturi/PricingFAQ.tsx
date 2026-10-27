@@ -35,7 +35,6 @@ export default function PricingFAQ() {
     <section className="py-20">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-12">
-          <span className="sec-tag">FAQ</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 text-white">
             Întrebări despre prețuri
           </h2>

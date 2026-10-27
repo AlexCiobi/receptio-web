@@ -72,7 +72,6 @@ function Problems() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">Problemele tale</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
             Recunoști aceste situații?
           </h2>
@@ -148,7 +147,6 @@ function Solution() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
           {/* Left */}
           <RevealOnScroll>
-            <span className="sec-tag">Soluția noastră</span>
             <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-5 text-white">
               Recepționist auto AI,{" "}
               <span style={{ color: "var(--brand-light)" }}>mereu la post</span>
@@ -279,7 +277,6 @@ function Modules() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">Module recomandate</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
             Ce recomandăm pentru{" "}
             <span style={{ color: "var(--brand-light)" }}>service auto</span>
@@ -419,20 +416,6 @@ function BottomCTA() {
             />
 
             <div className="relative z-10 flex flex-col items-center gap-6">
-              <div
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-2"
-                style={{
-                  background: "rgba(124,58,237,0.12)",
-                  border: "1px solid rgba(124,58,237,0.22)",
-                  color: "var(--brand-light)",
-                }}
-              >
-                <span
-                  className="w-2 h-2 rounded-full bg-[var(--emerald)]"
-                  style={{ animation: "pulseG 2s ease-in-out infinite" }}
-                />
-                Demo personalizat gratuit
-              </div>
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-[700px] leading-tight">
                 Testează recepționerul pentru{" "}

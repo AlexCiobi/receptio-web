@@ -196,16 +196,6 @@ body {
 .faq-ans { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--ease), padding 0.35s; }
 .faq-item.open .faq-ans { max-height: 220px; padding-bottom: 24px; }
 
-/* ====== SEC TAG ====== */
-.sec-tag {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 5px 14px 5px 8px; border-radius: 999px;
-  background: rgba(124,58,237,0.04); border: 1px solid rgba(167,139,250,0.08);
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
-  font-weight: 700; color: var(--brand-light); margin-bottom: 16px;
-}
-.sec-tag .td { width: 5px; height: 5px; border-radius: 50%; background: var(--brand-light); opacity: 0.6; }
-
 /* ====== HERO STAGE ====== */
 /* Hero copy resolves once, as one orchestrated entrance. */
 .hero-in {

@@ -18,20 +18,6 @@ function Hero() {
     <section className="pt-36 pb-16">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 text-center">
         <RevealOnScroll>
-          <div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6"
-            style={{
-              background: "rgba(124,58,237,0.08)",
-              border: "1px solid rgba(124,58,237,0.18)",
-              color: "var(--brand-light)",
-            }}
-          >
-            <span
-              className="w-2 h-2 rounded-full bg-[var(--emerald)]"
-              style={{ animation: "pulseG 2s ease-in-out infinite" }}
-            />
-            Demo personalizat
-          </div>
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white mb-5">
             Testează recepționerul{" "}
             <span
@@ -139,7 +125,6 @@ function WhatHappensNext() {
     <section className="py-16">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-12">
-          <span className="sec-tag">Următorii pași</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">
             Ce se întâmplă după ce trimiți cererea
           </h2>

@@ -135,10 +135,6 @@ function Hero() {
     <section className="pt-36 pb-16">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 text-center">
         <RevealOnScroll>
-          <span className="sec-tag">
-            <span className="td" />
-            INDUSTRII
-          </span>
           <h1 className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-white mt-4 mb-5">
             Recepționer AI pentru{" "}
             <span style={{ color: "var(--brand-light)" }}>fiecare industrie</span>

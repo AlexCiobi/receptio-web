@@ -62,10 +62,6 @@ function ProblemSection() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">
-            <span className="td" />
-            PROVOCAREA
-          </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
             Unde se pierd{" "}
             <span style={{ color: "rgba(248,113,113,0.9)" }}>clienții?</span>
@@ -167,10 +163,6 @@ function HowItWorks() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">
-            <span className="td" />
-            CUM FUNCȚIONEAZĂ
-          </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 text-white">
             Trei pași.{" "}
             <span style={{ color: "var(--brand-light)" }}>Live în 48 de ore.</span>
@@ -253,10 +245,6 @@ function Industries() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">
-            <span className="td" />
-            INDUSTRII
-          </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
             Construit pentru{" "}
             <span style={{ color: "var(--brand-light)" }}>afacerea ta</span>
@@ -363,10 +351,6 @@ function Modules() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">
-            <span className="td" />
-            MODULE
-          </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
             Alegi ce ai nevoie.{" "}
             <span style={{ color: "var(--brand-light)" }}>Plătești doar atât.</span>
@@ -503,10 +487,6 @@ function Comparison() {
     <section className="py-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">
-            <span className="td" />
-            COMPARAȚIE
-          </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
             Recepționer AI vs. recepționer clasic
           </h2>
@@ -580,20 +560,6 @@ function BottomCTA() {
             />
 
             <div className="relative z-10 flex flex-col items-center gap-6">
-              <div
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium"
-                style={{
-                  background: "rgba(124,58,237,0.12)",
-                  border: "1px solid rgba(124,58,237,0.22)",
-                  color: "var(--brand-light)",
-                }}
-              >
-                <span
-                  className="w-2 h-2 rounded-full bg-[var(--emerald)]"
-                  style={{ animation: "pulseG 2s ease-in-out infinite" }}
-                />
-                Demo personalizat gratuit
-              </div>
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-[700px] leading-tight">
                 Gata să nu mai pierzi{" "}
