@@ -5,8 +5,21 @@ import HeroStage from "@/components/hero/HeroStage";
 import { VERTICALS } from "@/components/hero/verticals";
 import ChannelFlow from "@/components/flow/ChannelFlow";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import StatsSection from "./StatsSection";
 import FAQSection from "./FAQSection";
+import {
+  Globe,
+  Mail,
+  MessageCircle,
+  Moon,
+  Phone,
+  PhoneMissed,
+  Scissors,
+  Star,
+  UtensilsCrossed,
+  Wallet,
+  Wrench,
+} from "lucide-react";
+import { Tooth } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Receptio | Recepționerul AI care răspunde non-stop",
@@ -42,75 +55,6 @@ function Hero() {
 }
 
 /* ─────────────────────────────────────────────
-   SOCIAL PROOF MARQUEE
-───────────────────────────────────────────── */
-function SocialProof() {
-  const items = [
-    "Clinici dentare",
-    "Saloane de frumusețe",
-    "Restaurante",
-    "Service-uri auto",
-    "Clinici private",
-    "Cabinete medicale",
-    "Cabinete veterinare",
-    "Centre fitness",
-    "Birouri de avocatură",
-    "Instituții financiare",
-    "Birouri corporative",
-    "Agenții imobiliare",
-    "Cabinete notariale",
-    "Centre spa & wellness",
-    "Clinici de chirurgie estetică",
-    "Cabinete de oftalmologie",
-    "Cabinete de psihologie",
-    "Clinici de recuperare medicală",
-    "Farmacii",
-    "Laboratoare de analize",
-    "Centre de imagistică",
-    "Hoteluri & pensiuni",
-    "Agenții de turism",
-    "Firme de transport",
-    "Firme de contabilitate",
-    "Companii de asigurări",
-    "Clinici de medicină dentară estetică",
-    "Centre de îngrijire a pielii",
-    "Ateliere de reparații electronice",
-    "Centre de pregătire auto (școli de șoferi)",
-  ];
-
-  return (
-    <section className="py-10 overflow-hidden">
-      <div className="relative">
-        <div
-          className="absolute left-0 top-0 bottom-0 w-32 z-10 pointer-events-none"
-          style={{ background: "linear-gradient(90deg, var(--bg), transparent)" }}
-        />
-        <div
-          className="absolute right-0 top-0 bottom-0 w-32 z-10 pointer-events-none"
-          style={{ background: "linear-gradient(270deg, var(--bg), transparent)" }}
-        />
-        <div className="flex" style={{ animation: "marquee 40s linear infinite" }}>
-          {[...items, ...items].map((item, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-3 px-6 py-3 mx-2 rounded-full shrink-0 text-sm font-medium whitespace-nowrap"
-              style={{
-                background: "var(--surface)",
-                border: "1px solid var(--border)",
-                color: "var(--text-dim)",
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-light)] opacity-60" />
-              {item}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────
    PROBLEM SECTION
 ───────────────────────────────────────────── */
 function ProblemSection() {
@@ -123,35 +67,37 @@ function ProblemSection() {
             PROVOCAREA
           </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
-            Câți clienți rămân{" "}
-            <span style={{ color: "rgba(248,113,113,0.9)" }}>fără răspuns?</span>
+            Unde se pierd{" "}
+            <span style={{ color: "rgba(248,113,113,0.9)" }}>clienții?</span>
           </h2>
           <p className="text-base max-w-[560px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Fiecare apel nepreluat înseamnă un client care apelează la un alt furnizor.
-            Fiecare mesaj fără răspuns înseamnă o programare ratată.
+            Un apel nepreluat e de obicei un client care sună la următorul de pe Google.
           </p>
         </RevealOnScroll>
 
         <RevealOnScroll stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
             {
-              stat: "62%",
-              text: "din clienți sună concurența dacă nu răspunzi în 30 de minute",
+              Icon: PhoneMissed,
+              title: "În pauza de masă",
+              text: "Recepționera e la masă sau cu un client în față. Telefonul sună în gol.",
               color: "#f87171",
             },
             {
-              stat: "35%",
-              text: "din apeluri vin în afara programului de lucru, seara și în weekend",
+              Icon: Moon,
+              title: "Seara și în weekend",
+              text: "Mulți sună după program, când au și ei timp. La ora aia nu răspunde nimeni.",
               color: "#fb923c",
             },
             {
-              stat: "~4.000",
-              text: "RON/lună costă un recepționer full-time, disponibil doar 8h pe zi",
+              Icon: Wallet,
+              title: "~4.000 RON pe lună",
+              text: "costă un recepționer angajat full-time, care lucrează 8 ore pe zi.",
               color: "#fbbf24",
             },
           ].map((item) => (
             <div
-              key={item.stat}
+              key={item.title}
               className="rv flex flex-col gap-4 p-7 rounded-2xl"
               style={{
                 background: "var(--surface)",
@@ -159,11 +105,14 @@ function ProblemSection() {
               }}
             >
               <div
-                className="font-[family-name:var(--font-bricolage)] text-4xl md:text-5xl font-extrabold"
-                style={{ color: item.color }}
+                className="w-12 h-12 rounded-xl flex items-center justify-center"
+                style={{ background: `${item.color}14`, border: `1px solid ${item.color}33`, color: item.color }}
               >
-                {item.stat}
+                <item.Icon size={22} strokeWidth={1.75} />
               </div>
+              <h3 className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-white">
+                {item.title}
+              </h3>
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-dim)" }}>
                 {item.text}
               </p>
@@ -223,8 +172,8 @@ function HowItWorks() {
             CUM FUNCȚIONEAZĂ
           </span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 text-white">
-            Trei pași simpli.{" "}
-            <span style={{ color: "var(--brand-light)" }}>Rezultate imediate.</span>
+            Trei pași.{" "}
+            <span style={{ color: "var(--brand-light)" }}>Live în 48 de ore.</span>
           </h2>
         </RevealOnScroll>
 
@@ -276,25 +225,25 @@ function Industries() {
   const industries = [
     {
       href: "/clinici",
-      emoji: "🦷",
+      Icon: Tooth,
       title: "Clinici dentare",
-      desc: "Programări automate, confirmări SMS, gestionare anulări. Zero apeluri pierdute în pauzele de masă.",
+      desc: "Programări automate, confirmări și anulări. Telefonul e preluat și în pauza de masă.",
     },
     {
       href: "/saloane",
-      emoji: "💇",
+      Icon: Scissors,
       title: "Saloane de frumusețe",
       desc: "Clienții doresc programare la orice oră. Recepționerul le răspunde instant, inclusiv la 22:00.",
     },
     {
       href: "/restaurante",
-      emoji: "🍽️",
+      Icon: UtensilsCrossed,
       title: "Restaurante",
       desc: "Rezervări telefonice gestionate automat, chiar și în orele de vârf când toată echipa e ocupată.",
     },
     {
       href: "/service-auto",
-      emoji: "🔧",
+      Icon: Wrench,
       title: "Service-uri auto",
       desc: "Programări ITP, informații despre prețuri și disponibilitate piese, fără să sune telefonul non-stop.",
     },
@@ -329,7 +278,16 @@ function Industries() {
               }}
             >
               <div className="flex items-center justify-between">
-                <span className="text-3xl">{ind.emoji}</span>
+                <span
+                  className="w-12 h-12 rounded-xl flex items-center justify-center"
+                  style={{
+                    background: "rgba(124,58,237,0.1)",
+                    border: "1px solid rgba(124,58,237,0.2)",
+                    color: "var(--brand-light)",
+                  }}
+                >
+                  <ind.Icon size={22} strokeWidth={1.75} />
+                </span>
                 <svg
                   width="20"
                   height="20"
@@ -360,7 +318,7 @@ function Industries() {
 function Modules() {
   const modules = [
     {
-      emoji: "📞",
+      Icon: Phone,
       name: "Agent vocal",
       desc: "Preia apeluri telefonice non-stop, face programări direct în calendar și trimite SMS de confirmare. Voce naturală în română.",
       features: ["Disponibil 24/7", "Programări automate", "SMS confirmare", "Transfer la om"],
@@ -368,7 +326,7 @@ function Modules() {
       highlight: true,
     },
     {
-      emoji: "💬",
+      Icon: MessageCircle,
       name: "WhatsApp Business",
       desc: "Răspunde instant pe WhatsApp. Programări, întrebări, remindere, toate automat.",
       features: ["Răspunsuri instant", "Remindere automate"],
@@ -376,15 +334,15 @@ function Modules() {
       highlight: false,
     },
     {
-      emoji: "🌐",
+      Icon: Globe,
       name: "Chat pe site",
       desc: "Widget de chat integrat pe site-ul tău. Vizitatorii primesc răspuns în secunde.",
-      features: ["Widget personalizabil", "Lead capture"],
+      features: ["Fereastră în culorile tale", "Date de contact salvate"],
       span: "",
       highlight: false,
     },
     {
-      emoji: "⭐",
+      Icon: Star,
       name: "Răspunsuri review-uri",
       desc: "Răspunsuri personalizate la review-urile de pe Google, automat.",
       features: ["Google Business", "Ton personalizat"],
@@ -392,8 +350,8 @@ function Modules() {
       highlight: false,
     },
     {
-      emoji: "📧",
-      name: "Email automation",
+      Icon: Mail,
+      name: "Emailuri automate",
       desc: "Confirmări, remindere și follow-up-uri trimise automat prin email.",
       features: ["Confirmări automate", "Follow-up-uri"],
       span: "",
@@ -431,13 +389,14 @@ function Modules() {
             >
               <div className="flex items-center justify-between">
                 <div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl"
+                  className="w-14 h-14 rounded-xl flex items-center justify-center"
                   style={{
                     background: "rgba(124,58,237,0.12)",
                     border: "1px solid rgba(124,58,237,0.2)",
+                    color: "var(--brand-light)",
                   }}
                 >
-                  📞
+                  <Phone size={24} strokeWidth={1.75} />
                 </div>
                 <span
                   className="text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider"
@@ -447,7 +406,7 @@ function Modules() {
                     boxShadow: "0 0 16px rgba(124,58,237,0.3)",
                   }}
                 >
-                  CEL MAI POPULAR
+                  RECOMANDAT
                 </span>
               </div>
 
@@ -468,13 +427,13 @@ function Modules() {
                 ))}
               </ul>
 
-              <div className="flex items-end justify-between mt-auto">
-                <div className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white">
+              <div className="flex flex-wrap items-center justify-between gap-4 mt-auto">
+                <div className="font-[family-name:var(--font-bricolage)] text-xl md:text-2xl font-bold text-white whitespace-nowrap">
                   Preț la cerere
                 </div>
                 <Link
                   href="/demo"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white whitespace-nowrap transition-all hover:-translate-y-0.5"
                   style={{
                     background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
                     boxShadow: "0 0 20px rgba(124,58,237,0.3)",
@@ -496,7 +455,9 @@ function Modules() {
                 }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xl">{mod.emoji}</span>
+                  <span style={{ color: "var(--brand-light)" }}>
+                    <mod.Icon size={20} strokeWidth={1.75} />
+                  </span>
                   <span className="text-xs" style={{ color: "var(--text-xdim)" }}>
                     Preț la cerere
                   </span>
@@ -531,12 +492,11 @@ function Modules() {
 ───────────────────────────────────────────── */
 function Comparison() {
   const rows = [
-    { feature: "Disponibilitate", us: "24/7, inclusiv sărbători", them: "8h/zi, 5 zile/săpt." },
+    { feature: "Program", us: "Non-stop, inclusiv sărbători", them: "8 ore pe zi, 5 zile pe săptămână" },
     { feature: "Cost lunar", us: "Mult sub un salariu", them: "~4.000 RON" },
-    { feature: "Timp de răspuns", us: "< 3 secunde", them: "Variabil" },
-    { feature: "Limbi vorbite", us: "Română, engleză + altele la cerere", them: "O singură limbă" },
-    { feature: "Scalabilitate", us: "Nelimitat", them: "1 apel la un moment dat" },
-    { feature: "Concedii și zile libere", us: "Niciodată absent", them: "Concediu, medical, etc." },
+    { feature: "Apeluri deodată", us: "Mai multe în paralel", them: "Unul singur" },
+    { feature: "Limbi", us: "Română și engleză", them: "Depinde de om" },
+    { feature: "Concedii", us: "Nu are", them: "Concediu, medical" },
   ];
 
   return (
@@ -559,10 +519,10 @@ function Comparison() {
           >
             {/* Header */}
             <div
-              className="grid grid-cols-3 gap-4 px-6 py-4 text-sm font-bold"
+              className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 px-4 sm:px-6 py-4 text-sm font-bold"
               style={{ background: "rgba(124,58,237,0.06)" }}
             >
-              <div style={{ color: "var(--text-xdim)" }} />
+              <div className="hidden sm:block" />
               <div className="text-center" style={{ color: "var(--brand-light)" }}>Recepționer AI</div>
               <div className="text-center" style={{ color: "var(--text-xdim)" }}>Recepționer</div>
             </div>
@@ -570,190 +530,17 @@ function Comparison() {
             {rows.map((row, i) => (
               <div
                 key={row.feature}
-                className="grid grid-cols-3 gap-4 px-6 py-4 text-sm"
+                className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 sm:gap-4 px-4 sm:px-6 py-4 text-sm"
                 style={{
                   background: i % 2 === 0 ? "transparent" : "var(--surface)",
                 }}
               >
-                <div className="font-medium text-white">{row.feature}</div>
+                <div className="col-span-2 sm:col-span-1 text-xs sm:text-sm font-medium text-white">{row.feature}</div>
                 <div className="text-center" style={{ color: "var(--emerald)" }}>{row.us}</div>
                 <div className="text-center" style={{ color: "var(--text-xdim)" }}>{row.them}</div>
               </div>
             ))}
           </div>
-        </RevealOnScroll>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   PRICING PREVIEW
-───────────────────────────────────────────── */
-function PricingPreview() {
-  return (
-    <section className="py-24">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <RevealOnScroll className="text-center mb-10">
-          <span className="sec-tag">
-            <span className="td" />
-            PREȚURI
-          </span>
-          <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
-            Ofertă făcută pe afacerea ta
-          </h2>
-          <p className="text-base max-w-[480px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Prețul depinde de canalele de care ai nevoie. Scrie-ne și îți trimitem oferta.
-          </p>
-        </RevealOnScroll>
-
-        <RevealOnScroll className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="mailto:contact@receptio.ro"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1"
-            style={{
-              background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-              boxShadow: "0 0 32px rgba(124,58,237,0.4)",
-            }}
-          >
-            Scrie-ne pe contact@receptio.ro
-            <ArrowRight />
-          </a>
-          <Link
-            href="/preturi"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
-            style={{
-              border: "1px solid var(--border-hover)",
-              color: "var(--text-dim)",
-              background: "var(--surface)",
-            }}
-          >
-            Vezi modulele și pachetele
-            <ArrowRight />
-          </Link>
-        </RevealOnScroll>
-      </div>
-    </section>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   BENEFITS
-───────────────────────────────────────────── */
-function Benefits() {
-  const benefits = [
-    {
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <circle cx="14" cy="14" r="10" stroke="var(--emerald)" strokeWidth="1.5" />
-          <path d="M14 8v6l4 3" stroke="var(--emerald)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ),
-      title: "Timp de răspuns sub 3 secunde",
-      desc: "Fiecare apel este preluat imediat, fără timp de așteptare. Clienții primesc răspunsuri profesionale din prima secundă.",
-      color: "#22c55e",
-    },
-    {
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <rect x="4" y="8" width="20" height="14" rx="2" stroke="#a78bfa" strokeWidth="1.5" />
-          <path d="M4 12h20M10 16h4" stroke="#a78bfa" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      ),
-      title: "Costuri reduse semnificativ",
-      desc: "Mult sub cei peste 4.000 RON pe lună ai unui recepționer angajat. Aceeași calitate, fără costuri salariale.",
-      color: "#a78bfa",
-    },
-    {
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <path d="M7 14l5 5 9-10" stroke="#818cf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="14" cy="14" r="11" stroke="#818cf8" strokeWidth="1.5" />
-        </svg>
-      ),
-      title: "Zero apeluri pierdute",
-      desc: "Disponibil 24/7, inclusiv în weekend și sărbători. Niciun apel nu rămâne fără răspuns, indiferent de oră.",
-      color: "#818cf8",
-    },
-    {
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <circle cx="14" cy="10" r="4" stroke="#c084fc" strokeWidth="1.5" />
-          <path d="M7 22c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="#c084fc" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      ),
-      title: "Profesionalism constant",
-      desc: "Același ton profesional și aceeași calitate a serviciului, la fiecare interacțiune, fără variații datorate oboselii sau stresului.",
-      color: "#c084fc",
-    },
-    {
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <path d="M14 4v20M4 14h20" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="14" cy="14" r="6" stroke="#fbbf24" strokeWidth="1.5" />
-        </svg>
-      ),
-      title: "Eficiență operațională crescută",
-      desc: "Echipa se poate concentra pe activitățile esențiale, în timp ce recepționerul AI gestionează comunicarea cu clienții.",
-      color: "#fbbf24",
-    },
-    {
-      icon: (
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <circle cx="14" cy="14" r="10" stroke="#22c55e" strokeWidth="1.5" />
-          <path d="M10 14h8M14 10v8" stroke="#22c55e" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
-      ),
-      title: "Multilingv, română și engleză",
-      desc: "Fiecare client poate alege limba în care dorește să comunice. Suport pentru limbi suplimentare disponibil la cerere.",
-      color: "#22c55e",
-    },
-  ];
-
-  return (
-    <section className="py-24">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-        <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">
-            <span className="td" />
-            AVANTAJE
-          </span>
-          <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 mb-5 text-white">
-            De ce să alegeți un{" "}
-            <span style={{ color: "var(--brand-light)" }}>recepționer AI?</span>
-          </h2>
-          <p className="text-base max-w-[520px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Beneficii concrete care se reflectă imediat în eficiența și veniturile afacerii.
-          </p>
-        </RevealOnScroll>
-
-        <RevealOnScroll stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {benefits.map((b) => (
-            <div
-              key={b.title}
-              className="rv flex flex-col gap-4 p-7 rounded-2xl transition-all duration-300 hover:-translate-y-1.5 group"
-              style={{
-                background: `linear-gradient(135deg, ${b.color}08, transparent)`,
-                border: `1px solid ${b.color}12`,
-              }}
-            >
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                style={{
-                  background: `${b.color}10`,
-                  border: `1px solid ${b.color}20`,
-                }}
-              >
-                {b.icon}
-              </div>
-              <h3 className="font-[family-name:var(--font-bricolage)] text-lg font-semibold text-white">
-                {b.title}
-              </h3>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--text-dim)" }}>
-                {b.desc}
-              </p>
-            </div>
-          ))}
         </RevealOnScroll>
       </div>
     </section>
@@ -864,15 +651,12 @@ export default function HomePage() {
   return (
     <PageShell teardown business={VERTICALS.general.business} script={[...VERTICALS.general.script]}>
       <Hero />
-      <StatsSection />
       <ProblemSection />
       <ChannelFlow />
       <HowItWorks />
-      <Benefits />
       <Industries />
       <Modules />
       <Comparison />
-      <PricingPreview />
       <FAQSection />
       <BottomCTA />
     </PageShell>

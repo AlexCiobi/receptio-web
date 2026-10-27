@@ -343,7 +343,7 @@ export default function ProcessTimeline() {
   }, []);
 
   return (
-    <section className="pb-28">
+    <section className="pb-28 overflow-x-clip">
       <div className="max-w-[1100px] mx-auto px-6 md:px-12">
         {/* The glowing vertical line behind everything (desktop only) */}
         <div className="relative">

@@ -4,6 +4,7 @@ import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
 import { VERTICALS } from "@/components/hero/verticals";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { Globe, MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Recepționer AI pentru Saloane",
@@ -252,14 +253,14 @@ function Solution() {
 function Modules() {
   const modules = [
     {
-      emoji: "💬",
+      Icon: MessageCircle,
       title: "WhatsApp",
       popular: true,
       desc: "Bot conversațional care preia programări pe WhatsApp non-stop, răspunde la întrebări despre prețuri și stiliști și trimite remindere automate.",
       features: ["Disponibil 24/7", "Programări automate", "Remindere no-show", "Informații prețuri"],
     },
     {
-      emoji: "🌐",
+      Icon: Globe,
       title: "Chat pe site",
       popular: false,
       desc: "Widget de chat AI integrat direct pe site-ul salonului tău. Clienții pot face programări și afla informații fără să te sune.",
@@ -313,13 +314,14 @@ function Modules() {
 
               <div className={`flex items-center justify-between ${mod.popular ? "mt-2" : ""}`}>
                 <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center text-xl"
+                  className="w-11 h-11 rounded-xl flex items-center justify-center"
                   style={{
                     background: "rgba(124,58,237,0.1)",
                     border: "1px solid rgba(124,58,237,0.15)",
+                    color: "var(--brand-light)",
                   }}
                 >
-                  {mod.emoji}
+                  <mod.Icon size={20} strokeWidth={1.75} />
                 </div>
                 <div className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
                   Preț la cerere
@@ -439,7 +441,7 @@ function BottomCTA() {
               </h2>
 
               <p className="text-base max-w-[480px]" style={{ color: "var(--text-dim)" }}>
-                Configurează-l în 15 minute. Agenda plină, no-shows eliminate, clienți fericiți
+                Configurează-l în 15 minute. Agenda plină și mai puține programări ratate
                 că se pot programa oricând.
               </p>
 

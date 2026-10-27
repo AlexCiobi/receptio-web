@@ -6,7 +6,7 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 const faqs = [
   {
     q: "Cât durează configurarea recepționerului?",
-    a: "În medie 15 minute. Introduceți numele afacerii, serviciile oferite, programul și numărul de telefon. Recepționerul învață rapid și este pregătit să preia apeluri imediat.",
+    a: "Din partea dumneavoastră, cam 15 minute: ne spuneți serviciile, programul, prețurile și întrebările care vin des. Noi configurăm și testăm recepționerul, iar în cel mult 48 de ore poate prelua apeluri.",
   },
   {
     q: "Am nevoie de cunoștințe tehnice?",
@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: "Pot anula oricând?",
-    a: "Da, fără penalități și fără perioade minime de contract. Anulați din dashboard cu un singur click și nu mai sunteți facturat din luna următoare.",
+    a: "Da, fără penalități și fără perioadă minimă de contract. Ne scrieți și nu mai sunteți facturat din luna următoare.",
   },
   {
     q: "În ce limbi poate comunica recepționerul?",
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: "Sunt datele clienților mei în siguranță?",
-    a: "Absolut. Datele sunt stocate pe servere europene (GDPR compliant), criptate în tranzit și în repaus. Nu vindem sau partajăm datele cu terțe părți. Detalii complete în politica noastră de confidențialitate.",
+    a: "Datele stau pe servere din Uniunea Europeană (Frankfurt), criptate la transfer și la stocare. Nu le vindem și nu le folosim în alt scop. Detalii în politica de confidențialitate.",
   },
 ];
 
@@ -51,7 +51,7 @@ export default function FAQSection() {
     <section id="faq" className="py-24 md:py-32">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll className="text-center mb-14">
-          <span className="sec-tag">FAQ</span>
+          <span className="sec-tag">ÎNTREBĂRI</span>
           <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold mt-4 text-white">
             Întrebări frecvente
           </h2>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import DemoForm from "./DemoForm";
+import { CircleX, Settings, Target, Video } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Demo Receptio",
@@ -59,10 +60,10 @@ function Hero() {
 ───────────────────────────────────────────── */
 function BenefitsStrip() {
   const benefits = [
-    { icon: "🎥", text: "Demo live" },
-    { icon: "🎯", text: "Adaptat afacerii tale" },
-    { icon: "⚙️", text: "Setup inclus" },
-    { icon: "✕", text: "Anulezi oricând" },
+    { Icon: Video, text: "Demo live" },
+    { Icon: Target, text: "Adaptat afacerii tale" },
+    { Icon: Settings, text: "Configurare inclusă" },
+    { Icon: CircleX, text: "Anulezi oricând" },
   ];
 
   return (
@@ -78,7 +79,7 @@ function BenefitsStrip() {
               color: "var(--text-dim)",
             }}
           >
-            <span>{b.icon}</span>
+            <b.Icon size={16} strokeWidth={1.75} style={{ color: "var(--brand-light)" }} />
             {b.text}
           </div>
         ))}

@@ -4,6 +4,7 @@ import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
 import { VERTICALS } from "@/components/hero/verticals";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { MessageCircle, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Recepționer AI pentru Clinici Dentare",
@@ -254,14 +255,14 @@ function Solution() {
 function Modules() {
   const modules = [
     {
-      emoji: "📞",
-      title: "Voice Agent",
+      Icon: Phone,
+      title: "Agent vocal",
       popular: true,
       desc: "Preia apeluri telefonice non-stop, face programări direct în calendar și trimite SMS de confirmare. Voce naturală în română.",
       features: ["Disponibil 24/7", "Programări automate", "SMS confirmare", "Gestionare anulări"],
     },
     {
-      emoji: "💬",
+      Icon: MessageCircle,
       title: "WhatsApp",
       popular: false,
       desc: "Bot conversațional pe WhatsApp care răspunde la întrebări, face programări și trimite remindere cu 24h înainte de consultație.",
@@ -279,7 +280,7 @@ function Modules() {
             <span style={{ color: "var(--brand-light)" }}>clinici dentare</span>
           </h2>
           <p className="text-base max-w-[500px] mx-auto" style={{ color: "var(--text-dim)" }}>
-            Combinația Voice + WhatsApp acoperă 100% din canalele prin care pacienții te contactează.
+            Telefonul și WhatsApp sunt canalele pe care vă caută cei mai mulți pacienți. Le acoperim pe amândouă.
           </p>
         </RevealOnScroll>
 
@@ -315,13 +316,14 @@ function Modules() {
 
               <div className={`flex items-center justify-between ${mod.popular ? "mt-2" : ""}`}>
                 <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center text-xl"
+                  className="w-11 h-11 rounded-xl flex items-center justify-center"
                   style={{
                     background: "rgba(124,58,237,0.1)",
                     border: "1px solid rgba(124,58,237,0.15)",
+                    color: "var(--brand-light)",
                   }}
                 >
-                  {mod.emoji}
+                  <mod.Icon size={20} strokeWidth={1.75} />
                 </div>
                 <div className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
                   Preț la cerere
@@ -441,8 +443,8 @@ function BottomCTA() {
               </h2>
 
               <p className="text-base max-w-[480px]" style={{ color: "var(--text-dim)" }}>
-                Configurează-l în 15 minute și vei vedea diferența din prima zi. Zero apeluri
-                pierdute, pacienți confirmați, cabinet organizat.
+                Ne spui în 15 minute cum lucrează cabinetul, iar în 48 de ore recepționerul
+                preia apelurile, confirmă pacienții și ține agenda la zi.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-3 mt-2">

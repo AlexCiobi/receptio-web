@@ -26,7 +26,7 @@ export default function Footer() {
           <h4 className="text-[11px] text-[var(--text-xdim)] uppercase tracking-[0.12em] font-bold mb-4">Industrii</h4>
           <div className="flex flex-col gap-2">
             <Link href="/clinici" className="text-[13px] text-[var(--text-dim)] hover:text-[var(--brand-light)] hover:pl-1 transition-all">Clinici dentare</Link>
-            <Link href="/saloane" className="text-[13px] text-[var(--text-dim)] hover:text-[var(--brand-light)] hover:pl-1 transition-all">Saloane beauty</Link>
+            <Link href="/saloane" className="text-[13px] text-[var(--text-dim)] hover:text-[var(--brand-light)] hover:pl-1 transition-all">Saloane de frumusețe</Link>
             <Link href="/restaurante" className="text-[13px] text-[var(--text-dim)] hover:text-[var(--brand-light)] hover:pl-1 transition-all">Restaurante</Link>
             <Link href="/service-auto" className="text-[13px] text-[var(--text-dim)] hover:text-[var(--brand-light)] hover:pl-1 transition-all">Service auto</Link>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check } from "lucide-react";
 
 const inputClass =
   "w-full bg-[rgba(255,255,255,0.03)] border border-[var(--border)] rounded-xl px-4 py-3 text-white focus:border-[var(--brand)] focus:outline-none transition placeholder:text-[var(--text-xdim)] text-sm";
@@ -70,13 +71,14 @@ export default function DemoForm() {
         }}
       >
         <div
-          className="w-16 h-16 rounded-full flex items-center justify-center text-3xl"
+          className="w-16 h-16 rounded-full flex items-center justify-center"
           style={{
             background: "rgba(34,197,94,0.1)",
             border: "1px solid rgba(34,197,94,0.2)",
+            color: "var(--emerald)",
           }}
         >
-          ✓
+          <Check size={30} strokeWidth={2} />
         </div>
         <div>
           <h3 className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white mb-2">

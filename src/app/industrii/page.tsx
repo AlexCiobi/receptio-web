@@ -32,7 +32,7 @@ const industries = [
     emoji: "\u{1F37D}\u{FE0F}",
     title: "Restaurante",
     description:
-      "Rezervări telefonice preluate automat, confirmate instant și sincronizate cu planul de mese. Zero apeluri pierdute în orele de vârf.",
+      "Rezervări telefonice preluate automat, confirmate instant și sincronizate cu planul de mese. Telefonul e preluat și în orele de vârf.",
   },
   {
     href: "/service-auto",

@@ -4,6 +4,7 @@ import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
 import { VERTICALS } from "@/components/hero/verticals";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { Globe, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Recepționer AI pentru Service Auto",
@@ -259,14 +260,14 @@ function Solution() {
 function Modules() {
   const modules = [
     {
-      emoji: "📞",
-      title: "Voice Agent",
+      Icon: Phone,
+      title: "Agent vocal",
       popular: true,
       desc: "Preia apeluri telefonice non-stop, face programări ITP și service, oferă estimări orientative și ține clienții la curent cu statusul mașinii.",
       features: ["Programări ITP automate", "Estimări orientative", "Status mașină", "Disponibil 24/7"],
     },
     {
-      emoji: "🌐",
+      Icon: Globe,
       title: "Chat pe site",
       popular: false,
       desc: "Widget de chat AI pe site-ul service-ului tău. Clienții pot programa, afla prețuri orientative și verifica disponibilitate fără să sune.",
@@ -320,13 +321,14 @@ function Modules() {
 
               <div className={`flex items-center justify-between ${mod.popular ? "mt-2" : ""}`}>
                 <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center text-xl"
+                  className="w-11 h-11 rounded-xl flex items-center justify-center"
                   style={{
                     background: "rgba(124,58,237,0.1)",
                     border: "1px solid rgba(124,58,237,0.15)",
+                    color: "var(--brand-light)",
                   }}
                 >
-                  {mod.emoji}
+                  <mod.Icon size={20} strokeWidth={1.75} />
                 </div>
                 <div className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
                   Preț la cerere

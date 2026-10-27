@@ -173,7 +173,7 @@ export default function VerticalScene({ scene }: { scene: SceneKey }) {
       className="teardown-layer pointer-events-none fixed inset-0 z-[2]"
       aria-hidden
       style={{
-        opacity: (wide ? 1 : 0.5) * (1 - exit),
+        opacity: (wide ? 1 : 0.3) * (1 - exit),
         // Off the compositor entirely once faded, rather than an invisible
         // full-screen layer sitting over the content.
         visibility: exit >= 1 ? "hidden" : "visible",

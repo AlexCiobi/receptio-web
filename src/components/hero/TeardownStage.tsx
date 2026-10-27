@@ -8,9 +8,13 @@ import Teardown from "./Teardown";
 import HeadsetTeardown from "./HeadsetTeardown";
 import type { Line } from "./screenTexture";
 
-/** Progress (0..1) through the entire document, not one section. */
+/**
+ * Progress (0..1) through the entire document, not one section, plus how many
+ * screens down the reader is (`screens`), which the phone layout fades on.
+ */
 function usePageProgress() {
   const [progress, setProgress] = useState(0);
+  const [screens, setScreens] = useState(0);
 
   useEffect(() => {
     let frame = 0;
@@ -24,6 +28,7 @@ function usePageProgress() {
       if (Math.abs(next - last) > 0.0008) {
         last = next;
         setProgress(next);
+        setScreens(window.scrollY / Math.max(1, window.innerHeight));
       }
       frame = requestAnimationFrame(tick);
     };
@@ -32,7 +37,7 @@ function usePageProgress() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  return progress;
+  return { progress, screens };
 }
 
 /**
@@ -133,15 +138,12 @@ function Rig({
 }
 
 /** How present the device is at a given scroll position. */
-function veil(p: number, wide: boolean) {
-  const peak = wide ? 1 : 0.36;
-  const floor = wide ? 0.34 : 0.16;
-  if (p > 0.93) return Math.max(0, ((1 - p) / 0.07) * peak);
-  // Full presence over the hero, then stepped back so the body copy always
-  // wins: the teardown is atmosphere down here, not the subject. On a phone it
-  // sits behind the text, so it starts quieter and recedes further.
-  if (p > 0.16) return THREE.MathUtils.clamp(peak - (p - 0.16) * 1.5, floor, peak);
-  return peak;
+function veil(screens: number, wide: boolean) {
+  // The device belongs to the hero. Lower down it ran straight through the
+  // cards and readers found it distracting, so it is gone about one screen in.
+  // On a phone it sits behind the copy, so it is quieter and leaves sooner.
+  if (!wide) return 0.36 * THREE.MathUtils.clamp(1 - screens / 0.8, 0, 1);
+  return THREE.MathUtils.clamp(1 - (screens - 0.35) / 0.65, 0, 1);
 }
 
 export default function TeardownStage({
@@ -154,7 +156,7 @@ export default function TeardownStage({
   /** Which device comes apart. `headset` is the local comparison build. */
   object?: "phone" | "headset";
 }) {
-  const progress = usePageProgress();
+  const { progress, screens } = usePageProgress();
   const reduced = usePrefersReducedMotion();
   const wide = useWide();
 
@@ -169,7 +171,7 @@ export default function TeardownStage({
       style={{
         // Full presence at the top and through the teardown, then receding so
         // the dense lower half of the page stays readable.
-        opacity: veil(progress, wide),
+        opacity: veil(screens, wide),
         transition: "opacity 220ms linear",
       }}
     >

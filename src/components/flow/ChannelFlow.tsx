@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { Check } from "lucide-react";
 
 // Only mount WebGL once the section is near the viewport.
 const FlowScene = dynamic(() => import("./FlowScene"), { ssr: false });
@@ -15,7 +16,7 @@ const CHANNELS = [
 const OUTCOMES = [
   "Programare scrisă în calendar",
   "Confirmare trimisă pe WhatsApp",
-  "Owner-ul notificat dacă e urgent",
+  "Patronul anunțat dacă e urgent",
 ];
 
 /**
@@ -69,7 +70,7 @@ export default function ChannelFlow() {
               "radial-gradient(ellipse 55% 60% at 50% 50%, rgba(139,92,246,0.16), transparent 70%), #1D1544",
           }}
         >
-          <div className="relative aspect-[16/9] w-full min-h-[420px]">
+          <div className="relative aspect-[4/3] md:aspect-[16/9] w-full md:min-h-[420px]">
             {visible && (
               <div className="absolute inset-0">
                 <FlowScene reduced={reduced} />
@@ -79,7 +80,9 @@ export default function ChannelFlow() {
             {/* Labels are DOM, not textures: crisp, selectable, translatable.
                 Percentages match the emitters' world positions (y = +2, 0, -2
                 across a 5.14-unit tall frustum). */}
-            <div className="pointer-events-none absolute inset-0">
+            {/* On a phone the frame is too narrow for labels on both sides of
+                the core; they move into a plain list under the scene. */}
+            <div className="pointer-events-none absolute inset-0 hidden md:block">
               {CHANNELS.map((c, i) => (
                 <div
                   key={c.label}
@@ -114,11 +117,39 @@ export default function ChannelFlow() {
                       background: "rgba(10,25,16,0.9)",
                     }}
                   >
-                    <span className="text-[var(--emerald)]">✓</span>
+                    <Check size={15} strokeWidth={2.25} className="shrink-0 text-[var(--emerald)]" />
                     {row}
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div className="grid gap-5 border-t px-5 py-6 md:hidden" style={{ borderColor: "var(--border)" }}>
+            <div className="grid gap-3">
+              {CHANNELS.map((c) => (
+                <div key={c.label} className="flex items-baseline justify-between gap-3">
+                  <span className="font-[family-name:var(--font-bricolage)] text-[15px] font-semibold text-white">
+                    {c.label}
+                  </span>
+                  <span className="text-right text-[13px] text-[var(--text-dim)]">{c.detail}</span>
+                </div>
+              ))}
+            </div>
+            <div className="text-center text-[13px] text-[var(--text-xdim)]">
+              <span className="font-semibold text-white">Un singur creier</span>, aceleași date, toate canalele
+            </div>
+            <div className="grid gap-2.5">
+              {OUTCOMES.map((row) => (
+                <div
+                  key={row}
+                  className="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px] text-white"
+                  style={{ borderColor: "rgba(34,197,94,0.24)", background: "rgba(10,25,16,0.9)" }}
+                >
+                  <Check size={15} strokeWidth={2.25} className="shrink-0 text-[var(--emerald)]" />
+                  {row}
+                </div>
+              ))}
             </div>
           </div>
         </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -80,18 +81,17 @@ export default function Navbar() {
 
       {/* Mobile toggle */}
       <button
-        className="md:hidden text-white/60 text-2xl"
+        className="md:hidden -mr-2 p-2 text-white/70"
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Menu"
+        aria-label={menuOpen ? "Închide meniul" : "Deschide meniul"}
+        aria-expanded={menuOpen}
       >
-        {menuOpen ? "✕" : "☰"}
+        {menuOpen ? <X size={24} strokeWidth={1.75} /> : <Menu size={24} strokeWidth={1.75} />}
       </button>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-[rgba(19,13,47,0.96)] p-6 flex flex-col gap-3 md:hidden"
-          style={{ backdropFilter: "blur(24px)" }}
-        >
+        <div className="absolute top-full left-0 right-0 h-[calc(100dvh-100%)] overflow-y-auto bg-[#130d2f] p-6 flex flex-col gap-3 md:hidden">
           {[
             { href: "/proces", label: "Cum funcționează" },
             { href: "/industrii", label: "Industrii" },

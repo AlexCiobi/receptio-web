@@ -174,7 +174,7 @@ function IndividualModules() {
                       boxShadow: `0 0 16px ${mod.color}40`,
                     }}
                   >
-                    POPULAR
+                    RECOMANDAT
                   </span>
                 </div>
               )}
@@ -357,7 +357,7 @@ function Bundles() {
                       boxShadow: "0 0 24px rgba(124,58,237,0.5)",
                     }}
                   >
-                    CEL MAI POPULAR
+                    RECOMANDAT
                   </span>
                 </div>
               )}

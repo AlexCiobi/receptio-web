@@ -4,6 +4,7 @@ import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
 import { VERTICALS } from "@/components/hero/verticals";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { MessageCircle, Phone } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Recepționer AI pentru Restaurante",
@@ -256,14 +257,14 @@ function Solution() {
 function Modules() {
   const modules = [
     {
-      emoji: "📞",
-      title: "Voice Agent",
+      Icon: Phone,
+      title: "Agent vocal",
       popular: true,
       desc: "Preia apeluri telefonice non-stop, face rezervări la masă, răspunde la întrebări despre meniu și colectează cereri pentru evenimente private.",
       features: ["Disponibil 24/7", "Rezervări automate", "Informații meniu", "Evenimente private"],
     },
     {
-      emoji: "💬",
+      Icon: MessageCircle,
       title: "WhatsApp",
       popular: false,
       desc: "Bot conversațional pe WhatsApp pentru rezervări, informații meniu, alergeni și confirmări. Trimite meniul în PDF direct în chat.",
@@ -317,13 +318,14 @@ function Modules() {
 
               <div className={`flex items-center justify-between ${mod.popular ? "mt-2" : ""}`}>
                 <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center text-xl"
+                  className="w-11 h-11 rounded-xl flex items-center justify-center"
                   style={{
                     background: "rgba(124,58,237,0.1)",
                     border: "1px solid rgba(124,58,237,0.15)",
+                    color: "var(--brand-light)",
                   }}
                 >
-                  {mod.emoji}
+                  <mod.Icon size={20} strokeWidth={1.75} />
                 </div>
                 <div className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
                   Preț la cerere
