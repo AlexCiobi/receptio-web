@@ -2,6 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import {
+  Brain,
+  Calculator,
+  Dumbbell,
+  Hotel,
+  House,
+  Landmark,
+  Microscope,
+  Pill,
+  Plane,
+  Scale,
+  Scissors,
+  Sparkles,
+  Stethoscope,
+  UtensilsCrossed,
+  Wrench,
+} from "lucide-react";
+import { Tooth } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Industrii",
@@ -15,112 +33,112 @@ export const metadata: Metadata = {
 const industries = [
   {
     href: "/clinici",
-    emoji: "\u{1F9B7}",
+    Icon: Tooth,
     title: "Clinici dentare",
     description:
       "Recepționerul preia apelurile cabinetului dentar, programează consultații și trimite confirmări automate pacienților. Non-stop, inclusiv weekend.",
   },
   {
     href: "/saloane",
-    emoji: "\u{1F487}",
+    Icon: Scissors,
     title: "Saloane de frumusețe",
     description:
       "Programări automate pentru coafor, manichiură, cosmetică și orice alt serviciu. Clientele dumneavoastră rezervă fără timp de așteptare.",
   },
   {
     href: "/restaurante",
-    emoji: "\u{1F37D}\u{FE0F}",
+    Icon: UtensilsCrossed,
     title: "Restaurante",
     description:
       "Rezervări telefonice preluate automat, confirmate instant și sincronizate cu planul de mese. Telefonul e preluat și în orele de vârf.",
   },
   {
     href: "/service-auto",
-    emoji: "\u{1F527}",
+    Icon: Wrench,
     title: "Service-uri auto",
     description:
       "Programări pentru ITP, revizii și reparații gestionate automat. Clienții sună, recepționerul răspunde și alocă intervalul potrivit.",
   },
   {
     href: "/industrii/clinici-private",
-    emoji: "\u{1F3E5}",
+    Icon: Stethoscope,
     title: "Clinici private și cabinete medicale",
     description:
       "Programări pentru consultații, analize și investigații. Recepționerul gestionează apelurile pacienților, confirmă programările și oferă informații despre servicii și disponibilitate.",
   },
   {
     href: "/industrii/hoteluri",
-    emoji: "\u{1F3E8}",
+    Icon: Hotel,
     title: "Hoteluri și pensiuni",
     description:
       "Rezervări de camere, întrebări despre facilități și disponibilitate. Recepționerul preia fiecare apel, confirmă rezervarea și trimite detaliile automat.",
   },
   {
     href: "/industrii/financiar",
-    emoji: "\u{1F3E6}",
+    Icon: Landmark,
     title: "Instituții financiare și asigurări",
     description:
       "Programări pentru consultanță financiară, informații despre produse și servicii. Recepționerul direcționează fiecare client către departamentul potrivit.",
   },
   {
     href: "/industrii/imobiliare",
-    emoji: "\u{1F3E0}",
+    Icon: House,
     title: "Agenții imobiliare",
     description:
       "Programări pentru vizionări, informații despre proprietăți disponibile și prețuri. Recepționerul califică fiecare potențial client înainte de a-l direcționa către agent.",
   },
   {
     href: "/industrii/avocatura",
-    emoji: "\u{2696}\u{FE0F}",
+    Icon: Scale,
     title: "Birouri de avocatură și cabinete notariale",
     description:
       "Programări pentru consultații juridice, informații despre acte necesare și taxe. Recepționerul preia apelurile și organizează agenda echipei.",
   },
   {
     href: "/industrii/contabilitate",
-    emoji: "\u{1F4CA}",
+    Icon: Calculator,
     title: "Firme de contabilitate",
     description:
       "Programări pentru consultanță fiscală, întrebări despre documente și termene. Recepționerul gestionează cererile clienților și programează întâlnirile automat.",
   },
   {
     href: "/industrii/spa-wellness",
-    emoji: "\u{1F9D6}",
+    Icon: Sparkles,
     title: "Centre spa și wellness",
     description:
       "Programări pentru masaje, tratamente și terapii. Recepționerul oferă informații despre servicii, prețuri și disponibilitate, non-stop.",
   },
   {
     href: "/industrii/fitness",
-    emoji: "\u{1F4AA}",
+    Icon: Dumbbell,
     title: "Centre fitness și săli de sport",
     description:
       "Informații despre abonamente, programări pentru antrenamente personale și cursuri de grup. Recepționerul răspunde la întrebări și înscrie clienți noi.",
   },
   {
     href: "/industrii/laboratoare",
-    emoji: "\u{1F9EC}",
+    Icon: Microscope,
     title: "Laboratoare de analize și centre de imagistică",
     description:
       "Programări pentru recoltări, investigații și rezultate. Recepționerul oferă informații despre pregătirea necesară și disponibilitate.",
   },
   {
     href: "/industrii/turism",
-    emoji: "\u{2708}\u{FE0F}",
+    Icon: Plane,
     title: "Agenții de turism",
     description:
       "Informații despre pachete turistice, rezervări și oferte speciale. Recepționerul preia cererile clienților și programează consultații cu agenții de vânzări.",
   },
   {
     href: "/industrii/psihologie",
-    emoji: "\u{1F9E0}",
+    Icon: Brain,
     title: "Cabinete de psihologie",
     description:
       "Programări pentru ședințe de terapie și evaluări psihologice. Recepționerul gestionează agenda terapeutului cu discreție și profesionalism.",
   },
   {
     href: "/industrii/farmacii",
-    emoji: "\u{1F48A}",
+    Icon: Pill,
     title: "Farmacii",
     description:
       "Informații despre disponibilitatea medicamentelor, programări pentru servicii farmaceutice și comenzi telefonice. Recepționerul preia fiecare solicitare.",
@@ -170,7 +188,16 @@ function IndustryGrid() {
                   border: "1px solid var(--border)",
                 }}
               >
-                <span className="text-5xl block mb-5">{ind.emoji}</span>
+                <span
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+                  style={{
+                    background: "rgba(124,58,237,0.1)",
+                    border: "1px solid rgba(124,58,237,0.2)",
+                    color: "var(--brand-light)",
+                  }}
+                >
+                  <ind.Icon size={22} strokeWidth={1.75} />
+                </span>
                 <h3 className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-white mb-3">
                   {ind.title}
                 </h3>
