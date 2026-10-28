@@ -4,6 +4,8 @@ import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
 import { VERTICALS } from "@/components/hero/verticals";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import LoopVideo from "@/components/media/LoopVideo";
+import { MEDIA } from "@/components/media/higgsfield";
 import { Globe, MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -177,6 +179,11 @@ function Solution() {
                 </li>
               ))}
             </ul>
+            <LoopVideo
+              loop={MEDIA.salon}
+              sizes="(min-width: 1200px) 520px, (min-width: 768px) 45vw, 100vw"
+              className="mt-8 aspect-[3/2] rounded-2xl border border-[var(--border)]"
+            />
           </RevealOnScroll>
 
           {/* Right — conversation */}

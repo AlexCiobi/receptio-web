@@ -5,6 +5,9 @@ import HeroStage from "@/components/hero/HeroStage";
 import { VERTICALS } from "@/components/hero/verticals";
 import ChannelFlow from "@/components/flow/ChannelFlow";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import HfPicture from "@/components/media/HfPicture";
+import LoopVideo from "@/components/media/LoopVideo";
+import { MEDIA } from "@/components/media/higgsfield";
 import FAQSection from "./FAQSection";
 import {
   Globe,
@@ -69,6 +72,20 @@ function ProblemSection() {
           <p className="text-base max-w-[560px] mx-auto" style={{ color: "var(--text-dim)" }}>
             Un apel nepreluat e de obicei un client care sună la următorul de pe Google.
           </p>
+        </RevealOnScroll>
+
+        <RevealOnScroll className="mb-6">
+          <div className="relative overflow-hidden rounded-2xl" style={{ border: "1px solid var(--border)" }}>
+            <HfPicture
+              still={MEDIA.apelPierdut}
+              sizes="(min-width: 1200px) 1104px, 100vw"
+              className="block h-auto w-full aspect-[21/9] object-cover max-sm:aspect-[4/3] max-sm:object-[30%_50%]"
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{ background: "linear-gradient(180deg, transparent 55%, rgba(27,20,64,0.55))" }}
+            />
+          </div>
         </RevealOnScroll>
 
         <RevealOnScroll stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -220,24 +237,28 @@ function Industries() {
       Icon: Tooth,
       title: "Clinici dentare",
       desc: "Programări automate, confirmări și anulări. Telefonul e preluat și în pauza de masă.",
+      media: MEDIA.clinica,
     },
     {
       href: "/saloane",
       Icon: Scissors,
       title: "Saloane de frumusețe",
       desc: "Clienții doresc programare la orice oră. Recepționerul le răspunde instant, inclusiv la 22:00.",
+      media: MEDIA.salon,
     },
     {
       href: "/restaurante",
       Icon: UtensilsCrossed,
       title: "Restaurante",
       desc: "Rezervări telefonice gestionate automat, chiar și în orele de vârf când toată echipa e ocupată.",
+      media: MEDIA.restaurant,
     },
     {
       href: "/service-auto",
       Icon: Wrench,
       title: "Service-uri auto",
       desc: "Programări ITP, informații despre prețuri și disponibilitate piese, fără să sune telefonul non-stop.",
+      media: MEDIA.serviceAuto,
     },
   ];
 
@@ -259,12 +280,17 @@ function Industries() {
             <Link
               key={ind.href}
               href={ind.href}
-              className="rv group flex flex-col gap-4 p-7 rounded-2xl transition-all duration-300 hover:-translate-y-2"
+              className="rv group flex flex-col gap-4 p-7 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2"
               style={{
                 background: "var(--surface)",
                 border: "1px solid var(--border)",
               }}
             >
+              <LoopVideo
+                loop={ind.media}
+                sizes="(min-width: 1200px) 552px, (min-width: 640px) 50vw, 100vw"
+                className="-mx-7 -mt-7 mb-1 aspect-[3/2]"
+              />
               <div className="flex items-center justify-between">
                 <span
                   className="w-12 h-12 rounded-xl flex items-center justify-center"
@@ -371,6 +397,17 @@ function Modules() {
                 boxShadow: "0 0 80px rgba(124,58,237,0.08)",
               }}
             >
+              <div className="relative -mx-8 -mt-8 overflow-hidden rounded-t-2xl">
+                <HfPicture
+                  still={MEDIA.apelNoaptea}
+                  sizes="(min-width: 768px) 560px, 100vw"
+                  className="block h-auto w-full aspect-[16/9] object-cover object-[50%_72%]"
+                />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{ background: "linear-gradient(180deg, transparent 50%, rgba(36,26,84,0.85))" }}
+                />
+              </div>
               <div className="flex items-center justify-between">
                 <div
                   className="w-14 h-14 rounded-xl flex items-center justify-center"
@@ -544,6 +581,19 @@ function BottomCTA() {
               boxShadow: "0 0 120px rgba(124,58,237,0.1)",
             }}
           >
+            <LoopVideo
+              loop={MEDIA.final}
+              sizes="(min-width: 1200px) 1104px, 100vw"
+              className="absolute! inset-0"
+              objectPosition="70% 50%"
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(ellipse 70% 80% at 50% 50%, rgba(27,20,64,0.82), rgba(27,20,64,0.55) 70%, rgba(27,20,64,0.35))",
+              }}
+            />
             <div
               className="absolute top-0 left-1/4 w-80 h-80 rounded-full -translate-y-1/2 pointer-events-none"
               style={{
