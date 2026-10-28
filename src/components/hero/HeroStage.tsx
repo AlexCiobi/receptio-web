@@ -110,9 +110,14 @@ export default function HeroStage({
 }
 
 /**
- * Over the first ~45% of the pinned stretch the copy rises, blurs and fades;
- * the film stays put. Written to the element directly, once per frame, so a
- * scroll never re-renders the hero. Reduced motion keeps only the fade.
+ * Over the first ~45% of the pinned stretch the copy rises and fades; the
+ * film stays put and its veil lifts.
+ *
+ * It was jerky (28 Oct): a mouse wheel scrolls in steps and the copy jumped
+ * with each one, and a blur and a scale made the browser redraw big type on
+ * every frame. Now only transform and opacity change, which the compositor
+ * does alone, and the copy eases toward where the scroll says it should be
+ * instead of snapping to it. Reduced motion keeps only the fade, unsmoothed.
  */
 function useCopyLeavesFirst(on: boolean) {
   const stage = useRef<HTMLElement>(null);
@@ -122,31 +127,53 @@ function useCopyLeavesFirst(on: boolean) {
     const section = stage.current;
     const el = copy.current;
     if (!on || !section || !el) return;
+    const veil = section.querySelector<HTMLElement>("[data-film-veil]");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
+    let shown = -1;
+    let last = 0;
 
-    const paint = () => {
-      frame = 0;
+    const target = () => {
       const travel = section.offsetHeight - window.innerHeight;
       const p = travel > 0 ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / travel)) : 0;
       const t = Math.min(1, p / 0.45);
-      const eased = t * t * (3 - 2 * t);
-      el.style.opacity = String(1 - eased);
-      section.style.setProperty("--copy-gone", String(eased));
-      el.style.transform = still ? "" : `translate3d(0, ${-eased * 22}vh, 0) scale(${1 - eased * 0.06})`;
-      el.style.filter = still || eased === 0 ? "" : `blur(${eased * 8}px)`;
-      el.style.pointerEvents = eased > 0.6 ? "none" : "";
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
+      return t * t * (3 - 2 * t);
     };
 
-    paint();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const paint = (now: number) => {
+      const goal = target();
+      if (shown < 0 || still) {
+        shown = goal;
+      } else {
+        // Frame-rate independent ease: ~90% of the way in 220 ms. The first
+        // frame after a pause counts as one frame: a rAF timestamp can be
+        // earlier than the performance.now() taken when it was requested.
+        const dt = last ? Math.min(64, Math.max(0, now - last)) : 16.7;
+        const k = 1 - Math.pow(0.0001, dt / 900);
+        shown += (goal - shown) * k;
+        if (Math.abs(goal - shown) < 0.0005) shown = goal;
+      }
+      last = now;
+      el.style.opacity = String(1 - shown);
+      if (!still) el.style.transform = `translate3d(0, ${(-shown * 18).toFixed(3)}vh, 0)`;
+      el.style.pointerEvents = shown > 0.6 ? "none" : "";
+      if (veil) veil.style.opacity = String(1 - shown * 0.75);
+      frame = shown === goal ? 0 : requestAnimationFrame(paint);
+    };
+    const wake = () => {
+      if (!frame) {
+        last = 0;
+        frame = requestAnimationFrame(paint);
+      }
+    };
+
+    el.style.willChange = "transform, opacity";
+    paint(performance.now());
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("resize", wake);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [on]);

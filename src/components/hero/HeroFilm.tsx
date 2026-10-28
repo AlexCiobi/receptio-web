@@ -61,12 +61,12 @@ export default function HeroFilm() {
         </video>
       )}
       {/* Dark enough for white type anywhere on it; it lifts as the copy
-          scrolls off (--copy-gone, set by HeroStage), so the film is seen
+          scrolls off (HeroStage sets its opacity), so the film is seen
           clean for a moment before it leaves. */}
       <div
-        className="absolute inset-0"
+        data-film-veil
+        className="absolute inset-0 will-change-[opacity]"
         style={{
-          opacity: "calc(1 - var(--copy-gone, 0) * 0.75)",
           background:
             "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(14,10,34,0.62), rgba(14,10,34,0.35) 70%, rgba(14,10,34,0.2))",
         }}
