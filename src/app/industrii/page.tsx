@@ -182,7 +182,7 @@ function IndustryGrid() {
             <RevealOnScroll key={ind.href}>
               <Link
                 href={ind.href}
-                className="group block rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[rgba(124,58,237,0.4)] hover:bg-[rgba(124,58,237,0.06)]"
+                className="group block rounded-2xl p-8 transition-all duration-300 hover:-translate-y-2 hover:border-[rgba(255,255,255,0.24)] hover:bg-[rgba(255,255,255,0.036)]"
                 style={{
                   background: "var(--surface)",
                   border: "1px solid var(--border)",
@@ -191,8 +191,8 @@ function IndustryGrid() {
                 <span
                   className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
                   style={{
-                    background: "rgba(124,58,237,0.1)",
-                    border: "1px solid rgba(124,58,237,0.2)",
+                    background: "rgba(255,255,255,0.06)",
+                    border: "1px solid rgba(255,255,255,0.12)",
                     color: "var(--brand-light)",
                   }}
                 >
@@ -242,8 +242,8 @@ function BottomCta() {
           <div
             className="rounded-2xl p-10 md:p-14 text-center"
             style={{
-              background: "rgba(124,58,237,0.1)",
-              border: "1px solid rgba(124,58,237,0.25)",
+              background: "rgba(255,255,255,0.06)",
+              border: "1px solid rgba(255,255,255,0.15)",
             }}
           >
             <h2 className="font-[family-name:var(--font-bricolage)] text-2xl md:text-3xl font-bold text-white mb-4">
@@ -259,11 +259,11 @@ function BottomCta() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/demo"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"
                 style={{
                   background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
                   boxShadow:
-                    "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
+                    "0 0 32px rgba(255,255,255,0.24), 0 4px 20px rgba(255,255,255,0.15)",
                 }}
               >
                 Programează un demo gratuit
@@ -282,8 +282,8 @@ function BottomCta() {
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
                 style={{
                   color: "var(--brand-light)",
-                  border: "1px solid rgba(124,58,237,0.3)",
-                  background: "rgba(124,58,237,0.06)",
+                  border: "1px solid rgba(255,255,255,0.18)",
+                  background: "rgba(255,255,255,0.036)",
                 }}
               >
                 Contactează-ne

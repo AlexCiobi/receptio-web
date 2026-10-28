@@ -85,7 +85,7 @@ export function ProgramariClient({
               onClick={() => setFilter(val)}
               className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200"
               style={{
-                background: filter === val ? "rgba(124,58,237,0.15)" : "transparent",
+                background: filter === val ? "rgba(255,255,255,0.09)" : "transparent",
                 color: filter === val ? "var(--brand-light)" : "var(--text-dim)",
               }}
             >
@@ -153,7 +153,7 @@ export function ProgramariClient({
                   return (
                     <tr
                       key={a.id}
-                      className="border-b transition-colors hover:bg-[rgba(124,58,237,0.03)]"
+                      className="border-b transition-colors hover:bg-[rgba(255,255,255,0.018)]"
                       style={{ borderColor: "var(--border)" }}
                     >
                       <td className="px-5 py-3.5">

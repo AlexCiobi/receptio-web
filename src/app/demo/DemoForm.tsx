@@ -142,7 +142,7 @@ export default function DemoForm() {
             className={inputClass}
             style={{
               appearance: "none",
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(167,139,250,0.5)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.4)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
               backgroundRepeat: "no-repeat",
               backgroundPosition: "right 16px center",
               paddingRight: "40px",
@@ -174,7 +174,7 @@ export default function DemoForm() {
           className={inputClass}
           style={{
             appearance: "none",
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(167,139,250,0.5)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.4)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`,
             backgroundRepeat: "no-repeat",
             backgroundPosition: "right 16px center",
             paddingRight: "40px",
@@ -203,9 +203,9 @@ export default function DemoForm() {
                 onClick={() => handleCheckbox(mod)}
                 className="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200"
                 style={{
-                  background: checked ? "rgba(124,58,237,0.14)" : "rgba(255,255,255,0.03)",
+                  background: checked ? "rgba(255,255,255,0.084)" : "rgba(255,255,255,0.03)",
                   border: checked
-                    ? "1px solid rgba(124,58,237,0.35)"
+                    ? "1px solid rgba(255,255,255,0.21)"
                     : "1px solid var(--border)",
                   color: checked ? "var(--brand-light)" : "var(--text-dim)",
                 }}
@@ -269,10 +269,10 @@ export default function DemoForm() {
       {/* Submit */}
       <button
         type="submit"
-        className="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-white transition-all duration-300 hover:-translate-y-1"
+        className="w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"
         style={{
           background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-          boxShadow: "0 0 24px rgba(124,58,237,0.35), 0 4px 16px rgba(124,58,237,0.2)",
+          boxShadow: "0 0 24px rgba(255,255,255,0.21), 0 4px 16px rgba(255,255,255,0.12)",
         }}
       >
         Trimite cererea

@@ -147,7 +147,7 @@ export function Battery() {
       </mesh>
       <mesh position={[0, 0.42, 0.091]}>
         <planeGeometry args={[0.72, 0.06]} />
-        <meshBasicMaterial color="#7C3AED" />
+        <meshBasicMaterial color="#FFFFFF" />
       </mesh>
       <mesh position={[0, 0.28, 0.091]}>
         <planeGeometry args={[0.5, 0.04]} />
@@ -235,7 +235,7 @@ export function LogicBoard() {
       <Chip x={0} y={0.75} w={0.62} h={0.62} label />
       <mesh position={[0, 0.75, 0.064]}>
         <planeGeometry args={[0.44, 0.16]} />
-        <meshBasicMaterial color="#7C3AED" transparent opacity={0.55} />
+        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.55} />
       </mesh>
 
       <Chip x={-0.42} y={-0.35} w={0.42} h={0.34} label />

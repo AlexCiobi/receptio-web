@@ -131,7 +131,7 @@ export default async function RapoartePage({
               href={`/dashboard/rapoarte?zile=${p.key}`}
               className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200"
               style={{
-                background: String(days) === p.key ? "rgba(124,58,237,0.15)" : "transparent",
+                background: String(days) === p.key ? "rgba(255,255,255,0.09)" : "transparent",
                 color: String(days) === p.key ? "var(--brand-light)" : "var(--text-dim)",
               }}
             >
@@ -172,7 +172,7 @@ export default async function RapoartePage({
                   <div key={d.day} className="flex-1 min-w-[8px] flex flex-col items-center gap-1 justify-end h-full">
                     <div className="w-full flex flex-col gap-0.5 justify-end">
                       <div className="w-full rounded-t" style={{ height: `${(d.calls / maxDay) * 150}px`, background: "rgba(34,197,94,0.6)" }} />
-                      <div className="w-full" style={{ height: `${(d.messages / maxDay) * 150}px`, background: "rgba(124,58,237,0.5)" }} />
+                      <div className="w-full" style={{ height: `${(d.messages / maxDay) * 150}px`, background: "rgba(255,255,255,0.3)" }} />
                       <div className="w-full rounded-b" style={{ height: `${(d.appointments / maxDay) * 150}px`, background: "rgba(245,158,11,0.5)" }} />
                     </div>
                     {days <= 7 ? (
@@ -186,7 +186,7 @@ export default async function RapoartePage({
               <div className="flex items-center gap-4 mt-3">
                 {[
                   { label: "Apeluri", color: "rgba(34,197,94,0.6)" },
-                  { label: "Mesaje", color: "rgba(124,58,237,0.5)" },
+                  { label: "Mesaje", color: "rgba(255,255,255,0.3)" },
                   { label: "Programări", color: "rgba(245,158,11,0.5)" },
                 ].map((l) => (
                   <div key={l.label} className="flex items-center gap-1.5">
@@ -218,7 +218,7 @@ export default async function RapoartePage({
                           className="h-full rounded-md"
                           style={{
                             width: `${(h.count / maxHour) * 100}%`,
-                            background: "rgba(124,58,237,0.45)",
+                            background: "rgba(255,255,255,0.27)",
                           }}
                         />
                       </div>

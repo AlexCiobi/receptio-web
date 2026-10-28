@@ -43,7 +43,7 @@ function Hero() {
             <span
               className="inline-block bg-clip-text text-transparent"
               style={{
-                backgroundImage: "linear-gradient(135deg, var(--brand-light) 0%, #c084fc 50%, var(--brand) 100%)",
+                backgroundImage: "linear-gradient(135deg, var(--brand-light) 0%, #E4E4E7 50%, var(--brand) 100%)",
                 backgroundSize: "200% 200%",
                 animation: "gradText 5s ease infinite",
               }}
@@ -57,10 +57,10 @@ function Hero() {
           </p>
           <a
             href="mailto:contact@receptio.ro"
-            className="inline-flex items-center gap-2 mt-8 px-8 py-4 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1"
+            className="inline-flex items-center gap-2 mt-8 px-8 py-4 rounded-full text-sm font-semibold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"
             style={{
               background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-              boxShadow: "0 0 32px rgba(124,58,237,0.4)",
+              boxShadow: "0 0 32px rgba(255,255,255,0.24)",
             }}
           >
             Scrie-ne pe contact@receptio.ro
@@ -80,10 +80,10 @@ function IndividualModules() {
     {
       name: "Agent vocal AI",
       desc: "Preia apelurile, răspunde la întrebări, programează în calendar. Voce naturală în română.",
-      color: "#a78bfa",
+      color: "#A1A1AA",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2" stroke="#a78bfa" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2" stroke="#A1A1AA" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
       ),
       popular: true,
@@ -244,7 +244,7 @@ function Bundles() {
     {
       name: "Duo",
       tagline: "Voice + WhatsApp",
-      color: "#a78bfa",
+      color: "#A1A1AA",
       features: [
         "Agent vocal AI",
         "WhatsApp Chatbot",
@@ -261,7 +261,7 @@ function Bundles() {
     {
       name: "Business",
       tagline: "Voice + WhatsApp + Chat",
-      color: "#c084fc",
+      color: "#E4E4E7",
       features: [
         "Agent vocal AI",
         "WhatsApp Chatbot",
@@ -347,8 +347,8 @@ function Bundles() {
                     className="text-[11px] font-bold px-5 py-1.5 rounded-full tracking-wider whitespace-nowrap"
                     style={{
                       background: `linear-gradient(135deg, var(--brand), var(--brand-dark))`,
-                      color: "#fff",
-                      boxShadow: "0 0 24px rgba(124,58,237,0.5)",
+                      color: "var(--on-brand)",
+                      boxShadow: "0 0 24px rgba(255,255,255,0.3)",
                     }}
                   >
                     RECOMANDAT
@@ -389,8 +389,8 @@ function Bundles() {
                   plan.popular
                     ? {
                         background: `linear-gradient(135deg, var(--brand), var(--brand-dark))`,
-                        color: "#fff",
-                        boxShadow: `0 0 24px rgba(124,58,237,0.35)`,
+                        color: "var(--on-brand)",
+                        boxShadow: `0 0 24px rgba(255,255,255,0.21)`,
                       }
                     : {
                         border: `1px solid ${plan.color}30`,
@@ -472,18 +472,18 @@ function PricingCTA() {
           <div
             className="relative overflow-hidden rounded-3xl px-8 py-16 md:px-14 text-center"
             style={{
-              background: "linear-gradient(135deg, rgba(124,58,237,0.14), rgba(99,102,241,0.08), rgba(124,58,237,0.06))",
-              border: "1px solid rgba(124,58,237,0.22)",
+              background: "linear-gradient(135deg, rgba(255,255,255,0.084), rgba(255,255,255,0.04), rgba(255,255,255,0.036))",
+              border: "1px solid rgba(255,255,255,0.132)",
             }}
           >
             {/* Decorative */}
             <div
               className="absolute top-0 left-1/3 w-72 h-72 rounded-full -translate-y-1/2 pointer-events-none"
-              style={{ background: "radial-gradient(circle, rgba(124,58,237,0.1), transparent 60%)", filter: "blur(60px)" }}
+              style={{ background: "radial-gradient(circle, rgba(255,255,255,0.06), transparent 60%)", filter: "blur(60px)" }}
             />
             <div
               className="absolute -bottom-10 -right-10 w-48 h-48 rounded-full pointer-events-none"
-              style={{ border: "1px solid rgba(167,139,250,0.06)" }}
+              style={{ border: "1px solid rgba(255,255,255,0.048)" }}
             />
 
             <div className="relative z-10 flex flex-col items-center gap-5">
@@ -498,10 +498,10 @@ function PricingCTA() {
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 <a
                   href="mailto:contact@receptio.ro"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-white transition-all duration-300 hover:-translate-y-1"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"
                   style={{
                     background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                    boxShadow: "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
+                    boxShadow: "0 0 32px rgba(255,255,255,0.24), 0 4px 20px rgba(255,255,255,0.15)",
                   }}
                 >
                   Scrie-ne pe contact@receptio.ro

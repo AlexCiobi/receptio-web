@@ -61,7 +61,7 @@ export function NotificariClient({
                 onClick={() => setFilter(val)}
                 className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200"
                 style={{
-                  background: filter === val ? "rgba(124,58,237,0.15)" : "transparent",
+                  background: filter === val ? "rgba(255,255,255,0.09)" : "transparent",
                   color: filter === val ? "var(--brand-light)" : "var(--text-dim)",
                 }}
               >
@@ -104,7 +104,7 @@ export function NotificariClient({
                 <div
                   key={n.id}
                   className="px-5 py-4 flex items-start gap-4"
-                  style={{ background: n.seen ? "transparent" : "rgba(124,58,237,0.04)" }}
+                  style={{ background: n.seen ? "transparent" : "rgba(255,255,255,0.024)" }}
                 >
                   <span
                     className="w-8 h-8 rounded-lg shrink-0 mt-0.5"

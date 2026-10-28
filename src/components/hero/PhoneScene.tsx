@@ -52,7 +52,7 @@ export default function PhoneScene({
       <directionalLight position={[-7, -3, 5]} intensity={0.7} color="#22d3ee" />
       {/* Behind the board, so it lights the interior rather than blowing out
           the front glass as it travels toward the camera. */}
-      <pointLight position={[0, 0.4, -2.2]} intensity={9} color="#7C3AED" distance={9} />
+      <pointLight position={[0, 0.4, -2.2]} intensity={9} color="#FFFFFF" distance={9} />
 
       <ExplodedPhone
         progress={progress}

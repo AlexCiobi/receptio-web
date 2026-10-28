@@ -130,7 +130,7 @@ export const INDUSTRIES: readonly Industry[] = [
     eyebrow: "Pentru birouri de avocatură și cabinete notariale",
     headline: ["Clienții sună", "când tu ești în instanță"],
     lede: "Preia apelurile cât ești în ședință, află tipul cauzei și programează consultația, fără să ofere vreo opinie juridică.",
-    accent: "#c4b5fd",
+    accent: "#E4E4E7",
     props: ["Gavel", "Scales", "Document"],
     problems: [
       { title: "Ore întregi în instanță", body: "Telefonul nu poate suna acolo. Clienții noi sună o dată și trec mai departe." },
@@ -268,7 +268,7 @@ export const INDUSTRIES: readonly Industry[] = [
     eyebrow: "Pentru cabinete de psihologie și psihoterapie",
     headline: ["Programări preluate", "discret, între ședințe"],
     lede: "Preia programările cât ești în ședință, cu un ton calm și fără întrebări intruzive despre motivul solicitării.",
-    accent: "#c4b5fd",
+    accent: "#E4E4E7",
     props: ["Armchair", "Hourglass", "Leaf"],
     problems: [
       { title: "Ședințele nu se întrerup", body: "50 de minute în care telefonul nu poate fi ridicat. Cine sună, sună o dată." },

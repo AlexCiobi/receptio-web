@@ -67,7 +67,7 @@ export default function ChannelFlow() {
             // Opaque on purpose: this section has its own 3D moment, and the
             // page-wide teardown running behind it would collide with it.
             background:
-              "radial-gradient(ellipse 55% 60% at 50% 50%, rgba(139,92,246,0.16), transparent 70%), #1D1544",
+              "radial-gradient(ellipse 55% 60% at 50% 50%, rgba(255,255,255,0.096), transparent 70%), #0E0E10",
           }}
         >
           <div className="relative aspect-[4/3] md:aspect-[16/9] w-full md:min-h-[420px]">

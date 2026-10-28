@@ -154,14 +154,14 @@ export default function IndustryScene({
         <Environment resolution={128}>
           <Lightformer intensity={2.6} position={[0, 4, 2]} scale={[10, 6, 1]} color="#f3ecff" />
           <Lightformer intensity={1.4} position={[-5, 1, 1]} scale={[6, 8, 1]} color={accent} />
-          <Lightformer intensity={1.1} position={[5, -2, 2]} scale={[6, 6, 1]} color="#a78bfa" />
+          <Lightformer intensity={1.1} position={[5, -2, 2]} scale={[6, 6, 1]} color="#A1A1AA" />
           <Lightformer intensity={0.8} form="ring" position={[0, 0, -6]} scale={8} color="#ffffff" />
         </Environment>
 
         <ambientLight intensity={0.5} />
         <directionalLight position={[5, 7, 9]} intensity={2.6} color="#f1e9ff" />
         <directionalLight position={[-6, -2, 5]} intensity={0.9} color={accent} />
-        <directionalLight position={[-3, 2, -6]} intensity={1.6} color="#c4b5fd" />
+        <directionalLight position={[-3, 2, -6]} intensity={1.6} color="#E4E4E7" />
         <pointLight position={[2, 1, 4]} intensity={10} color={accent} distance={13} />
 
         {names.map((name, i) => {

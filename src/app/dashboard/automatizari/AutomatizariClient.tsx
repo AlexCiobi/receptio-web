@@ -196,7 +196,7 @@ export function AutomatizariClient({
                     style={{ background: "rgba(255,255,255,0.04)", border: "1px solid var(--border)" }}
                   >
                     {[2, 4, 12, 24, 48].map((h) => (
-                      <option key={h} value={h} style={{ background: "#1B1440" }}>
+                      <option key={h} value={h} style={{ background: "#0A0A0B" }}>
                         {h} ore
                       </option>
                     ))}

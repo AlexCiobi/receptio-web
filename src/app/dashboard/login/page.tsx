@@ -49,7 +49,7 @@ function LoginForm() {
         <div
           className="absolute w-[500px] h-[500px] rounded-full"
           style={{
-            background: "rgba(124,58,237,0.06)",
+            background: "rgba(255,255,255,0.036)",
             filter: "blur(100px)",
             top: "10%",
             left: "20%",
@@ -58,7 +58,7 @@ function LoginForm() {
         <div
           className="absolute w-[400px] h-[400px] rounded-full"
           style={{
-            background: "rgba(99,102,241,0.04)",
+            background: "rgba(255,255,255,0.02)",
             filter: "blur(80px)",
             bottom: "20%",
             right: "15%",
@@ -70,7 +70,7 @@ function LoginForm() {
         {/* Logo */}
         <div className="flex items-center justify-center gap-3 mb-10">
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-lg font-bold"
+            className="w-10 h-10 rounded-xl flex items-center justify-center text-[color:var(--on-brand)] text-lg font-bold"
             style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
           >
             R
@@ -86,7 +86,7 @@ function LoginForm() {
           style={{
             background: "var(--surface)",
             border: "1px solid var(--border)",
-            boxShadow: "0 0 80px rgba(124,58,237,0.06)",
+            boxShadow: "0 0 80px rgba(255,255,255,0.036)",
           }}
         >
           <h1 className="font-[family-name:var(--font-bricolage)] text-xl font-bold text-white text-center mb-1">
@@ -147,10 +147,10 @@ function LoginForm() {
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 mt-2"
+              className="w-full py-3 rounded-xl text-sm font-semibold text-[color:var(--on-brand)] transition-all duration-200 hover:-translate-y-0.5 mt-2"
               style={{
                 background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                boxShadow: "0 0 24px rgba(124,58,237,0.3)",
+                boxShadow: "0 0 24px rgba(255,255,255,0.18)",
               }}
             >
               Conectare

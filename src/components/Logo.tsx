@@ -30,12 +30,12 @@ export default function Logo({ height = 36, className = "", muted = false }: Log
       {/* signal arc */}
       <path
         d="M7.5 15.5a13.5 13.5 0 0 1 12-8"
-        stroke="var(--brand, #7C3AED)"
+        stroke="var(--brand, #FFFFFF)"
         strokeWidth="2.6"
         strokeLinecap="round"
       />
       {/* arc endpoint nub */}
-      <rect x="4" y="15" width="5" height="8" rx="2.5" fill="var(--brand, #7C3AED)" />
+      <rect x="4" y="15" width="5" height="8" rx="2.5" fill="var(--brand, #FFFFFF)" />
       {/* speech bubble */}
       <path
         d="M14 14.5a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-4.2l-3.4 4.2a.6.6 0 0 1-1.05-.38V25.5H18a4 4 0 0 1-4-4v-7Z"

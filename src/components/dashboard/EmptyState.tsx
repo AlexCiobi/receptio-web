@@ -25,8 +25,8 @@ export function EmptyState({
           href={action.href}
           className="inline-block mt-5 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
           style={{
-            background: "rgba(124,58,237,0.15)",
-            border: "1px solid rgba(124,58,237,0.25)",
+            background: "rgba(255,255,255,0.09)",
+            border: "1px solid rgba(255,255,255,0.15)",
             color: "var(--brand-light)",
           }}
         >

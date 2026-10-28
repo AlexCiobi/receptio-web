@@ -24,7 +24,7 @@ function Hero() {
               className="inline-block bg-clip-text text-transparent"
               style={{
                 backgroundImage:
-                  "linear-gradient(135deg, var(--brand-light) 0%, #c084fc 50%, var(--brand) 100%)",
+                  "linear-gradient(135deg, var(--brand-light) 0%, #E4E4E7 50%, var(--brand) 100%)",
                 backgroundSize: "200% 200%",
                 animation: "gradText 5s ease infinite",
               }}
@@ -144,7 +144,7 @@ function WhatHappensNext() {
                 className="font-[family-name:var(--font-bricolage)] text-6xl font-extrabold leading-none select-none"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(124,58,237,0.2), rgba(124,58,237,0.04))",
+                    "linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.024))",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}

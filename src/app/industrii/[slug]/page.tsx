@@ -67,13 +67,13 @@ export default async function IndustryPage({
             >
               <Link
                 href="/demo"
-                className="rounded-full bg-[var(--brand)] px-7 py-3.5 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03]"
+                className="rounded-full bg-[var(--brand)] px-7 py-3.5 text-[15px] font-semibold text-[color:var(--on-brand)] transition-transform hover:scale-[1.03]"
               >
                 Solicită un demo
               </Link>
               <Link
                 href="/proces"
-                className="rounded-full border border-[var(--border)] bg-[rgba(27,20,64,0.4)] px-7 py-3.5 text-[15px] text-[var(--text-dim)] backdrop-blur-sm transition-colors hover:border-[var(--border-hover)] hover:text-white"
+                className="rounded-full border border-[var(--border)] bg-[rgba(10,10,11,0.4)] px-7 py-3.5 text-[15px] text-[var(--text-dim)] backdrop-blur-sm transition-colors hover:border-[var(--border-hover)] hover:text-white"
               >
                 Vezi cum funcționează
               </Link>
@@ -179,7 +179,7 @@ export default async function IndustryPage({
               </div>
               <Link
                 href="/demo"
-                className="shrink-0 rounded-full bg-[var(--brand)] px-7 py-3.5 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03]"
+                className="shrink-0 rounded-full bg-[var(--brand)] px-7 py-3.5 text-[15px] font-semibold text-[color:var(--on-brand)] transition-transform hover:scale-[1.03]"
               >
                 Solicită un demo
               </Link>

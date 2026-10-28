@@ -105,10 +105,10 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 mt-1"
+        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 mt-1"
         style={{
           background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-          boxShadow: "0 0 24px rgba(124,58,237,0.3)",
+          boxShadow: "0 0 24px rgba(255,255,255,0.18)",
         }}
       >
         {loading ? (

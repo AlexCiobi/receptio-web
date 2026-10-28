@@ -34,7 +34,7 @@ function Hero() {
             <span
               className="inline-block bg-clip-text text-transparent"
               style={{
-                backgroundImage: "linear-gradient(135deg, var(--brand-light) 0%, #c084fc 50%, var(--brand) 100%)",
+                backgroundImage: "linear-gradient(135deg, var(--brand-light) 0%, #E4E4E7 50%, var(--brand) 100%)",
                 backgroundSize: "200% 200%",
                 animation: "gradText 5s ease infinite",
               }}
@@ -54,8 +54,8 @@ function Hero() {
           {/* Mini progress pills */}
           <div className="flex items-center justify-center gap-2 mt-10">
             {[
-              { num: "01", label: "Discuție", color: "#a78bfa" },
-              { num: "02", label: "Configurare", color: "#c084fc" },
+              { num: "01", label: "Discuție", color: "#A1A1AA" },
+              { num: "02", label: "Configurare", color: "#E4E4E7" },
               { num: "03", label: "Testare", color: "#818cf8" },
               { num: "04", label: "Live", color: "#22c55e" },
             ].map((p, i) => (
@@ -79,7 +79,7 @@ function Hero() {
                 </div>
                 {i < 3 && (
                   <svg width="16" height="8" viewBox="0 0 16 8" fill="none" className="hidden sm:block">
-                    <path d="M0 4h12M10 1l3 3-3 3" stroke="rgba(167,139,250,0.2)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M0 4h12M10 1l3 3-3 3" stroke="rgba(255,255,255,0.16)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 )}
               </div>
@@ -99,20 +99,20 @@ function WhatYouGet() {
     {
       title: "Dashboard live",
       desc: "Toate conversațiile, programările și metricile într-un singur loc. Vedeți în timp real ce face recepționerul pentru afacerea dumneavoastră.",
-      gradient: "linear-gradient(135deg, rgba(124,58,237,0.06), rgba(99,102,241,0.03))",
-      iconColor: "#a78bfa",
+      gradient: "linear-gradient(135deg, rgba(255,255,255,0.036), rgba(255,255,255,0.015))",
+      iconColor: "#A1A1AA",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <rect x="3" y="3" width="18" height="18" rx="3" stroke="#a78bfa" strokeWidth="1.5" />
-          <path d="M3 9h18M9 9v12" stroke="#a78bfa" strokeWidth="1.5" />
-          <circle cx="15" cy="15" r="2" fill="#a78bfa" opacity="0.3" />
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke="#A1A1AA" strokeWidth="1.5" />
+          <path d="M3 9h18M9 9v12" stroke="#A1A1AA" strokeWidth="1.5" />
+          <circle cx="15" cy="15" r="2" fill="#A1A1AA" opacity="0.3" />
         </svg>
       ),
     },
     {
       title: "Suport dedicat",
       desc: "Echipa noastră este mereu la un mesaj distanță. Ajustăm, optimizăm și vă ajutăm oricând aveți nevoie.",
-      gradient: "linear-gradient(135deg, rgba(129,140,248,0.06), rgba(99,102,241,0.03))",
+      gradient: "linear-gradient(135deg, rgba(129,140,248,0.06), rgba(255,255,255,0.015))",
       iconColor: "#818cf8",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -125,12 +125,12 @@ function WhatYouGet() {
     {
       title: "Fără contract pe termen lung",
       desc: "Abonamentul este lunar. Puteți anula oricând, fără penalități, fără explicații.",
-      gradient: "linear-gradient(135deg, rgba(192,132,252,0.06), rgba(124,58,237,0.03))",
-      iconColor: "#c084fc",
+      gradient: "linear-gradient(135deg, rgba(228,228,231,0.06), rgba(255,255,255,0.018))",
+      iconColor: "#E4E4E7",
       icon: (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2" stroke="#c084fc" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M9 15l9-9M13 6h5v5" stroke="#c084fc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-2" stroke="#E4E4E7" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M9 15l9-9M13 6h5v5" stroke="#E4E4E7" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),
     },
@@ -235,7 +235,7 @@ function FAQ() {
 
         <RevealOnScroll stagger className="flex flex-col gap-4">
           {faqs.map((faq, i) => {
-            const colors = ["#a78bfa", "#c084fc", "#818cf8", "#a78bfa", "#22c55e"];
+            const colors = ["#A1A1AA", "#E4E4E7", "#818cf8", "#A1A1AA", "#22c55e"];
             const c = colors[i % colors.length];
             return (
               <div
@@ -280,18 +280,18 @@ function BottomCTA() {
           <div
             className="relative rounded-3xl px-8 py-14 md:px-14 text-center overflow-hidden"
             style={{
-              background: "linear-gradient(135deg, rgba(124,58,237,0.12), rgba(99,102,241,0.06))",
-              border: "1px solid rgba(124,58,237,0.2)",
+              background: "linear-gradient(135deg, rgba(255,255,255,0.072), rgba(255,255,255,0.03))",
+              border: "1px solid rgba(255,255,255,0.12)",
             }}
           >
             {/* Decorative rings */}
             <div
               className="absolute -top-20 -right-20 w-60 h-60 rounded-full"
-              style={{ border: "1px solid rgba(167,139,250,0.06)" }}
+              style={{ border: "1px solid rgba(255,255,255,0.048)" }}
             />
             <div
               className="absolute -bottom-16 -left-16 w-40 h-40 rounded-full"
-              style={{ border: "1px solid rgba(167,139,250,0.05)" }}
+              style={{ border: "1px solid rgba(255,255,255,0.04)" }}
             />
 
             <div className="relative z-10">
@@ -306,10 +306,10 @@ function BottomCTA() {
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/demo"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"
                   style={{
                     background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                    boxShadow: "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
+                    boxShadow: "0 0 32px rgba(255,255,255,0.24), 0 4px 20px rgba(255,255,255,0.15)",
                   }}
                 >
                   Solicită un demo
@@ -320,8 +320,8 @@ function BottomCTA() {
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
                   style={{
                     color: "var(--brand-light)",
-                    border: "1px solid rgba(124,58,237,0.3)",
-                    background: "rgba(124,58,237,0.06)",
+                    border: "1px solid rgba(255,255,255,0.18)",
+                    background: "rgba(255,255,255,0.036)",
                   }}
                 >
                   Vezi prețuri

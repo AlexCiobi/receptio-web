@@ -11,7 +11,7 @@ const steps = [
     title: "Discuție inițială",
     subtitle: "Înțelegem afacerea ta",
     duration: "30 min",
-    color: "#a78bfa",
+    color: "#A1A1AA",
     description:
       "Totul începe cu o conversație scurtă în care aflăm exact cum funcționează afacerea ta. Ce servicii oferi, cum arată o zi tipică, ce întrebări primești cel mai des de la clienți.",
     details: [
@@ -30,7 +30,7 @@ const steps = [
     title: "Configurare AI",
     subtitle: "Adaptăm recepționerul pe specificul afacerii",
     duration: "24-48h",
-    color: "#c084fc",
+    color: "#E4E4E7",
     description:
       "Echipa noastră configurează AI-ul cu toate detaliile afacerii: servicii, prețuri, FAQ-uri, program, tonul vocii. Recepționerul învață să comunice exact cum ar comunica cel mai bun recepționer al dumneavoastră.",
     details: [
@@ -93,7 +93,7 @@ function AnimatedNum({ value, visible }: { value: string; visible: boolean }) {
       className="font-[family-name:var(--font-bricolage)] text-[4rem] md:text-[5rem] font-black leading-none transition-all duration-700"
       style={{
         color: "transparent",
-        WebkitTextStroke: visible ? "1.5px rgba(167,139,250,0.25)" : "1.5px rgba(167,139,250,0)",
+        WebkitTextStroke: visible ? "1.5px rgba(255,255,255,0.2)" : "1.5px rgba(255,255,255,0)",
         opacity: visible ? 1 : 0,
         transform: visible ? "translateY(0) scale(1)" : "translateY(30px) scale(0.8)",
         transition: "all 0.8s cubic-bezier(0.16,1,0.3,1)",
@@ -125,7 +125,7 @@ function StepCard({ step, index, visible }: { step: typeof steps[0]; index: numb
           className="relative w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 z-10 transition-all duration-700"
           style={{
             background: visible ? `${step.color}15` : "transparent",
-            border: `1.5px solid ${visible ? step.color + "40" : "rgba(167,139,250,0.08)"}`,
+            border: `1.5px solid ${visible ? step.color + "40" : "rgba(255,255,255,0.064)"}`,
             boxShadow: visible ? `0 0 24px ${step.color}20, 0 0 48px ${step.color}10` : "none",
             transform: visible ? "scale(1)" : "scale(0.7)",
             transition: "all 0.6s cubic-bezier(0.16,1,0.3,1)",
@@ -164,7 +164,7 @@ function StepCard({ step, index, visible }: { step: typeof steps[0]; index: numb
           <div
             className="w-px flex-1 min-h-[40px]"
             style={{
-              background: `linear-gradient(to bottom, ${step.color}25, rgba(167,139,250,0.05))`,
+              background: `linear-gradient(to bottom, ${step.color}25, rgba(255,255,255,0.04))`,
             }}
           />
         )}
@@ -204,14 +204,14 @@ function StepCard({ step, index, visible }: { step: typeof steps[0]; index: numb
           className="rounded-2xl p-7 md:p-8 transition-all duration-300 hover:-translate-y-1 group"
           style={{
             background: "rgba(255,255,255,0.02)",
-            border: "1px solid rgba(167,139,250,0.07)",
+            border: "1px solid rgba(255,255,255,0.056)",
           }}
           onMouseEnter={(e) => {
             (e.currentTarget as HTMLElement).style.borderColor = step.color + "30";
             (e.currentTarget as HTMLElement).style.background = step.color + "06";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.borderColor = "rgba(167,139,250,0.07)";
+            (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.056)";
             (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)";
           }}
         >
@@ -351,7 +351,7 @@ export default function ProcessTimeline() {
             ref={lineRef}
             className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px"
             style={{
-              background: "rgba(167,139,250,0.04)",
+              background: "rgba(255,255,255,0.032)",
             }}
           >
             {/* Animated fill */}
@@ -359,9 +359,9 @@ export default function ProcessTimeline() {
               className="absolute top-0 left-0 w-full"
               style={{
                 height: "var(--line-pct, 0%)",
-                background: "linear-gradient(to bottom, rgba(167,139,250,0.2), rgba(124,58,237,0.15), rgba(34,197,94,0.2))",
+                background: "linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(255,255,255,0.09), rgba(34,197,94,0.2))",
                 transition: "height 0.1s linear",
-                boxShadow: "0 0 8px rgba(124,58,237,0.15)",
+                boxShadow: "0 0 8px rgba(255,255,255,0.09)",
               }}
             />
           </div>

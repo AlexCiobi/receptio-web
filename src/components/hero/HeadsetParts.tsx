@@ -108,8 +108,8 @@ export function CupShell({ flip = 1 }: { flip?: number }) {
       <mesh position={[-0.17, 0, 0]} rotation={[0, -Math.PI / 2, 0]}>
         <ringGeometry args={[0.2, 0.235, 32]} />
         <meshStandardMaterial
-          color="#7C3AED"
-          emissive="#7C3AED"
+          color="#FFFFFF"
+          emissive="#FFFFFF"
           emissiveIntensity={0.7}
         />
       </mesh>
@@ -271,7 +271,7 @@ export function CupBoard() {
       </RoundedBox>
       <mesh position={[0, 0.05, 0.06]}>
         <planeGeometry args={[0.16, 0.05]} />
-        <meshBasicMaterial color="#7C3AED" transparent opacity={0.6} />
+        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.6} />
       </mesh>
       {/* pads */}
       {Array.from({ length: 6 }, (_, i) => (

@@ -45,7 +45,7 @@ function Field({
         placeholder={placeholder}
         autoCapitalize={type === "email" ? "none" : undefined}
         autoCorrect={type === "email" ? "off" : undefined}
-        className="w-full px-3.5 py-2.5 rounded-lg text-sm text-white outline-none transition-all duration-200 focus:ring-1 focus:ring-[rgba(124,58,237,0.5)]"
+        className="w-full px-3.5 py-2.5 rounded-lg text-sm text-white outline-none transition-all duration-200 focus:ring-1 focus:ring-[rgba(255,255,255,0.3)]"
         style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}
       />
       {hint ? (
@@ -120,7 +120,7 @@ export function SetariForm({
                 style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--border)" }}
               >
                 {TIMEZONES.map((tz) => (
-                  <option key={tz} value={tz} style={{ background: "#1B1440" }}>
+                  <option key={tz} value={tz} style={{ background: "#0A0A0B" }}>
                     {tz}
                   </option>
                 ))}
@@ -159,7 +159,7 @@ export function SetariForm({
         {/* Deliberately read-only: these live in the Knowledge Base. */}
         <section
           className="rounded-xl p-6"
-          style={{ background: "linear-gradient(135deg, rgba(124,58,237,0.06), transparent)", border: "1px solid rgba(124,58,237,0.15)" }}
+          style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.036), transparent)", border: "1px solid rgba(255,255,255,0.09)" }}
         >
           <h2 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white mb-1">
             Programul, serviciile și modul de a vorbi
@@ -170,7 +170,7 @@ export function SetariForm({
           <a
             href="/dashboard/knowledge"
             className="inline-block mt-4 px-4 py-2 rounded-lg text-sm font-medium"
-            style={{ background: "rgba(124,58,237,0.15)", border: "1px solid rgba(124,58,237,0.25)", color: "var(--brand-light)" }}
+            style={{ background: "rgba(255,255,255,0.09)", border: "1px solid rgba(255,255,255,0.15)", color: "var(--brand-light)" }}
           >
             Deschide Baza de cunoștințe
           </a>
@@ -198,10 +198,10 @@ export function SetariForm({
           <button
             type="submit"
             disabled={pending}
-            className="px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0"
+            className="px-6 py-3 rounded-xl text-sm font-semibold text-[color:var(--on-brand)] transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 disabled:translate-y-0"
             style={{
               background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-              boxShadow: "0 0 20px rgba(124,58,237,0.3)",
+              boxShadow: "0 0 20px rgba(255,255,255,0.18)",
             }}
           >
             {pending ? "Se salvează..." : "Salvează modificările"}

@@ -73,7 +73,7 @@ export function ApeluriClient({ calls, timezone }: { calls: Call[]; timezone: st
               onClick={() => setFilter(val)}
               className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200"
               style={{
-                background: filter === val ? "rgba(124,58,237,0.15)" : "transparent",
+                background: filter === val ? "rgba(255,255,255,0.09)" : "transparent",
                 color: filter === val ? "var(--brand-light)" : "var(--text-dim)",
               }}
             >
@@ -109,7 +109,7 @@ export function ApeluriClient({ calls, timezone }: { calls: Call[]; timezone: st
                     onClick={() => setSelected(call.id)}
                     className="w-full px-5 py-4 flex items-center gap-4 text-left transition-all duration-200"
                     style={{
-                      background: selected === call.id ? "rgba(124,58,237,0.06)" : "transparent",
+                      background: selected === call.id ? "rgba(255,255,255,0.036)" : "transparent",
                       borderLeft: selected === call.id ? "3px solid var(--brand)" : "3px solid transparent",
                     }}
                   >
@@ -189,8 +189,8 @@ export function ApeluriClient({ calls, timezone }: { calls: Call[]; timezone: st
                         <div
                           className="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed"
                           style={{
-                            background: msg.role === "ai" ? "rgba(124,58,237,0.08)" : "rgba(255,255,255,0.06)",
-                            border: msg.role === "ai" ? "1px solid rgba(124,58,237,0.15)" : "1px solid rgba(255,255,255,0.08)",
+                            background: msg.role === "ai" ? "rgba(255,255,255,0.048)" : "rgba(255,255,255,0.06)",
+                            border: msg.role === "ai" ? "1px solid rgba(255,255,255,0.09)" : "1px solid rgba(255,255,255,0.08)",
                             color: msg.role === "ai" ? "var(--brand-light)" : "var(--text-dim)",
                             borderBottomLeftRadius: msg.role === "ai" ? "4px" : undefined,
                             borderBottomRightRadius: msg.role === "user" ? "4px" : undefined,

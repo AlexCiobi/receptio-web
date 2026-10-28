@@ -4,8 +4,8 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const BRAND = "#7C3AED";
-const BRAND_LIGHT = "#a78bfa";
+const BRAND = "#FFFFFF";
+const BRAND_LIGHT = "#A1A1AA";
 const SIGNAL = "#22d3ee";
 const GREEN = "#22c55e";
 
@@ -199,7 +199,7 @@ export default function FlowScene({ reduced }: { reduced: boolean }) {
       {!reduced && <Rig />}
 
       <ambientLight intensity={0.7} />
-      <directionalLight position={[4, 6, 8]} intensity={1.6} color="#e8dcff" />
+      <directionalLight position={[4, 6, 8]} intensity={1.6} color="#f4f4f5" />
       <directionalLight position={[-6, -2, 4]} intensity={0.7} color={SIGNAL} />
 
       {SOURCES.map((s, i) => (

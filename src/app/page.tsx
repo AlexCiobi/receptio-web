@@ -82,7 +82,7 @@ function ProblemSection() {
             />
             <div
               className="pointer-events-none absolute inset-0"
-              style={{ background: "linear-gradient(180deg, transparent 55%, rgba(27,20,64,0.55))" }}
+              style={{ background: "linear-gradient(180deg, transparent 55%, rgba(10,10,11,0.55))" }}
             />
           </div>
         </RevealOnScroll>
@@ -199,15 +199,15 @@ function HowItWorks() {
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center"
                   style={{
-                    background: "rgba(124,58,237,0.08)",
-                    border: "1px solid rgba(124,58,237,0.14)",
+                    background: "rgba(255,255,255,0.048)",
+                    border: "1px solid rgba(255,255,255,0.084)",
                   }}
                 >
                   {step.icon}
                 </div>
                 <span
                   className="font-[family-name:var(--font-bricolage)] text-5xl font-extrabold"
-                  style={{ color: "rgba(124,58,237,0.06)" }}
+                  style={{ color: "rgba(255,255,255,0.036)" }}
                 >
                   {step.num}
                 </span>
@@ -294,8 +294,8 @@ function Industries() {
                 <span
                   className="w-12 h-12 rounded-xl flex items-center justify-center"
                   style={{
-                    background: "rgba(124,58,237,0.1)",
-                    border: "1px solid rgba(124,58,237,0.2)",
+                    background: "rgba(255,255,255,0.06)",
+                    border: "1px solid rgba(255,255,255,0.12)",
                     color: "var(--brand-light)",
                   }}
                 >
@@ -395,9 +395,9 @@ function Modules() {
             <div
               className="md:col-span-2 md:row-span-2 flex flex-col gap-6 p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2"
               style={{
-                background: "linear-gradient(135deg, rgba(124,58,237,0.12), rgba(99,102,241,0.06))",
-                border: "1px solid rgba(124,58,237,0.25)",
-                boxShadow: "0 0 80px rgba(124,58,237,0.08)",
+                background: "linear-gradient(135deg, rgba(255,255,255,0.072), rgba(255,255,255,0.03))",
+                border: "1px solid rgba(255,255,255,0.15)",
+                boxShadow: "0 0 80px rgba(255,255,255,0.048)",
               }}
             >
               <div className="relative -mx-8 -mt-8 overflow-hidden rounded-t-2xl">
@@ -408,15 +408,15 @@ function Modules() {
                 />
                 <div
                   className="pointer-events-none absolute inset-0"
-                  style={{ background: "linear-gradient(180deg, transparent 50%, rgba(36,26,84,0.85))" }}
+                  style={{ background: "linear-gradient(180deg, transparent 50%, rgba(20,20,22,0.85))" }}
                 />
               </div>
               <div className="flex items-center justify-between">
                 <div
                   className="w-14 h-14 rounded-xl flex items-center justify-center"
                   style={{
-                    background: "rgba(124,58,237,0.12)",
-                    border: "1px solid rgba(124,58,237,0.2)",
+                    background: "rgba(255,255,255,0.072)",
+                    border: "1px solid rgba(255,255,255,0.12)",
                     color: "var(--brand-light)",
                   }}
                 >
@@ -426,8 +426,8 @@ function Modules() {
                   className="text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider"
                   style={{
                     background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                    color: "#fff",
-                    boxShadow: "0 0 16px rgba(124,58,237,0.3)",
+                    color: "var(--on-brand)",
+                    boxShadow: "0 0 16px rgba(255,255,255,0.18)",
                   }}
                 >
                   RECOMANDAT
@@ -457,10 +457,10 @@ function Modules() {
                 </div>
                 <Link
                   href="/demo"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white whitespace-nowrap transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-[color:var(--on-brand)] whitespace-nowrap transition-all hover:-translate-y-0.5"
                   style={{
                     background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                    boxShadow: "0 0 20px rgba(124,58,237,0.3)",
+                    boxShadow: "0 0 20px rgba(255,255,255,0.18)",
                   }}
                 >
                   Începe acum <ArrowRight />
@@ -549,7 +549,7 @@ function Comparison() {
             {/* Header */}
             <div
               className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 px-4 sm:px-6 py-4 text-sm font-bold"
-              style={{ background: "rgba(124,58,237,0.06)" }}
+              style={{ background: "rgba(255,255,255,0.036)" }}
             >
               <div className="hidden sm:block" />
               <div className="text-center" style={{ color: "var(--brand-light)" }}>Recepționer AI</div>
@@ -588,9 +588,9 @@ function BottomCTA() {
             className="relative overflow-hidden rounded-3xl px-8 md:px-16 py-16 md:py-24 text-center"
             style={{
               background:
-                "linear-gradient(135deg, rgba(124,58,237,0.18) 0%, rgba(99,102,241,0.12) 50%, rgba(124,58,237,0.1) 100%)",
-              border: "1px solid rgba(124,58,237,0.22)",
-              boxShadow: "0 0 120px rgba(124,58,237,0.1)",
+                "linear-gradient(135deg, rgba(255,255,255,0.108) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.06) 100%)",
+              border: "1px solid rgba(255,255,255,0.132)",
+              boxShadow: "0 0 120px rgba(255,255,255,0.06)",
             }}
           >
             <LoopVideo
@@ -603,20 +603,20 @@ function BottomCTA() {
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(ellipse 70% 80% at 50% 50%, rgba(27,20,64,0.82), rgba(27,20,64,0.55) 70%, rgba(27,20,64,0.35))",
+                  "radial-gradient(ellipse 70% 80% at 50% 50%, rgba(10,10,11,0.82), rgba(10,10,11,0.55) 70%, rgba(10,10,11,0.35))",
               }}
             />
             <div
               className="absolute top-0 left-1/4 w-80 h-80 rounded-full -translate-y-1/2 pointer-events-none"
               style={{
-                background: "radial-gradient(circle, rgba(124,58,237,0.14), transparent 60%)",
+                background: "radial-gradient(circle, rgba(255,255,255,0.084), transparent 60%)",
                 filter: "blur(60px)",
               }}
             />
             <div
               className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full translate-y-1/2 pointer-events-none"
               style={{
-                background: "radial-gradient(circle, rgba(99,102,241,0.1), transparent 60%)",
+                background: "radial-gradient(circle, rgba(255,255,255,0.05), transparent 60%)",
                 filter: "blur(60px)",
               }}
             />
@@ -627,7 +627,7 @@ function BottomCTA() {
                 Gata să nu mai pierzi{" "}
                 <span
                   style={{
-                    background: "linear-gradient(135deg, var(--brand-light), #c084fc)",
+                    background: "linear-gradient(135deg, var(--brand-light), #E4E4E7)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                   }}
@@ -643,10 +643,10 @@ function BottomCTA() {
               <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
                 <Link
                   href="/demo"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"
                   style={{
                     background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                    boxShadow: "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
+                    boxShadow: "0 0 32px rgba(255,255,255,0.24), 0 4px 20px rgba(255,255,255,0.15)",
                   }}
                 >
                   Solicită demo gratuit
@@ -656,9 +656,9 @@ function BottomCTA() {
                   href="/contact"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
                   style={{
-                    border: "1px solid rgba(124,58,237,0.3)",
+                    border: "1px solid rgba(255,255,255,0.18)",
                     color: "var(--brand-light)",
-                    background: "rgba(124,58,237,0.06)",
+                    background: "rgba(255,255,255,0.036)",
                   }}
                 >
                   Contactează-ne

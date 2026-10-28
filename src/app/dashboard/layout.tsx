@@ -146,13 +146,13 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
         {/* Sidebar */}
         <aside
           className="hidden md:flex flex-col w-[260px] shrink-0 border-r sticky top-0 h-screen"
-          style={{ borderColor: "var(--border)", background: "rgba(27,20,64,0.65)" }}
+          style={{ borderColor: "var(--border)", background: "rgba(10,10,11,0.65)" }}
         >
           {/* Logo */}
           <div className="px-6 py-6 border-b" style={{ borderColor: "var(--border)" }}>
             <Link href="/dashboard" className="flex items-center gap-2.5">
               <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[color:var(--on-brand)] text-sm font-bold"
                 style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
               >
                 R
@@ -174,7 +174,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                   className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200"
                   style={{
                     color: active ? "#fff" : "var(--text-dim)",
-                    background: active ? "rgba(124,58,237,0.12)" : "transparent",
+                    background: active ? "rgba(255,255,255,0.072)" : "transparent",
                     borderLeft: active ? "2px solid var(--brand)" : "2px solid transparent",
                   }}
                 >
@@ -192,7 +192,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-3 px-2">
               <div
                 className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                style={{ background: "rgba(124,58,237,0.2)", border: "1px solid rgba(124,58,237,0.3)" }}
+                style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.18)" }}
               >
                 {user ? user.slice(0, 2).toUpperCase() : "??"}
               </div>
@@ -217,11 +217,11 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile header */}
         <div className="md:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 py-3 border-b"
-          style={{ borderColor: "var(--border)", background: "rgba(27,20,64,0.95)", backdropFilter: "blur(12px)" }}
+          style={{ borderColor: "var(--border)", background: "rgba(10,10,11,0.95)", backdropFilter: "blur(12px)" }}
         >
           <Link href="/dashboard" className="flex items-center gap-2">
             <div
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold"
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-[color:var(--on-brand)] text-xs font-bold"
               style={{ background: "linear-gradient(135deg, var(--brand), var(--brand-dark))" }}
             >
               R
@@ -240,7 +240,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                   className="p-2 rounded-lg"
                   style={{
                     color: active ? "var(--brand-light)" : "var(--text-dim)",
-                    background: active ? "rgba(124,58,237,0.12)" : "transparent",
+                    background: active ? "rgba(255,255,255,0.072)" : "transparent",
                   }}
                 >
                   {item.icon}

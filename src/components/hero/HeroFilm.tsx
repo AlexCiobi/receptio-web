@@ -68,12 +68,12 @@ export default function HeroFilm() {
         className="absolute inset-0 will-change-[opacity]"
         style={{
           background:
-            "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(14,10,34,0.62), rgba(14,10,34,0.35) 70%, rgba(14,10,34,0.2))",
+            "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(6,6,8,0.62), rgba(6,6,8,0.35) 70%, rgba(6,6,8,0.2))",
         }}
       />
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(180deg, rgba(14,10,34,0.55) 0%, transparent 22%)" }}
+        style={{ background: "linear-gradient(180deg, rgba(6,6,8,0.55) 0%, transparent 22%)" }}
       />
     </div>
   );

@@ -80,8 +80,8 @@ export function IntegrariClient({
           <p className="text-[11px]" style={{ color: "#f59e0b" }}>{i.whenMissing}</p>
           <button
             onClick={() => requestSetup(i.name)}
-            className="mt-auto text-xs px-3 py-1.5 rounded-lg font-medium self-start transition-colors hover:bg-[rgba(124,58,237,0.2)]"
-            style={{ background: "rgba(124,58,237,0.15)", color: "var(--brand-light)" }}
+            className="mt-auto text-xs px-3 py-1.5 rounded-lg font-medium self-start transition-colors hover:bg-[rgba(255,255,255,0.12)]"
+            style={{ background: "rgba(255,255,255,0.09)", color: "var(--brand-light)" }}
           >
             Cere configurarea
           </button>

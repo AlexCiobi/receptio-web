@@ -37,7 +37,7 @@ export default function HeroStage({
           ref={copy}
           className={
             film
-              ? "mx-auto max-w-[940px] text-center [text-shadow:0_2px_24px_rgba(10,6,28,0.55)]"
+              ? "mx-auto max-w-[940px] text-center [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]"
               : "max-w-[54%] min-w-[320px] max-lg:max-w-full"
           }
         >
@@ -64,7 +64,7 @@ export default function HeroStage({
 
           <p
             className={`hero-in mt-7 max-w-[46ch] leading-relaxed ${
-              film ? "mx-auto text-[17.5px] text-[#DCD6EE]" : "text-[16.5px] text-[var(--text-dim)]"
+              film ? "mx-auto text-[17.5px] text-[#D4D4D8]" : "text-[16.5px] text-[var(--text-dim)]"
             }`}
             style={{ animationDelay: "420ms" }}
           >
@@ -77,13 +77,13 @@ export default function HeroStage({
           >
             <Link
               href="/demo"
-              className="rounded-full bg-[var(--brand)] px-7 py-3.5 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03]"
+              className="rounded-full bg-[var(--brand)] px-7 py-3.5 text-[15px] font-semibold text-[color:var(--on-brand)] transition-transform hover:scale-[1.03]"
             >
               Solicită un demo
             </Link>
             <Link
               href="/proces"
-              className="rounded-full border border-[var(--border)] bg-[rgba(27,20,64,0.4)] px-7 py-3.5 text-[15px] text-[var(--text-dim)] backdrop-blur-sm transition-colors hover:border-[var(--border-hover)] hover:text-white"
+              className="rounded-full border border-[var(--border)] bg-[rgba(10,10,11,0.4)] px-7 py-3.5 text-[15px] text-[var(--text-dim)] backdrop-blur-sm transition-colors hover:border-[var(--border-hover)] hover:text-white"
             >
               Vezi cum funcționează
             </Link>

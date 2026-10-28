@@ -69,7 +69,7 @@ export function createScreenTexture(
     ctx.fill();
 
     // Header
-    ctx.fillStyle = "#7C3AED";
+    ctx.fillStyle = "#FFFFFF";
     ctx.beginPath();
     ctx.arc(58, 132, 26, 0, Math.PI * 2);
     ctx.fill();
@@ -101,7 +101,7 @@ export function createScreenTexture(
         Math.sin(time * 3 + i * 0.7) * 0.5 + 0.5;
       const h = 8 + wave * 52 * (0.35 + level * 0.65);
       const x = cx - (bars * 9) / 2 + i * 9;
-      ctx.fillStyle = `rgba(167,139,250,${0.35 + wave * 0.5})`;
+      ctx.fillStyle = `rgba(255,255,255,${0.3 + wave * 0.45})`;
       roundRect(x, cy - h / 2, 4.5, h, 2.5);
       ctx.fill();
     }
@@ -124,12 +124,12 @@ export function createScreenTexture(
       const bw = 320;
       const x = isAi ? 36 : W - 36 - bw;
 
-      ctx.fillStyle = isAi ? "rgba(124,58,237,0.20)" : "rgba(255,255,255,0.055)";
+      ctx.fillStyle = isAi ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.055)";
       roundRect(x, y, bw, bh, 18);
       ctx.fill();
 
       if (isAi) {
-        ctx.fillStyle = "rgba(167,139,250,0.85)";
+        ctx.fillStyle = "rgba(255,255,255,0.68)";
         ctx.font = "600 14px system-ui, sans-serif";
         ctx.fillText("RECEPTA", x + 20, y + 24);
       }

@@ -44,13 +44,13 @@ export default function Navbar() {
         clear
           ? "py-5 bg-transparent"
           : scrolled
-            ? "py-2.5 bg-[rgba(19,13,47,0.9)] shadow-[0_8px_40px_rgba(0,0,0,0.45)]"
-            : "py-3.5 bg-[rgba(20,14,50,0.55)]"
+            ? "py-2.5 bg-[rgba(10,10,12,0.9)] shadow-[0_8px_40px_rgba(0,0,0,0.45)]"
+            : "py-3.5 bg-[rgba(12,12,14,0.55)]"
       }`}
       style={{
         backdropFilter: clear ? "none" : glass,
         WebkitBackdropFilter: clear ? "none" : glass,
-        borderBottom: `1px solid ${clear ? "transparent" : "rgba(167,139,250,0.10)"}`,
+        borderBottom: `1px solid ${clear ? "transparent" : "rgba(255,255,255,0.08)"}`,
       }}
     >
       <Link href="/" className="flex items-center hover:scale-[1.02] transition-transform">
@@ -71,7 +71,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className={`relative text-[13px] font-medium px-4 py-2 rounded-lg hover:text-white hover:bg-[rgba(167,139,250,0.05)] transition-all ${
+              className={`relative text-[13px] font-medium px-4 py-2 rounded-lg hover:text-white hover:bg-[rgba(255,255,255,0.04)] transition-all ${
                 active ? "text-white" : "text-[var(--text-dim)]"
               }`}
             >
@@ -81,7 +81,7 @@ export default function Navbar() {
                   className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full"
                   style={{
                     background: "var(--brand-light)",
-                    boxShadow: "0 0 8px rgba(124,58,237,0.5)",
+                    boxShadow: "0 0 8px rgba(255,255,255,0.3)",
                   }}
                 />
               )}
@@ -90,7 +90,7 @@ export default function Navbar() {
         })}
         <Link
           href="/demo"
-          className="ml-3 bg-[var(--brand)] text-white px-5 py-2 rounded-full text-[13px] font-bold hover:bg-[var(--brand-dark)] hover:-translate-y-0.5 transition-all shadow-[0_0_16px_rgba(124,58,237,0.15),inset_0_1px_0_rgba(255,255,255,0.1)]"
+          className="ml-3 bg-[var(--brand)] text-[color:var(--on-brand)] px-5 py-2 rounded-full text-[13px] font-bold hover:bg-[var(--brand-dark)] hover:-translate-y-0.5 transition-all shadow-[0_0_16px_rgba(255,255,255,0.09),inset_0_1px_0_rgba(255,255,255,0.1)]"
         >
           Solicită demo
         </Link>
@@ -108,7 +108,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="absolute top-full left-0 right-0 h-[calc(100dvh-100%)] overflow-y-auto bg-[#130d2f] p-6 flex flex-col gap-3 md:hidden">
+        <div className="absolute top-full left-0 right-0 h-[calc(100dvh-100%)] overflow-y-auto bg-[#0C0C0E] p-6 flex flex-col gap-3 md:hidden">
           {[
             { href: "/proces", label: "Cum funcționează" },
             { href: "/industrii", label: "Industrii" },
@@ -129,7 +129,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/demo"
-            className="mt-2 bg-[var(--brand)] text-white text-center px-5 py-3 rounded-full text-[14px] font-bold"
+            className="mt-2 bg-[var(--brand)] text-[color:var(--on-brand)] text-center px-5 py-3 rounded-full text-[14px] font-bold"
             onClick={() => setMenuOpen(false)}
           >
             Solicită demo

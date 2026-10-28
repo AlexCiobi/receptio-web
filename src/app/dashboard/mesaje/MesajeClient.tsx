@@ -57,7 +57,7 @@ export function MesajeClient({
               onClick={() => setChannelFilter(val)}
               className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200"
               style={{
-                background: channelFilter === val ? "rgba(124,58,237,0.15)" : "transparent",
+                background: channelFilter === val ? "rgba(255,255,255,0.09)" : "transparent",
                 color: channelFilter === val ? "var(--brand-light)" : "var(--text-dim)",
               }}
             >
@@ -95,14 +95,14 @@ export function MesajeClient({
                   className="w-full px-5 py-4 flex items-center gap-3 text-left transition-all duration-200 border-b"
                   style={{
                     borderColor: "var(--border)",
-                    background: selected === conv.id ? "rgba(124,58,237,0.06)" : "transparent",
+                    background: selected === conv.id ? "rgba(255,255,255,0.036)" : "transparent",
                   }}
                 >
                   <div
                     className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
                     style={{
-                      background: "rgba(124,58,237,0.12)",
-                      border: "1px solid rgba(124,58,237,0.2)",
+                      background: "rgba(255,255,255,0.072)",
+                      border: "1px solid rgba(255,255,255,0.12)",
                       color: "var(--brand-light)",
                     }}
                   >
@@ -142,15 +142,15 @@ export function MesajeClient({
         </div>
 
         {/* Chat view */}
-        <div className="flex flex-col max-h-[calc(100vh-160px)]" style={{ background: "rgba(27,20,64,0.45)" }}>
+        <div className="flex flex-col max-h-[calc(100vh-160px)]" style={{ background: "rgba(10,10,11,0.45)" }}>
           {active ? (
             <>
               <div className="px-6 py-4 border-b flex items-center gap-3" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                 <div
                   className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold"
                   style={{
-                    background: "rgba(124,58,237,0.12)",
-                    border: "1px solid rgba(124,58,237,0.2)",
+                    background: "rgba(255,255,255,0.072)",
+                    border: "1px solid rgba(255,255,255,0.12)",
                     color: "var(--brand-light)",
                   }}
                 >
@@ -171,8 +171,8 @@ export function MesajeClient({
                       <div
                         className="max-w-[75%] px-4 py-3 rounded-2xl text-sm leading-relaxed"
                         style={{
-                          background: msg.role === "ai" ? "rgba(124,58,237,0.08)" : "rgba(255,255,255,0.06)",
-                          border: msg.role === "ai" ? "1px solid rgba(124,58,237,0.15)" : "1px solid rgba(255,255,255,0.08)",
+                          background: msg.role === "ai" ? "rgba(255,255,255,0.048)" : "rgba(255,255,255,0.06)",
+                          border: msg.role === "ai" ? "1px solid rgba(255,255,255,0.09)" : "1px solid rgba(255,255,255,0.08)",
                           color: msg.role === "ai" ? "rgba(255,255,255,0.8)" : "var(--text-dim)",
                           borderBottomLeftRadius: msg.role === "ai" ? "4px" : undefined,
                           borderBottomRightRadius: msg.role === "user" ? "4px" : undefined,

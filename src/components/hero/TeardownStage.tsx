@@ -185,11 +185,11 @@ export default function TeardownStage({
         <ambientLight intensity={0.75} />
         <directionalLight position={[6, 8, 10]} intensity={2.9} color="#f1e9ff" />
         <directionalLight position={[-8, -3, 5]} intensity={0.9} color="#22d3ee" />
-        <directionalLight position={[0, 4, -8]} intensity={1.1} color="#7C3AED" />
-        <pointLight position={[-2, 1, 4]} intensity={14} color="#a78bfa" distance={14} />
+        <directionalLight position={[0, 4, -8]} intensity={1.1} color="#FFFFFF" />
+        <pointLight position={[-2, 1, 4]} intensity={14} color="#A1A1AA" distance={14} />
         {/* Rim light: matte plastic and foam otherwise disappear into the
             near-black ground, leaving only the metal parts readable. */}
-        <directionalLight position={[-3, 2, -6]} intensity={1.9} color="#c4b5fd" />
+        <directionalLight position={[-3, 2, -6]} intensity={1.9} color="#E4E4E7" />
 
         {object === "headset" ? (
           <HeadsetTeardown progress={progress} reduced={reduced} wide={wide} />

@@ -12,7 +12,7 @@ const CHASSIS = "#2a2438";
 const RAIL = "#8b7fa8";
 const BOARD = "#1d1a2e";
 const SIGNAL = "#22d3ee";
-const BRAND = "#7C3AED";
+const BRAND = "#FFFFFF";
 
 /** Smooth 0..1 ramp between two scroll positions. */
 function ramp(t: number, from: number, to: number) {

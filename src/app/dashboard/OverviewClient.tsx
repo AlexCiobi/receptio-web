@@ -208,7 +208,7 @@ export function OverviewClient({
     { label: "Mesaje primite", value: totals.messages, color: "#25d366" },
     { label: "Programări create", value: totals.appointments, color: "#fbbf24" },
     { label: "Programări anulate", value: totals.cancelled, color: "#f87171" },
-    { label: "Conversații", value: totals.conversations, color: "#a78bfa" },
+    { label: "Conversații", value: totals.conversations, color: "#A1A1AA" },
     { label: "Escaladări la om", value: totals.escalated, color: "#f59e0b" },
   ];
 
@@ -240,7 +240,7 @@ export function OverviewClient({
               href={`/dashboard?perioada=${p}`}
               className="px-3 py-1.5 rounded-md text-xs font-medium transition-all duration-200"
               style={{
-                background: period === p ? "rgba(124,58,237,0.15)" : "transparent",
+                background: period === p ? "rgba(255,255,255,0.09)" : "transparent",
                 color: period === p ? "var(--brand-light)" : "var(--text-dim)",
               }}
             >
@@ -310,7 +310,7 @@ export function OverviewClient({
                     return (
                       <tr
                         key={c.id}
-                        className="border-b transition-colors hover:bg-[rgba(124,58,237,0.03)]"
+                        className="border-b transition-colors hover:bg-[rgba(255,255,255,0.018)]"
                         style={{ borderColor: "var(--border)" }}
                       >
                         <td className="px-4 py-3 whitespace-nowrap" style={{ color: "var(--text-dim)" }}>{c.time}</td>
@@ -389,7 +389,7 @@ export function OverviewClient({
                 <a
                   key={call.id}
                   href="/dashboard/apeluri"
-                  className="px-4 py-3 flex items-center gap-3 transition-colors hover:bg-[rgba(124,58,237,0.03)]"
+                  className="px-4 py-3 flex items-center gap-3 transition-colors hover:bg-[rgba(255,255,255,0.018)]"
                 >
                   <div
                     className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"

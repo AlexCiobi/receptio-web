@@ -197,7 +197,7 @@ function Solution() {
               style={{
                 background: "var(--surface)",
                 border: "1px solid var(--border)",
-                boxShadow: "0 0 60px rgba(124,58,237,0.04)",
+                boxShadow: "0 0 60px rgba(255,255,255,0.024)",
               }}
             >
               <div
@@ -236,12 +236,12 @@ function Solution() {
                     }`}
                     style={{
                       background:
-                        m.r === "ai" ? "rgba(124,58,237,0.08)" : "rgba(255,255,255,0.04)",
+                        m.r === "ai" ? "rgba(255,255,255,0.048)" : "rgba(255,255,255,0.04)",
                       border:
                         m.r === "ai"
-                          ? "1px solid rgba(124,58,237,0.1)"
+                          ? "1px solid rgba(255,255,255,0.06)"
                           : "1px solid rgba(255,255,255,0.04)",
-                      color: m.r === "ai" ? "#c4b5fd" : "rgba(255,255,255,0.55)",
+                      color: m.r === "ai" ? "#E4E4E7" : "rgba(255,255,255,0.55)",
                     }}
                   >
                     {m.t}
@@ -297,12 +297,12 @@ function Modules() {
               className="rv relative flex flex-col gap-5 p-7 rounded-2xl transition-all duration-300 hover:-translate-y-2"
               style={{
                 background: mod.popular
-                  ? "linear-gradient(135deg, rgba(124,58,237,0.1), rgba(99,102,241,0.05))"
+                  ? "linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025))"
                   : "var(--surface)",
                 border: mod.popular
-                  ? "1px solid rgba(124,58,237,0.25)"
+                  ? "1px solid rgba(255,255,255,0.15)"
                   : "1px solid var(--border)",
-                boxShadow: mod.popular ? "0 0 60px rgba(124,58,237,0.08)" : "none",
+                boxShadow: mod.popular ? "0 0 60px rgba(255,255,255,0.048)" : "none",
               }}
             >
               {mod.popular && (
@@ -311,8 +311,8 @@ function Modules() {
                     className="text-[11px] font-bold px-4 py-1.5 rounded-full tracking-wider whitespace-nowrap"
                     style={{
                       background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                      color: "#fff",
-                      boxShadow: "0 0 20px rgba(124,58,237,0.4)",
+                      color: "var(--on-brand)",
+                      boxShadow: "0 0 20px rgba(255,255,255,0.24)",
                     }}
                   >
                     RECOMANDAT
@@ -324,8 +324,8 @@ function Modules() {
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center"
                   style={{
-                    background: "rgba(124,58,237,0.1)",
-                    border: "1px solid rgba(124,58,237,0.15)",
+                    background: "rgba(255,255,255,0.06)",
+                    border: "1px solid rgba(255,255,255,0.09)",
                     color: "var(--brand-light)",
                   }}
                 >
@@ -399,22 +399,22 @@ function BottomCTA() {
             className="relative overflow-hidden rounded-3xl px-10 py-16 md:py-24 text-center"
             style={{
               background:
-                "linear-gradient(135deg, rgba(124,58,237,0.18) 0%, rgba(99,102,241,0.12) 50%, rgba(124,58,237,0.1) 100%)",
-              border: "1px solid rgba(124,58,237,0.22)",
-              boxShadow: "0 0 120px rgba(124,58,237,0.1)",
+                "linear-gradient(135deg, rgba(255,255,255,0.108) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.06) 100%)",
+              border: "1px solid rgba(255,255,255,0.132)",
+              boxShadow: "0 0 120px rgba(255,255,255,0.06)",
             }}
           >
             <div
               className="absolute top-0 left-1/4 w-80 h-80 rounded-full -translate-y-1/2 pointer-events-none"
               style={{
-                background: "radial-gradient(circle, rgba(124,58,237,0.14), transparent 60%)",
+                background: "radial-gradient(circle, rgba(255,255,255,0.084), transparent 60%)",
                 filter: "blur(60px)",
               }}
             />
             <div
               className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full translate-y-1/2 pointer-events-none"
               style={{
-                background: "radial-gradient(circle, rgba(99,102,241,0.1), transparent 60%)",
+                background: "radial-gradient(circle, rgba(255,255,255,0.05), transparent 60%)",
                 filter: "blur(60px)",
               }}
             />
@@ -425,7 +425,7 @@ function BottomCTA() {
                 Testează recepționerul pentru{" "}
                 <span
                   style={{
-                    background: "linear-gradient(135deg, var(--brand-light), #c084fc)",
+                    background: "linear-gradient(135deg, var(--brand-light), #E4E4E7)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                   }}
@@ -442,10 +442,10 @@ function BottomCTA() {
               <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
                 <Link
                   href="/demo"
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"
                   style={{
                     background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                    boxShadow: "0 0 32px rgba(124,58,237,0.4), 0 4px 20px rgba(124,58,237,0.25)",
+                    boxShadow: "0 0 32px rgba(255,255,255,0.24), 0 4px 20px rgba(255,255,255,0.15)",
                   }}
                 >
                   Programează un demo

@@ -37,7 +37,7 @@ export default function CookieBanner() {
       aria-label="Cookie-uri"
       className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-[420px] z-[1001] flex flex-col gap-4 p-5 rounded-2xl"
       style={{
-        background: "rgba(27,20,64,0.94)",
+        background: "rgba(10,10,11,0.94)",
         border: "1px solid var(--border-hover)",
         boxShadow: "0 12px 40px rgba(0,0,0,0.45)",
         backdropFilter: "blur(16px)",
@@ -67,7 +67,7 @@ export default function CookieBanner() {
         <button
           type="button"
           onClick={() => choose("accepted")}
-          className="flex-1 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+          className="flex-1 px-5 py-2.5 rounded-full text-sm font-semibold text-[color:var(--on-brand)] transition-all hover:-translate-y-0.5"
           style={{
             background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
             border: "1px solid transparent",

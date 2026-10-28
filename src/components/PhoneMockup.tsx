@@ -34,7 +34,7 @@ export default function PhoneMockup() {
       <div
         className="absolute -inset-[40px] rounded-full"
         style={{
-          background: "radial-gradient(ellipse at center, rgba(124,58,237,0.1), transparent 60%)",
+          background: "radial-gradient(ellipse at center, rgba(255,255,255,0.06), transparent 60%)",
           filter: "blur(40px)",
         }}
       />
@@ -44,7 +44,7 @@ export default function PhoneMockup() {
         className="relative rounded-[40px] overflow-hidden group"
         style={{
           background: "linear-gradient(180deg, #0e0e14, #111118)",
-          border: "1.5px solid rgba(167,139,250,0.06)",
+          border: "1.5px solid rgba(255,255,255,0.048)",
           boxShadow: "0 4px 16px rgba(0,0,0,0.3), 0 24px 64px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.03)",
         }}
       >
@@ -63,7 +63,7 @@ export default function PhoneMockup() {
               className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white group-hover:scale-110 transition-transform"
               style={{
                 background: "linear-gradient(135deg, var(--brand), var(--brand-light))",
-                boxShadow: "0 0 20px rgba(124,58,237,0.3)",
+                boxShadow: "0 0 20px rgba(255,255,255,0.18)",
               }}
             >
               R
@@ -88,7 +88,7 @@ export default function PhoneMockup() {
         <div
           className="px-5 flex items-center justify-center gap-[2px] h-14"
           style={{
-            background: "linear-gradient(135deg, rgba(124,58,237,0.05), rgba(99,102,241,0.02))",
+            background: "linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01))",
           }}
         >
           {waveBars.map((b, i) => (
@@ -117,7 +117,7 @@ export default function PhoneMockup() {
                 key={i}
                 className={`max-w-[88%] px-3 py-2 rounded-2xl text-[11.5px] leading-snug opacity-0 ${
                   m.type === "ai"
-                    ? "self-start bg-[rgba(124,58,237,0.07)] text-[#c4b5fd] border border-[rgba(124,58,237,0.05)] rounded-bl-sm"
+                    ? "self-start bg-[rgba(255,255,255,0.042)] text-[#E4E4E7] border border-[rgba(255,255,255,0.03)] rounded-bl-sm"
                     : "self-end bg-[rgba(255,255,255,0.03)] text-white/45 border border-white/[0.02] rounded-br-sm"
                 }`}
                 style={{ animation: `msgIn 0.5s var(--ease) ${0.8 + i * 1}s forwards` }}

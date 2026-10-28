@@ -107,12 +107,12 @@ export function ContacteClient({ contacts, timezone }: { contacts: Contact[]; ti
                   const ch = CHANNEL_STYLE[c.channel] ?? CHANNEL_STYLE.manual;
                   const active = isActive(c.lastContact);
                   return (
-                    <tr key={c.id} className="border-b transition-colors hover:bg-[rgba(124,58,237,0.03)]" style={{ borderColor: "var(--border)" }}>
+                    <tr key={c.id} className="border-b transition-colors hover:bg-[rgba(255,255,255,0.018)]" style={{ borderColor: "var(--border)" }}>
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
                           <div
                             className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"
-                            style={{ background: "rgba(124,58,237,0.12)", border: "1px solid rgba(124,58,237,0.2)", color: "var(--brand-light)" }}
+                            style={{ background: "rgba(255,255,255,0.072)", border: "1px solid rgba(255,255,255,0.12)", color: "var(--brand-light)" }}
                           >
                             {initials(c.name)}
                           </div>

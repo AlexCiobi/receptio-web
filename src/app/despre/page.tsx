@@ -140,8 +140,8 @@ export default function DesprePage() {
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
                   style={{
-                    background: "rgba(124,58,237,0.08)",
-                    border: "1px solid rgba(124,58,237,0.14)",
+                    background: "rgba(255,255,255,0.048)",
+                    border: "1px solid rgba(255,255,255,0.084)",
                   }}
                 >
                   {v.icon}
@@ -165,8 +165,8 @@ export default function DesprePage() {
             <div
               className="rounded-3xl px-10 py-14 text-center"
               style={{
-                background: "linear-gradient(135deg, rgba(124,58,237,0.1), rgba(99,102,241,0.05))",
-                border: "1px solid rgba(124,58,237,0.18)",
+                background: "linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025))",
+                border: "1px solid rgba(255,255,255,0.108)",
               }}
             >
               <h2 className="font-[family-name:var(--font-bricolage)] text-2xl md:text-3xl font-bold text-white mb-4">
@@ -178,10 +178,10 @@ export default function DesprePage() {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"
                 style={{
                   background: "linear-gradient(135deg, var(--brand), var(--brand-dark))",
-                  boxShadow: "0 0 24px rgba(124,58,237,0.35)",
+                  boxShadow: "0 0 24px rgba(255,255,255,0.21)",
                 }}
               >
                 Contactează-ne

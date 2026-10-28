@@ -91,8 +91,8 @@ export default function ContactPage() {
                       <div
                         className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                         style={{
-                          background: "rgba(124,58,237,0.08)",
-                          border: "1px solid rgba(124,58,237,0.14)",
+                          background: "rgba(255,255,255,0.048)",
+                          border: "1px solid rgba(255,255,255,0.084)",
                         }}
                       >
                         {item.icon}
@@ -123,8 +123,8 @@ export default function ContactPage() {
                 <div
                   className="rounded-2xl px-5 py-4 text-sm leading-relaxed"
                   style={{
-                    background: "rgba(124,58,237,0.05)",
-                    border: "1px solid rgba(124,58,237,0.12)",
+                    background: "rgba(255,255,255,0.03)",
+                    border: "1px solid rgba(255,255,255,0.072)",
                     color: "var(--text-dim)",
                   }}
                 >
