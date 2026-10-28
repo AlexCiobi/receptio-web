@@ -39,7 +39,9 @@ body {
   word-spacing: 0.04em;
   background: var(--bg);
   color: var(--text);
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes body a scroll container, and the homepage
+     film (position: sticky) then scrolls away instead of staying pinned. */
+  overflow-x: clip;
 }
 
 ::selection {

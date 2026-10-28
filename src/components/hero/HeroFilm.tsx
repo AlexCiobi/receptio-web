@@ -34,7 +34,10 @@ export default function HeroFilm() {
   }, [film]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(180deg,#000_72%,transparent)]"
+      aria-hidden="true"
+    >
       <HfPicture
         still={still}
         sizes="100vw"
@@ -57,14 +60,20 @@ export default function HeroFilm() {
           <source src={videoFor(still.video, "webm")} type="video/webm" />
         </video>
       )}
-      {/* Dark enough for white type anywhere on it, and it ends in the page's
-          own violet so the next section does not start on a seam. */}
+      {/* Dark enough for white type anywhere on it; it lifts as the copy
+          scrolls off (--copy-gone, set by HeroStage), so the film is seen
+          clean for a moment before it leaves. */}
       <div
         className="absolute inset-0"
         style={{
+          opacity: "calc(1 - var(--copy-gone, 0) * 0.75)",
           background:
-            "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(14,10,34,0.62), rgba(14,10,34,0.35) 70%, rgba(14,10,34,0.2)), linear-gradient(180deg, rgba(14,10,34,0.55) 0%, transparent 22%, transparent 70%, var(--bg) 100%)",
+            "radial-gradient(ellipse 75% 65% at 50% 48%, rgba(14,10,34,0.62), rgba(14,10,34,0.35) 70%, rgba(14,10,34,0.2))",
         }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(180deg, rgba(14,10,34,0.55) 0%, transparent 22%)" }}
       />
     </div>
   );
