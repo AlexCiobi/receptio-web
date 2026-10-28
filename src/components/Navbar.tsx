@@ -9,6 +9,9 @@ import { Menu, X } from "lucide-react";
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  // Over the homepage film the bar is see-through, as on dezvolt.ai; it
+  // takes its glass back once the film has scrolled out from under it.
+  const [overFilm, setOverFilm] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const industriiPrefixes = ["/industrii", "/clinici", "/saloane", "/restaurante", "/service-auto"];
@@ -18,22 +21,36 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 50);
+      const film = document.querySelector("[data-hero-film]");
+      setOverFilm(!!film && film.getBoundingClientRect().bottom > 90);
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  const clear = overFilm && !menuOpen;
+  const glass = "blur(30px) saturate(1.4)";
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-[1000] flex items-center justify-between px-6 md:px-12 transition-all duration-400 ${
-        scrolled
-          ? "py-2.5 bg-[rgba(19,13,47,0.9)] shadow-[0_8px_40px_rgba(0,0,0,0.45)]"
-          : "py-3.5 bg-[rgba(20,14,50,0.55)]"
+        clear
+          ? "py-5 bg-transparent"
+          : scrolled
+            ? "py-2.5 bg-[rgba(19,13,47,0.9)] shadow-[0_8px_40px_rgba(0,0,0,0.45)]"
+            : "py-3.5 bg-[rgba(20,14,50,0.55)]"
       }`}
       style={{
-        backdropFilter: "blur(30px) saturate(1.4)",
-        WebkitBackdropFilter: "blur(30px) saturate(1.4)",
-        borderBottom: "1px solid rgba(167,139,250,0.10)",
+        backdropFilter: clear ? "none" : glass,
+        WebkitBackdropFilter: clear ? "none" : glass,
+        borderBottom: `1px solid ${clear ? "transparent" : "rgba(167,139,250,0.10)"}`,
       }}
     >
       <Link href="/" className="flex items-center hover:scale-[1.02] transition-transform">

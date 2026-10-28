@@ -97,7 +97,7 @@ export default function HeroStage({
     // carries the copy off, and only then does it scroll away (after
     // dezvolt.ai, his ask on 28 Oct).
     return (
-      <section ref={stage} className="relative h-[190vh] h-[190svh]">
+      <section ref={stage} data-hero-film className="relative h-[190vh] h-[190svh]">
         <div className="sticky top-0 flex h-[100vh] h-[100svh] items-center overflow-hidden pt-20">
           <HeroFilm />
           {content}
