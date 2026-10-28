@@ -22,6 +22,14 @@ export const srcFor = (name: string, width: number, ext: "avif" | "webp") => `${
 export const videoFor = (name: string, ext: "mp4" | "webm") => `${BASE}/${name}.${ext}`;
 
 export const MEDIA = {
+  hero: {
+    name: "hero",
+    video: "hero",
+    widths: [1280, 2560],
+    width: 2560,
+    height: 1429,
+    alt: "Recepția unei clinici dentare noaptea, după închidere: pe birou, un telefon primește un apel",
+  },
   clinica: {
     name: "clinica",
     video: "clinica",

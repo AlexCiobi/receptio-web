@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
-import { VERTICALS } from "@/components/hero/verticals";
 import ChannelFlow from "@/components/flow/ChannelFlow";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import HfPicture from "@/components/media/HfPicture";
@@ -54,7 +53,7 @@ function CheckIcon({ size = 14 }: { size?: number }) {
    HERO — scroll-driven exploded phone
 ───────────────────────────────────────────── */
 function Hero() {
-  return <HeroStage />;
+  return <HeroStage film />;
 }
 
 /* ─────────────────────────────────────────────
@@ -665,7 +664,7 @@ function BottomCTA() {
 ───────────────────────────────────────────── */
 export default function HomePage() {
   return (
-    <PageShell teardown business={VERTICALS.general.business} script={[...VERTICALS.general.script]}>
+    <PageShell>
       <Hero />
       <ProblemSection />
       <ChannelFlow />
