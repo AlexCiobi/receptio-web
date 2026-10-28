@@ -5,12 +5,10 @@ import HfPicture from "./HfPicture";
 import { srcFor, videoFor, type Loop } from "./higgsfield";
 
 /**
- * A still that comes alive: the photo is always there, and on a wide screen
- * its 5-second loop plays over it while it is in view.
- *
- * Phones and anyone who asked the system for less motion keep the photo: the
- * clips are ~1 MB each, and the 3D phone behind the page already costs them
- * enough.
+ * A still that comes alive: the photo is always there, and its 5-second loop
+ * plays over it while it is in view. Phones too since 28 Oct (he wanted the
+ * films on his phone; the loops are 70-250 KB). Only visitors who asked the
+ * system for less motion keep the photo.
  */
 export default function LoopVideo({
   loop,
@@ -30,7 +28,7 @@ export default function LoopVideo({
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const query = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const update = () => setAllowed(query.matches);
     update();
     query.addEventListener("change", update);
@@ -45,6 +43,9 @@ export default function LoopVideo({
         if (entry.isIntersecting) setNear(true);
         const v = video.current;
         if (!v) return;
+        // iOS plays inline only a video that is muted when play() is called;
+        // React sets muted as a property, so set it here too.
+        v.muted = true;
         if (entry.isIntersecting) v.play().catch(() => {});
         else v.pause();
       },

@@ -8,8 +8,8 @@ import { MEDIA, srcFor, videoFor } from "../media/higgsfield";
  * The homepage opens on film, not on the 3D headset (28 Oct, after
  * dezvolt.ai): a clinic after closing time, nobody at the desk, and the
  * phone lighting up with a call. The still is the poster and is all that
- * phones and reduced-motion visitors get; it is in the first screen, so it
- * loads eagerly.
+ * reduced-motion visitors get (phones get the film too since 28 Oct); it is
+ * in the first screen, so it loads eagerly.
  */
 export default function HeroFilm() {
   const [film, setFilm] = useState(false);
@@ -17,7 +17,7 @@ export default function HeroFilm() {
   const still = MEDIA.hero;
 
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const query = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const update = () => setFilm(query.matches);
     update();
     query.addEventListener("change", update);

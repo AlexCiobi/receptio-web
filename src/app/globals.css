@@ -277,7 +277,7 @@ html {
 }
 
 /* ====== HERO FILM ======
-   Phones get the still instead of the video; a slow push-in keeps it from
+   Until the film starts on a phone, a slow push-in keeps the still from
    looking frozen. Nothing moves for prefers-reduced-motion. */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .hero-still { animation: hero-push 18s var(--ease) both; }
