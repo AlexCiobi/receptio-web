@@ -1,7 +1,6 @@
 import { ReactNode } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import Background from "./Background";
 import TeardownMount from "./hero/TeardownMount";
 import VerticalSceneMount from "./hero/VerticalSceneMount";
 import type { SceneKey } from "./hero/verticalScenes";
@@ -27,7 +26,6 @@ export default function PageShell({
 }) {
   return (
     <>
-      <Background />
       {teardown && <TeardownMount business={business} script={script} object={object} />}
       {scene && <VerticalSceneMount scene={scene} />}
       <Navbar />

@@ -9,6 +9,8 @@ type LogoProps = {
 
 /**
  * Receptio wordmark: speech-bubble mark with a signal arc, plus the name.
+ * Two tones since 28 Oct (not all white, his call): bubble and "recept" in
+ * the text colour, signal arc and "io" in grey.
  * Inline SVG so it stays crisp at any size, inherits the theme, and costs
  * ~2 KB instead of the 1 MB raster it replaces.
  */
@@ -30,12 +32,12 @@ export default function Logo({ height = 36, className = "", muted = false }: Log
       {/* signal arc */}
       <path
         d="M7.5 15.5a13.5 13.5 0 0 1 12-8"
-        stroke="var(--brand, #FFFFFF)"
+        stroke="var(--logo-grey, #A1A1AA)"
         strokeWidth="2.6"
         strokeLinecap="round"
       />
       {/* arc endpoint nub */}
-      <rect x="4" y="15" width="5" height="8" rx="2.5" fill="var(--brand, #FFFFFF)" />
+      <rect x="4" y="15" width="5" height="8" rx="2.5" fill="var(--logo-grey, #A1A1AA)" />
       {/* speech bubble */}
       <path
         d="M14 14.5a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-4.2l-3.4 4.2a.6.6 0 0 1-1.05-.38V25.5H18a4 4 0 0 1-4-4v-7Z"
@@ -56,7 +58,7 @@ export default function Logo({ height = 36, className = "", muted = false }: Log
         fontWeight="600"
         letterSpacing="-0.4"
       >
-        receptio
+        recept<tspan fill="var(--logo-grey, #A1A1AA)">io</tspan>
       </text>
     </svg>
   );
