@@ -67,14 +67,15 @@ export default function LoopVideo({
           poster={srcFor(loop.name, loop.widths[0], "webp")}
           muted
           autoPlay
+          disablePictureInPicture
           loop
           playsInline
           preload="metadata"
           aria-hidden="true"
           onPlaying={() => setPlaying(true)}
         >
-          <source src={videoFor(loop.video, "webm")} type="video/webm" />
           <source src={videoFor(loop.video, "mp4")} type="video/mp4" />
+          <source src={videoFor(loop.video, "webm")} type="video/webm" />
         </video>
       )}
     </div>

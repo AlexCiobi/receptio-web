@@ -48,12 +48,13 @@ export default function HeroFilm() {
           poster={srcFor(still.name, still.widths[1], "webp")}
           muted
           autoPlay
+          disablePictureInPicture
           loop
           playsInline
           preload="auto"
         >
-          <source src={videoFor(still.video, "webm")} type="video/webm" />
           <source src={videoFor(still.video, "mp4")} type="video/mp4" />
+          <source src={videoFor(still.video, "webm")} type="video/webm" />
         </video>
       )}
       {/* Dark enough for white type anywhere on it, and it ends in the page's
