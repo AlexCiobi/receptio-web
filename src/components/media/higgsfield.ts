@@ -84,4 +84,33 @@ export const MEDIA = {
     height: 1072,
     alt: "Patroana unui salon se uită liniștită la telefon după închidere, seara",
   },
+  // His own AI images for the four smaller module cards (28 Oct).
+  modulWhatsapp: {
+    name: "modul-whatsapp",
+    widths: [480, 800],
+    width: 800,
+    height: 450,
+    alt: "Mâini care țin un telefon cu o conversație de WhatsApp deschisă",
+  },
+  modulChat: {
+    name: "modul-chat",
+    widths: [480, 800],
+    width: 800,
+    height: 500,
+    alt: "Fereastră de chat deschisă peste pagina unui magazin online",
+  },
+  modulReview: {
+    name: "modul-review",
+    widths: [480, 800],
+    width: 800,
+    height: 533,
+    alt: "Telefon cu formularul de recenzie Google și cinci stele",
+  },
+  modulEmail: {
+    name: "modul-email",
+    widths: [480, 800],
+    width: 800,
+    height: 456,
+    alt: "Mâini pe tastatura unui laptop din care pleacă emailuri",
+  },
 } satisfies Record<string, Still | Loop>;

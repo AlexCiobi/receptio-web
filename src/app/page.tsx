@@ -341,6 +341,7 @@ function Modules() {
     {
       Icon: MessageCircle,
       name: "WhatsApp Business",
+      media: MEDIA.modulWhatsapp,
       desc: "Răspunde instant pe WhatsApp. Programări, întrebări, remindere, toate automat.",
       features: ["Răspunsuri instant", "Remindere automate"],
       span: "",
@@ -349,6 +350,7 @@ function Modules() {
     {
       Icon: Globe,
       name: "Chat pe site",
+      media: MEDIA.modulChat,
       desc: "Widget de chat integrat pe site-ul tău. Vizitatorii primesc răspuns în secunde.",
       features: ["Fereastră în culorile tale", "Date de contact salvate"],
       span: "",
@@ -357,6 +359,7 @@ function Modules() {
     {
       Icon: Star,
       name: "Răspunsuri review-uri",
+      media: MEDIA.modulReview,
       desc: "Răspunsuri personalizate la review-urile de pe Google, automat.",
       features: ["Google Business", "Ton personalizat"],
       span: "",
@@ -365,6 +368,7 @@ function Modules() {
     {
       Icon: Mail,
       name: "Emailuri automate",
+      media: MEDIA.modulEmail,
       desc: "Confirmări, remindere și follow-up-uri trimise automat prin email.",
       features: ["Confirmări automate", "Follow-up-uri"],
       span: "",
@@ -468,12 +472,21 @@ function Modules() {
             {modules.slice(1).map((mod) => (
               <div
                 key={mod.name}
-                className="flex flex-col gap-3 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-1"
+                className="flex flex-col gap-3 p-6 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
                 style={{
                   background: "var(--surface)",
                   border: "1px solid var(--border)",
                 }}
               >
+                {mod.media && (
+                  <div className="-mx-6 -mt-6 mb-1 overflow-hidden">
+                    <HfPicture
+                      still={mod.media}
+                      sizes="(min-width: 768px) 280px, 100vw"
+                      className="block h-auto w-full aspect-[16/10] object-cover"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span style={{ color: "var(--brand-light)" }}>
                     <mod.Icon size={20} strokeWidth={1.75} />
