@@ -9,8 +9,8 @@ type LogoProps = {
 
 /**
  * Receptio wordmark: speech-bubble mark with a signal arc, plus the name.
- * Two tones since 28 Oct (not all white, his call): bubble and "recept" in
- * the text colour, signal arc and "io" in grey.
+ * Two tones since 28 Oct (not all white, his call): the whole word and the
+ * bubble in the text colour, the signal arc and the dot of the i in grey.
  * Inline SVG so it stays crisp at any size, inherits the theme, and costs
  * ~2 KB instead of the 1 MB raster it replaces.
  */
@@ -58,8 +58,12 @@ export default function Logo({ height = 36, className = "", muted = false }: Log
         fontWeight="600"
         letterSpacing="-0.4"
       >
-        recept<tspan fill="var(--logo-grey, #A1A1AA)">io</tspan>
+        receptıo
       </text>
+      {/* The tittle of the i, drawn on its own so it can be grey: the word
+          is set with a dotless ı. Placed from Bricolage Grotesque's metrics
+          at 21px (i ascent 15.39, ı ascent 10.98, stem centre x 110.55). */}
+      <circle cx="110.55" cy="12.6" r="1.5" fill="var(--logo-grey, #A1A1AA)" />
     </svg>
   );
 }
