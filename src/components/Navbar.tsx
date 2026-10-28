@@ -36,6 +36,8 @@ export default function Navbar() {
   }, [pathname]);
 
   const clear = overFilm && !menuOpen;
+  // Graphite (#27272A), not the page's black: a black bar on a black page
+  // read as no bar at all (28 Oct, his call).
   const glass = "blur(30px) saturate(1.4)";
 
   return (
@@ -44,13 +46,13 @@ export default function Navbar() {
         clear
           ? "py-5 bg-transparent"
           : scrolled
-            ? "py-2.5 bg-[rgba(10,10,12,0.9)] shadow-[0_8px_40px_rgba(0,0,0,0.45)]"
-            : "py-3.5 bg-[rgba(12,12,14,0.55)]"
+            ? "py-2.5 bg-[rgba(39,39,42,0.94)] shadow-[0_8px_40px_rgba(0,0,0,0.45)]"
+            : "py-3.5 bg-[rgba(39,39,42,0.86)]"
       }`}
       style={{
         backdropFilter: clear ? "none" : glass,
         WebkitBackdropFilter: clear ? "none" : glass,
-        borderBottom: `1px solid ${clear ? "transparent" : "rgba(255,255,255,0.08)"}`,
+        borderBottom: `1px solid ${clear ? "transparent" : "rgba(255,255,255,0.1)"}`,
       }}
     >
       <Link href="/" className="flex items-center hover:scale-[1.02] transition-transform">
@@ -108,7 +110,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="absolute top-full left-0 right-0 h-[calc(100dvh-100%)] overflow-y-auto bg-[#0C0C0E] p-6 flex flex-col gap-3 md:hidden">
+        <div className="absolute top-full left-0 right-0 h-[calc(100dvh-100%)] overflow-y-auto bg-[#27272A] p-6 flex flex-col gap-3 md:hidden">
           {[
             { href: "/proces", label: "Cum funcționează" },
             { href: "/industrii", label: "Industrii" },
