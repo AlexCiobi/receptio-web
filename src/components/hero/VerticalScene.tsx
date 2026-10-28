@@ -38,7 +38,7 @@ type FloaterProps = {
   /** Seconds offset so the group never moves in lockstep. */
   phase: number;
   drift: number;
-  progress: number;
+  progress: React.RefObject<number>;
   reduced: boolean;
   children: React.ReactNode;
 };
@@ -63,7 +63,7 @@ function Floater({
     ref.current.position.set(
       position[0] + Math.sin(t * 0.35) * 0.12,
       // Parallax: each object rises at its own rate as the page scrolls.
-      position[1] + Math.cos(t * 0.28) * 0.16 + progress * drift,
+      position[1] + Math.cos(t * 0.28) * 0.16 + progress.current * drift,
       position[2],
     );
   });
@@ -105,27 +105,39 @@ function Rig({ reduced }: { reduced: boolean }) {
  * Measured against the viewport rather than total page height: these props
  * belong to the hero, and page length varies per niche, so a page-progress
  * fraction would leave them hanging over the cards on a short page.
+ *
+ * It used to be React state set on every scroll frame, which re-rendered the
+ * whole Canvas tree (lights, environment, props) dozens of times a second:
+ * the industry pages stuttered on scroll (28 Oct, p50 50 ms a frame on
+ * /clinici). Now the value lives in a ref the props read inside useFrame,
+ * the layer's opacity is written straight to the element, and React hears
+ * only when the hero is fully gone, to stop rendering.
  */
-function useHeroExit() {
-  const [exit, setExit] = useState(0);
+function useHeroExit(fade: number) {
+  const layer = useRef<HTMLDivElement>(null);
+  const exit = useRef(0);
+  const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    let frame = 0;
-    let last = -1;
-    const tick = () => {
-      const span = window.innerHeight * 0.72;
-      const next = Math.min(1, Math.max(0, window.scrollY / span));
-      if (Math.abs(next - last) > 0.004) {
-        last = next;
-        setExit(next);
+    const update = () => {
+      const next = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.72)));
+      exit.current = next;
+      if (layer.current) {
+        layer.current.style.opacity = String(fade * (1 - next));
+        layer.current.style.visibility = next >= 1 ? "hidden" : "visible";
       }
-      frame = requestAnimationFrame(tick);
+      setGone(next >= 1);
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [fade]);
 
-  return exit;
+  return { layer, exit, gone };
 }
 
 function useMedia(query: string) {
@@ -146,9 +158,9 @@ function useMedia(query: string) {
 
 export default function VerticalScene({ scene }: { scene: SceneKey }) {
   const config = VERTICAL_SCENES[scene];
-  const exit = useHeroExit();
   const wide = useMedia("(min-width: 1024px)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)") ?? false;
+  const { layer, exit, gone } = useHeroExit(wide ? 1 : 0.3);
 
   if (wide === null) return null;
 
@@ -170,18 +182,15 @@ export default function VerticalScene({ scene }: { scene: SceneKey }) {
 
   return (
     <div
+      ref={layer}
+      // Opacity and visibility are written by useHeroExit as the page
+      // scrolls; hidden once faded, off the compositor rather than an
+      // invisible full-screen layer over the content.
       className="teardown-layer pointer-events-none fixed inset-0 z-[2]"
       aria-hidden
-      style={{
-        opacity: (wide ? 1 : 0.3) * (1 - exit),
-        // Off the compositor entirely once faded, rather than an invisible
-        // full-screen layer sitting over the content.
-        visibility: exit >= 1 ? "hidden" : "visible",
-        transition: "opacity 200ms linear",
-      }}
     >
       <Canvas
-        frameloop={exit >= 1 ? "never" : "always"}
+        frameloop={gone ? "never" : "always"}
         dpr={wide ? [1, 1.6] : [1, 1.25]}
         camera={{ position: [0, 0, wide ? 9.4 : 10.5], fov: 32 }}
         gl={{ antialias: true, alpha: true }}
