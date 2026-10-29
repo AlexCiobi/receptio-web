@@ -6,12 +6,12 @@ import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 
 import {
+  Capsule,
   Cloche,
   Comb,
   Cross,
   Fork,
   Gear,
-  Mirror,
   SalonMirror,
   Scissors,
   Tooth,
@@ -80,7 +80,7 @@ function objectsFor(key: SceneKey, accent: string) {
     case "restaurante":
       return [<Cloche key="c" accent={accent} />, <WineGlass key="w" accent={accent} />, <Fork key="f" />];
     case "clinici":
-      return [<Tooth key="t" accent={accent} />, <Cross key="x" accent={accent} />, <Mirror key="m" accent={accent} />];
+      return [<Tooth key="t" accent={accent} />, <Cross key="x" accent={accent} />, <Capsule key="p" accent={accent} />];
     case "saloane":
       return [<Scissors key="s" accent={accent} />, <SalonMirror key="m" accent={accent} />, <Comb key="c" />];
     case "service-auto":
@@ -160,7 +160,11 @@ export default function VerticalScene({ scene }: { scene: SceneKey }) {
   const config = VERTICAL_SCENES[scene];
   const wide = useMedia("(min-width: 1024px)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)") ?? false;
-  const { layer, exit, gone } = useHeroExit(wide ? 1 : 0.3);
+  // The clinic's phone layout keeps its objects in the empty bands above the
+  // headline and under the buttons, so they can show at full strength; the
+  // other verticals still sit behind the copy, dimmed.
+  const clear = scene === "clinici";
+  const { layer, exit, gone } = useHeroExit(wide ? 1 : clear ? 0.95 : 0.3);
 
   if (wide === null) return null;
 
@@ -173,6 +177,12 @@ export default function VerticalScene({ scene }: { scene: SceneKey }) {
         { position: [2.4, 0.5, 0], scale: 0.95, drift: -3.2 },
         { position: [3.5, -1.3, -0.5], scale: 0.98, drift: -2.1 },
         { position: [1.35, -1.7, -0.1], scale: 0.85, drift: -4.0 },
+      ]
+    : clear
+    ? [
+        { position: [0.72, -2.3, 0], scale: 0.62, drift: -2.4 },
+        { position: [-0.82, -2.45, -0.3], scale: 0.5, drift: -1.6 },
+        { position: [0.85, 1.9, -0.2], scale: 0.5, drift: -3.0 },
       ]
     : [
         { position: [0.5, -0.6, 0], scale: 0.95, drift: -2.4 },

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -109,78 +110,197 @@ export function Fork() {
 
 /* ----------------------------------------------------------------- clinic */
 
+/*
+ * Redone on 29 Oct (his ask: the first set looked unfinished, a ball on two
+ * cones, a flat box cross and a stick mirror). Now one smooth surface per
+ * object, modelled rather than stacked: a glazed ceramic molar, a frosted
+ * glass cross with real bevels, a two-tone capsule.
+ */
+
+/** Smooth step, 0 below a, 1 above b. */
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** A molar crown: a sphere pressed into shape, four cusps and a groove on
+ *  top, narrowing into the neck underneath. */
+function crownGeometry() {
+  const g = new THREE.SphereGeometry(0.5, 72, 56);
+  const pos = g.attributes.position;
+  const v = new THREE.Vector3();
+  const cusps = [
+    [0.2, 0.17],
+    [-0.2, 0.17],
+    [0.2, -0.17],
+    [-0.2, -0.17],
+  ];
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    let { x, y, z } = v;
+    // squarer and a little flatter than a ball
+    x *= 1.08;
+    z *= 0.92;
+    y *= 0.82;
+    const top = smooth(0.05, 0.4, y);
+    let lift = 0;
+    for (const [cx, cz] of cusps) lift += 0.09 * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / 0.018);
+    const groove = 0.06 * Math.exp(-(x * x) / 0.006) * smooth(-0.25, 0.25, 0.25 - Math.abs(z));
+    y += top * (lift - groove);
+    // the neck
+    const neck = 1 - 0.28 * smooth(0, -0.4, y);
+    x *= neck;
+    z *= neck;
+    pos.setXYZ(i, x, y, z);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+/** A root: a capsule that tapers to a rounded tip. */
+function rootGeometry() {
+  const g = new THREE.CapsuleGeometry(0.15, 0.62, 12, 28);
+  const pos = g.attributes.position;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const k = 0.42 + 0.58 * smooth(-0.46, 0.3, v.y);
+    // a slight inward curl towards the tip
+    pos.setXYZ(i, v.x * k + 0.05 * smooth(0.1, -0.46, v.y), v.y, v.z * k);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
 export function Tooth({ accent }: { accent: string }) {
+  const { crown, root } = useMemo(() => ({ crown: crownGeometry(), root: rootGeometry() }), []);
+  const ceramic = (
+    <meshPhysicalMaterial
+      color="#f7f8fa"
+      roughness={0.2}
+      clearcoat={1}
+      clearcoatRoughness={0.06}
+      sheen={0.5}
+      sheenColor={accent}
+      sheenRoughness={0.4}
+    />
+  );
   return (
-    <group>
-      {/* crown */}
-      <mesh position={[0, 0.28, 0]}>
-        <sphereGeometry args={[0.52, 28, 22]} />
-        <meshPhysicalMaterial
-          color="#f4f1ff"
-          roughness={0.24}
-          clearcoat={0.9}
-          clearcoatRoughness={0.1}
-        />
+    <group rotation={[0.25, 0, 0]}>
+      <mesh geometry={crown} position={[0, 0.2, 0]}>
+        {ceramic}
       </mesh>
-      {/* two roots */}
-      {[-0.2, 0.2].map((x) => (
-        <mesh key={x} position={[x, -0.42, 0]} rotation={[0, 0, x > 0 ? -0.22 : 0.22]}>
-          <coneGeometry args={[0.17, 0.72, 20]} />
-          <meshPhysicalMaterial color="#e6e1f5" roughness={0.35} clearcoat={0.6} />
+      {[-1, 1].map((side) => (
+        <mesh
+          key={side}
+          geometry={root}
+          position={[side * 0.2, -0.38, 0]}
+          rotation={[0, side > 0 ? Math.PI : 0, side * -0.16]}
+        >
+          {ceramic}
         </mesh>
       ))}
-      {/* the "clean" glint */}
-      <mesh position={[-0.2, 0.44, 0.42]}>
-        <circleGeometry args={[0.09, 18]} />
-        <meshBasicMaterial color={accent} transparent opacity={0.75} />
-      </mesh>
     </group>
   );
+}
+
+/** Outline of a plus with rounded outer corners, centred on the origin. */
+function plusShape(arm: number, half: number, r: number) {
+  const s = new THREE.Shape();
+  // corners of the twelve-sided outline, clockwise from the top-left of the top arm
+  const pts: [number, number][] = [
+    [-half, arm], [half, arm], [half, half], [arm, half], [arm, -half], [half, -half],
+    [half, -arm], [-half, -arm], [-half, -half], [-arm, -half], [-arm, half], [-half, half],
+  ];
+  const outer = new Set([0, 1, 3, 4, 6, 7, 9, 10]);
+  pts.forEach((p, i) => {
+    const prev = pts[(i + pts.length - 1) % pts.length];
+    const next = pts[(i + 1) % pts.length];
+    const rr = outer.has(i) ? r : r * 0.6;
+    const toward = (a: [number, number], b: [number, number]) => {
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy);
+      return [a[0] + (dx / len) * rr, a[1] + (dy / len) * rr] as const;
+    };
+    const [ax, ay] = toward(p, prev);
+    const [bx, by] = toward(p, next);
+    if (i === 0) s.moveTo(ax, ay);
+    else s.lineTo(ax, ay);
+    s.quadraticCurveTo(p[0], p[1], bx, by);
+  });
+  s.closePath();
+  return s;
 }
 
 export function Cross({ accent }: { accent: string }) {
+  const geometry = useMemo(() => {
+    const g = new THREE.ExtrudeGeometry(plusShape(0.5, 0.17, 0.08), {
+      depth: 0.16,
+      bevelEnabled: true,
+      bevelThickness: 0.07,
+      bevelSize: 0.06,
+      bevelSegments: 10,
+      curveSegments: 16,
+    });
+    g.center();
+    return g;
+  }, []);
   return (
     <group>
-      <RoundedBox args={[0.9, 0.3, 0.16]} radius={0.06} smoothness={4}>
-        <meshStandardMaterial
+      <mesh geometry={geometry}>
+        <meshPhysicalMaterial
           color={accent}
+          transmission={0.85}
+          thickness={0.5}
+          roughness={0.22}
+          ior={1.45}
+          attenuationColor={accent}
+          attenuationDistance={0.6}
+          clearcoat={1}
+          clearcoatRoughness={0.05}
           emissive={accent}
-          emissiveIntensity={0.4}
-          metalness={0.3}
-          roughness={0.35}
+          emissiveIntensity={0.18}
         />
-      </RoundedBox>
-      <RoundedBox args={[0.3, 0.9, 0.16]} radius={0.06} smoothness={4}>
-        <meshStandardMaterial
-          color={accent}
-          emissive={accent}
-          emissiveIntensity={0.4}
-          metalness={0.3}
-          roughness={0.35}
-        />
-      </RoundedBox>
+      </mesh>
     </group>
   );
 }
 
-/** Dental mirror: the small round mirror on a handle. */
-export function Mirror({ accent }: { accent: string }) {
+/** A two-tone capsule, glazed: reads "clinic" from every angle as it turns
+ *  (a flat sparkle tried first looked like a shard edge-on). */
+export function Capsule({ accent }: { accent: string }) {
+  const half = useMemo(() => {
+    const pts: THREE.Vector2[] = [];
+    const r = 0.26;
+    const body = 0.36;
+    for (let i = 0; i <= 16; i++) {
+      const a = (i / 16) * (Math.PI / 2);
+      pts.push(new THREE.Vector2(Math.sin(a) * r, -body - Math.cos(a) * r));
+    }
+    pts.push(new THREE.Vector2(r, 0));
+    return new THREE.LatheGeometry(pts, 48);
+  }, []);
   return (
-    <group>
-      <mesh rotation={[0, 0, 0.4]}>
-        <cylinderGeometry args={[0.035, 0.045, 1.3, 14]} />
-        <meshStandardMaterial color={STEEL} metalness={1} roughness={0.2} />
+    <group rotation={[0, 0, 0.6]}>
+      <mesh geometry={half}>
+        <meshPhysicalMaterial color="#f7f8fa" roughness={0.18} clearcoat={1} clearcoatRoughness={0.05} />
       </mesh>
-      <group position={[0.3, 0.72, 0]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.28, 0.28, 0.05, 28]} />
-          <meshStandardMaterial color={STEEL} metalness={1} roughness={0.15} />
-        </mesh>
-        <mesh position={[0, 0, 0.03]}>
-          <circleGeometry args={[0.24, 28]} />
-          <meshStandardMaterial color={accent} metalness={1} roughness={0.04} />
-        </mesh>
-      </group>
+      <mesh geometry={half} rotation={[Math.PI, 0, 0]}>
+        <meshPhysicalMaterial
+          color={accent}
+          roughness={0.16}
+          clearcoat={1}
+          clearcoatRoughness={0.05}
+          emissive={accent}
+          emissiveIntensity={0.12}
+        />
+      </mesh>
+      {/* the seam */}
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.262, 0.013, 10, 48]} />
+        <meshStandardMaterial color="#0f3b36" roughness={0.5} />
+      </mesh>
     </group>
   );
 }
