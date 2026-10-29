@@ -33,7 +33,7 @@ import { VERTICAL_SCENES, type SceneKey } from "./verticalScenes";
 type FloaterProps = {
   position: [number, number, number];
   scale: number;
-  /** Radians per second, per axis. */
+  /** Sway rate per axis (radians per second / 4). */
   spin: [number, number, number];
   /** Seconds offset so the group never moves in lockstep. */
   phase: number;
@@ -59,7 +59,13 @@ function Floater({
     if (!ref.current) return;
     const t = reduced ? 0 : state.clock.elapsedTime + phase;
 
-    ref.current.rotation.set(spin[0] * t, spin[1] * t, spin[2] * t);
+    // A sway, not a tumble: flat things (a fork, a comb, a wrench) turned
+    // edge-on read as a line, so each axis swings within ±35° of facing us.
+    ref.current.rotation.set(
+      Math.sin(t * spin[0] * 4) * 0.35,
+      Math.sin(t * spin[1] * 4) * 0.6,
+      Math.sin(t * spin[2] * 4) * 0.2,
+    );
     ref.current.position.set(
       position[0] + Math.sin(t * 0.35) * 0.12,
       // Parallax: each object rises at its own rate as the page scrolls.
@@ -78,13 +84,13 @@ function Floater({
 function objectsFor(key: SceneKey, accent: string) {
   switch (key) {
     case "restaurante":
-      return [<Cloche key="c" accent={accent} />, <WineGlass key="w" accent={accent} />, <Fork key="f" />];
+      return [<Cloche key="c" accent={accent} />, <WineGlass key="w" />, <Fork key="f" />];
     case "clinici":
       return [<Tooth key="t" accent={accent} />, <Cross key="x" accent={accent} />, <Capsule key="p" accent={accent} />];
     case "saloane":
-      return [<Scissors key="s" accent={accent} />, <SalonMirror key="m" accent={accent} />, <Comb key="c" />];
+      return [<Scissors key="s" accent={accent} />, <SalonMirror key="m" />, <Comb key="c" accent={accent} />];
     case "service-auto":
-      return [<Gear key="g" accent={accent} />, <Tyre key="t" />, <Wrench key="w" accent={accent} />];
+      return [<Gear key="g" accent={accent} />, <Tyre key="t" accent={accent} />, <Wrench key="w" />];
   }
 }
 
@@ -160,34 +166,27 @@ export default function VerticalScene({ scene }: { scene: SceneKey }) {
   const config = VERTICAL_SCENES[scene];
   const wide = useMedia("(min-width: 1024px)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)") ?? false;
-  // The clinic's phone layout keeps its objects in the empty bands above the
-  // headline and under the buttons, so they can show at full strength; the
-  // other verticals still sit behind the copy, dimmed.
-  const clear = scene === "clinici";
-  const { layer, exit, gone } = useHeroExit(wide ? 1 : clear ? 0.95 : 0.3);
+
+  const { layer, exit, gone } = useHeroExit(wide ? 1 : 0.95);
 
   if (wide === null) return null;
 
   const items = objectsFor(scene, config.accent);
 
   // Wide: the objects sit in the right-hand column beside the copy.
-  // Narrow: centred and quieter, behind the text.
+  // Narrow: around the copy, not behind it.
   const layout: { position: [number, number, number]; scale: number; drift: number }[] = wide
     ? [
         { position: [2.4, 0.5, 0], scale: 0.95, drift: -3.2 },
         { position: [3.5, -1.3, -0.5], scale: 0.98, drift: -2.1 },
         { position: [1.35, -1.7, -0.1], scale: 0.85, drift: -4.0 },
       ]
-    : clear
-    ? [
+    : // phone: in the empty bands above the headline and under the buttons,
+      // not behind the copy (29 Oct)
+      [
         { position: [0.72, -2.3, 0], scale: 0.62, drift: -2.4 },
         { position: [-0.82, -2.45, -0.3], scale: 0.5, drift: -1.6 },
         { position: [0.85, 1.9, -0.2], scale: 0.5, drift: -3.0 },
-      ]
-    : [
-        { position: [0.5, -0.6, 0], scale: 0.95, drift: -2.4 },
-        { position: [-1.5, -2.2, -0.9], scale: 0.85, drift: -1.6 },
-        { position: [1.7, -3.2, -0.4], scale: 0.75, drift: -3.0 },
       ];
 
   return (
