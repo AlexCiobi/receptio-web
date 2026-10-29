@@ -45,7 +45,13 @@ function Floater({
   useFrame((state) => {
     if (!ref.current) return;
     const t = reduced ? 0 : state.clock.elapsedTime + phase;
-    ref.current.rotation.set(spin[0] * t, spin[1] * t, spin[2] * t);
+    // A sway, not a tumble (as in VerticalScene): flat things turned
+    // edge-on read as a line.
+    ref.current.rotation.set(
+      Math.sin(t * spin[0] * 4) * 0.35,
+      Math.sin(t * spin[1] * 4) * 0.6,
+      Math.sin(t * spin[2] * 4) * 0.2,
+    );
     ref.current.position.set(
       position[0] + Math.sin(t * 0.35) * 0.12,
       position[1] + Math.cos(t * 0.28) * 0.16 + exit * drift,
@@ -126,10 +132,12 @@ export default function IndustryScene({
         { position: [3.5, -1.3, -0.5], scale: 0.95, drift: -2.1 },
         { position: [1.35, -1.7, -0.1], scale: 0.8, drift: -4.0 },
       ]
-    : [
-        { position: [0.5, -0.6, 0], scale: 0.95, drift: -2.4 },
-        { position: [-1.5, -2.2, -0.9], scale: 0.8, drift: -1.6 },
-        { position: [1.7, -3.2, -0.4], scale: 0.7, drift: -3.0 },
+    : // phone: in the empty bands above the headline and under the buttons,
+      // not behind the copy (29 Oct)
+      [
+        { position: [0.72, -2.3, 0], scale: 0.62, drift: -2.4 },
+        { position: [-0.82, -2.45, -0.3], scale: 0.5, drift: -1.6 },
+        { position: [0.85, 1.9, -0.2], scale: 0.5, drift: -3.0 },
       ];
 
   return (
@@ -137,7 +145,7 @@ export default function IndustryScene({
       className="teardown-layer pointer-events-none fixed inset-0 z-[2]"
       aria-hidden
       style={{
-        opacity: (wide ? 1 : 0.5) * (1 - exit),
+        opacity: (wide ? 1 : 0.95) * (1 - exit),
         visibility: exit >= 1 ? "hidden" : "visible",
         transition: "opacity 200ms linear",
       }}

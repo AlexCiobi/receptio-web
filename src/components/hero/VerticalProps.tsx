@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { CHROME, Glaze, Polished, bevelled, smooth, smoothProfile, turned } from "./propKit";
 
 /**
  * Objects from each vertical's own world.
@@ -17,50 +18,6 @@ import * as THREE from "three";
  * turned profile (lathe), in materials that behave like the real thing:
  * polished steel, glazed ceramic, glass, acrylic, rubber.
  */
-
-/* ---------------------------------------------------------------- shared */
-
-const CHROME = "#e4e4e7";
-
-/** An outline extruded with rounded edges, centred on the origin. */
-function bevelled(shape: THREE.Shape, depth: number, bevel: number, segments = 6) {
-  const g = new THREE.ExtrudeGeometry(shape, {
-    depth,
-    bevelEnabled: true,
-    bevelThickness: bevel,
-    bevelSize: bevel * 0.8,
-    bevelSegments: segments,
-    curveSegments: 24,
-  });
-  g.center();
-  return g;
-}
-
-/** A profile turned around the Y axis. Points are [radius, height]. */
-function turned(points: [number, number][], segments = 64) {
-  return new THREE.LatheGeometry(
-    points.map(([r, y]) => new THREE.Vector2(r, y)),
-    segments,
-  );
-}
-
-/** A smooth profile through the given points (Catmull-Rom), for lathes. */
-function smoothProfile(points: [number, number][], samples = 60): [number, number][] {
-  const curve = new THREE.SplineCurve(points.map(([r, y]) => new THREE.Vector2(r, y)));
-  return curve.getPoints(samples).map((v) => [Math.max(0, v.x), v.y]);
-}
-
-function Polished({ color = CHROME, roughness = 0.12 }: { color?: string; roughness?: number }) {
-  // Brighter than the scene's default reflections: thin polished steel
-  // otherwise mirrors the black page and reads as a dark silhouette.
-  return <meshStandardMaterial color={color} metalness={1} roughness={roughness} envMapIntensity={1.8} />;
-}
-
-function Glaze({ color, roughness = 0.2 }: { color: string; roughness?: number }) {
-  return (
-    <meshPhysicalMaterial color={color} roughness={roughness} clearcoat={1} clearcoatRoughness={0.06} />
-  );
-}
 
 /* ------------------------------------------------------------- restaurant */
 
@@ -213,12 +170,6 @@ export function Fork() {
  * object, modelled rather than stacked: a glazed ceramic molar, a frosted
  * glass cross with real bevels, a two-tone capsule.
  */
-
-/** Smooth step, 0 below a, 1 above b. */
-const smooth = (a: number, b: number, x: number) => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
 
 /** A molar crown: a sphere pressed into shape, four cusps and a groove on
  *  top, narrowing into the neck underneath. */
