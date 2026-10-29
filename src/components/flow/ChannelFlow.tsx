@@ -1,16 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Check, Globe, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 
-// Only mount WebGL once the section is near the viewport.
-const FlowScene = dynamic(() => import("./FlowScene"), { ssr: false });
-
-const CHANNELS = [
-  { label: "Telefon", detail: "Sună la 21:40" },
-  { label: "WhatsApp", detail: "„Aveți liber joi?”" },
-  { label: "Chat pe site", detail: "Vizitator nou" },
+const CHANNELS: { label: string; detail: string; Icon: LucideIcon }[] = [
+  { label: "Telefon", detail: "Sună la 21:40", Icon: Phone },
+  { label: "WhatsApp", detail: "„Aveți liber joi?”", Icon: MessageCircle },
+  { label: "Chat pe site", detail: "Vizitator nou", Icon: Globe },
 ];
 
 const OUTCOMES = [
@@ -19,31 +15,100 @@ const OUTCOMES = [
   "Patronul anunțat dacă e urgent",
 ];
 
+/** One message every STEP seconds, the channels taking turns. The keyframes
+ *  live in globals.css (.flow-*); their timing comes from these numbers. */
+const STEP = 1.5;
+const CYCLE = STEP * CHANNELS.length;
+/** A message reaches the core 40% into its trip (see flow-in). */
+const ARRIVE = CYCLE * 0.4;
+
+type Beams = { width: number; height: number; inputs: string[]; outputs: string[] };
+type Point = [number, number];
+
+/** A cubic curve that leaves and enters along the flow's direction. */
+function curve([x1, y1]: Point, [x2, y2]: Point, horizontal: boolean) {
+  if (horizontal) {
+    const dx = (x2 - x1) * 0.55;
+    return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+  }
+  const dy = (y2 - y1) * 0.55;
+  return `M${x1},${y1} C${x1},${y1 + dy} ${x2},${y2 - dy} ${x2},${y2}`;
+}
+
+const timing = (delay: number, duration: number): CSSProperties => ({
+  animationDuration: `${duration}s`,
+  animationDelay: `${delay}s`,
+});
+
 /**
- * Three channels feeding one core, as a live 3D scene.
+ * Three channels feeding one core, then what the core does.
  *
- * This replaced a pre-rendered video: a paused video showed a black frame, the
- * text inside it could not be selected or translated, and it could not respond
- * to the pointer. The labels here are real DOM over the canvas, so they stay
- * crisp and readable at any size.
+ * Plain DOM and SVG since 29 Oct (it was a WebGL scene of rings and a
+ * faceted ball): the channel cards match the outcome cards, the beams are
+ * measured from the real cards so they always touch them, and on a phone the
+ * whole thing turns vertical instead of shrinking to the core alone.
  */
 export default function ChannelFlow() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  const [reduced, setReduced] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const core = useRef<HTMLDivElement>(null);
+  const coreCol = useRef<HTMLDivElement>(null);
+  const outList = useRef<HTMLDivElement>(null);
+  const inputs = useRef<(HTMLDivElement | null)[]>([]);
+  const outputs = useRef<(HTMLDivElement | null)[]>([]);
+  const [beams, setBeams] = useState<Beams | null>(null);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-    const node = wrap.current;
+    const node = root.current;
     if (!node) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { rootMargin: "220px", threshold: 0.05 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
+    const measure = () => {
+      const box = node.getBoundingClientRect();
+      const c = core.current?.getBoundingClientRect();
+      const list = outList.current?.getBoundingClientRect();
+      const col = coreCol.current?.getBoundingClientRect();
+      if (!c || !list || !col) return;
+      const horizontal = box.width >= 720;
+      const at = (r: DOMRect, fx: number, fy: number): Point => [
+        r.left - box.left + r.width * fx,
+        r.top - box.top + r.height * fy,
+      ];
+      const spread = (i: number) => (i - 1) * (horizontal ? 0.16 : 0.22);
+
+      const ins = inputs.current.map((el, i) => {
+        if (!el) return "";
+        const r = el.getBoundingClientRect();
+        return horizontal
+          ? curve(at(r, 1, 0.5), at(c, 0, 0.5 + spread(i)), true)
+          : curve(at(r, 0.5, 1), at(c, 0.5 + spread(i), 0), false);
+      });
+
+      const outs = outputs.current.map((el, i) => {
+        if (!el) return "";
+        const r = el.getBoundingClientRect();
+        return horizontal
+          ? curve(at(c, 1, 0.5 + spread(i)), at(r, 0, 0.5), true)
+          : // under the caption, so the wires do not cross it
+            curve(at(col, 0.5 + spread(i) * 0.4, 1), at(list, 0.5 + spread(i) * 0.6, 0), false);
+      });
+
+      setBeams({ width: box.width, height: box.height, inputs: ins, outputs: outs });
+    };
+
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(node);
+
+    // Animations run only while the section is on screen.
+    const seen = new IntersectionObserver(([entry]) => setLive(entry.isIntersecting), {
+      rootMargin: "120px",
+    });
+    seen.observe(node);
+
+    return () => {
+      resize.disconnect();
+      seen.disconnect();
+    };
   }, []);
 
   return (
@@ -60,91 +125,110 @@ export default function ChannelFlow() {
         </div>
 
         <div
-          ref={wrap}
-          className="relative overflow-hidden rounded-2xl border"
+          ref={root}
+          className={`flow-box relative overflow-hidden rounded-2xl border ${live ? "is-live" : ""}`}
           style={{
             borderColor: "var(--border)",
-            // Opaque on purpose: this section has its own 3D moment, and the
-            // page-wide teardown running behind it would collide with it.
             background:
-              "radial-gradient(ellipse 55% 60% at 50% 50%, rgba(255,255,255,0.096), transparent 70%), #0E0E10",
+              "radial-gradient(ellipse 45% 55% at 50% 50%, rgba(255,255,255,0.07), transparent 70%), #0E0E10",
           }}
         >
-          <div className="relative aspect-[4/3] md:aspect-[16/9] w-full md:min-h-[420px]">
-            {visible && (
-              <div className="absolute inset-0">
-                <FlowScene reduced={reduced} />
-              </div>
-            )}
+          <div className="flow-grid pointer-events-none absolute inset-0" aria-hidden />
 
-            {/* Labels are DOM, not textures: crisp, selectable, translatable.
-                Percentages match the emitters' world positions (y = +2, 0, -2
-                across a 5.14-unit tall frustum). */}
-            {/* On a phone the frame is too narrow for labels on both sides of
-                the core; they move into a plain list under the scene. */}
-            <div className="pointer-events-none absolute inset-0 hidden md:block">
-              {CHANNELS.map((c, i) => (
+          {beams && (
+            <svg
+              className="pointer-events-none absolute inset-0"
+              width={beams.width}
+              height={beams.height}
+              aria-hidden
+            >
+              {beams.inputs.map((d, i) => (
+                <g key={`in${i}`}>
+                  <path d={d} className="flow-wire" />
+                  <path d={d} pathLength={100} className="flow-pulse flow-in" style={timing(i * STEP, CYCLE)} />
+                </g>
+              ))}
+              {beams.outputs.map((d, i) => (
+                <g key={`out${i}`}>
+                  <path d={d} className="flow-wire" />
+                  <path
+                    d={d}
+                    pathLength={100}
+                    className="flow-pulse flow-out"
+                    style={timing(ARRIVE + i * 0.08, STEP)}
+                  />
+                </g>
+              ))}
+            </svg>
+          )}
+
+          <div className="relative grid gap-14 px-5 py-8 md:grid-cols-[250px_1fr_250px] md:items-center md:gap-6 md:px-10 md:py-12">
+            {/* channels */}
+            <div className="grid grid-cols-3 gap-2 md:grid-cols-1 md:gap-10">
+              {CHANNELS.map(({ label, detail, Icon }, i) => (
                 <div
-                  key={c.label}
-                  className="absolute left-[9%] max-w-[190px] -translate-y-1/2"
-                  style={{ top: `${[12, 50, 88][i]}%` }}
+                  key={label}
+                  ref={(el) => {
+                    inputs.current[i] = el;
+                  }}
+                  className="flow-card flex flex-col items-start gap-2 rounded-xl border px-3 py-3 md:flex-row md:items-center md:gap-3 md:px-3.5"
                 >
-                  <div className="ml-11 font-[family-name:var(--font-bricolage)] text-[16px] font-semibold text-white">
-                    {c.label}
-                  </div>
-                  <div className="ml-11 mt-0.5 text-[13px] text-[var(--text-dim)]">
-                    {c.detail}
-                  </div>
+                  <span className="flow-icon" style={timing(i * STEP, CYCLE)}>
+                    <Icon size={16} strokeWidth={2} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-[family-name:var(--font-bricolage)] text-[13px] font-semibold text-white md:text-[14.5px]">
+                      {label}
+                    </span>
+                    <span className="hidden text-[12.5px] text-[var(--text-dim)] md:block">{detail}</span>
+                  </span>
                 </div>
               ))}
+            </div>
 
-              <div className="absolute left-1/2 top-[74%] -translate-x-1/2 text-center">
+            {/* the core */}
+            <div ref={coreCol} className="flex flex-col items-center">
+              <div className="relative">
+                <span className="flow-halo" style={timing(ARRIVE, STEP)} aria-hidden />
+                <div className="flow-ring">
+                  <div
+                    ref={core}
+                    className="flow-core flex h-[104px] w-[104px] items-center justify-center md:h-[124px] md:w-[124px]"
+                  >
+                    {/* the Receptio mark, as in Logo.tsx */}
+                    <svg viewBox="2 5 34 28" fill="none" className="h-11 w-11 text-white md:h-[52px] md:w-[52px]" aria-hidden>
+                      <path d="M7.5 15.5a13.5 13.5 0 0 1 12-8" stroke="#A1A1AA" strokeWidth="2.6" strokeLinecap="round" />
+                      <rect x="4" y="15" width="5" height="8" rx="2.5" fill="#A1A1AA" />
+                      <path
+                        d="M14 14.5a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-4.2l-3.4 4.2a.6.6 0 0 1-1.05-.38V25.5H18a4 4 0 0 1-4-4v-7Z"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinejoin="round"
+                      />
+                      <circle cx="20.5" cy="18" r="1.35" fill="currentColor" />
+                      <circle cx="26.5" cy="18" r="1.35" fill="currentColor" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-5 text-center">
                 <div className="font-[family-name:var(--font-bricolage)] text-[15px] font-semibold text-white">
                   Un singur creier
                 </div>
-                <div className="mt-0.5 text-[12.5px] text-[var(--text-xdim)]">
-                  aceleași date, toate canalele
-                </div>
-              </div>
-
-              <div className="absolute right-[6%] top-1/2 flex w-[250px] -translate-y-1/2 flex-col gap-3">
-                {OUTCOMES.map((row) => (
-                  <div
-                    key={row}
-                    className="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px] text-white"
-                    style={{
-                      borderColor: "rgba(34,197,94,0.24)",
-                      background: "rgba(10,25,16,0.9)",
-                    }}
-                  >
-                    <Check size={15} strokeWidth={2.25} className="shrink-0 text-[var(--emerald)]" />
-                    {row}
-                  </div>
-                ))}
+                <div className="mt-0.5 text-[12.5px] text-[var(--text-xdim)]">aceleași date, toate canalele</div>
               </div>
             </div>
-          </div>
 
-          <div className="grid gap-5 border-t px-5 py-6 md:hidden" style={{ borderColor: "var(--border)" }}>
-            <div className="grid gap-3">
-              {CHANNELS.map((c) => (
-                <div key={c.label}>
-                  <div className="font-[family-name:var(--font-bricolage)] text-[15px] font-semibold text-white">
-                    {c.label}
-                  </div>
-                  <div className="mt-0.5 text-[13px] text-[var(--text-dim)]">{c.detail}</div>
-                </div>
-              ))}
-            </div>
-            <div className="text-[13px] text-[var(--text-xdim)]">
-              <span className="font-semibold text-white">Un singur creier</span>, aceleași date, toate canalele
-            </div>
-            <div className="grid gap-2.5">
-              {OUTCOMES.map((row) => (
+            {/* what it does */}
+            <div ref={outList} className="grid gap-3">
+              {OUTCOMES.map((row, i) => (
                 <div
                   key={row}
-                  className="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px] text-white"
-                  style={{ borderColor: "rgba(34,197,94,0.24)", background: "rgba(10,25,16,0.9)" }}
+                  ref={(el) => {
+                    outputs.current[i] = el;
+                  }}
+                  className="flow-outcome flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px] text-white"
+                  style={timing(ARRIVE + STEP * 0.55 + i * 0.08, STEP)}
                 >
                   <Check size={15} strokeWidth={2.25} className="shrink-0 text-[var(--emerald)]" />
                   {row}
