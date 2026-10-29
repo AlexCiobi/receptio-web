@@ -278,7 +278,7 @@ function BottomCTA() {
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll>
           <div
-            className="relative rounded-3xl px-8 py-14 md:px-14 text-center overflow-hidden"
+            className="relative rounded-3xl px-8 py-14 md:px-14 overflow-hidden"
             style={{
               background: "linear-gradient(135deg, rgba(255,255,255,0.072), rgba(255,255,255,0.03))",
               border: "1px solid rgba(255,255,255,0.12)",
@@ -299,11 +299,11 @@ function BottomCTA() {
               <h2 className="font-[family-name:var(--font-bricolage)] text-2xl md:text-3xl font-bold text-white mb-4">
                 Gata să nu mai pierzi clienți?
               </h2>
-              <p className="text-base mb-8 max-w-[480px] mx-auto" style={{ color: "var(--text-dim)" }}>
+              <p className="text-base mb-8 max-w-[480px]" style={{ color: "var(--text-dim)" }}>
                 Programați un demo și vă arătăm exact cum va funcționa recepționerul pentru afacerea dumneavoastră.
                 Fără obligații, fără presiune.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/demo"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"

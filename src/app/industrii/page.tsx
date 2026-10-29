@@ -240,7 +240,7 @@ function BottomCta() {
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll>
           <div
-            className="rounded-2xl p-10 md:p-14 text-center"
+            className="rounded-2xl p-10 md:p-14"
             style={{
               background: "rgba(255,255,255,0.06)",
               border: "1px solid rgba(255,255,255,0.15)",
@@ -250,13 +250,13 @@ function BottomCta() {
               Nu găsești industria ta?
             </h2>
             <p
-              className="text-[0.95rem] leading-relaxed max-w-[480px] mx-auto mb-7"
+              className="text-[0.95rem] leading-relaxed max-w-[480px] mb-7"
               style={{ color: "var(--text-dim)" }}
             >
               Recepționerul funcționează pentru orice afacere care primește programări prin
               telefon. Spune-ne ce faci și configurăm totul în 48 de ore.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/demo"
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"

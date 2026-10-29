@@ -470,7 +470,7 @@ function PricingCTA() {
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll>
           <div
-            className="relative overflow-hidden rounded-3xl px-8 py-16 md:px-14 text-center"
+            className="relative overflow-hidden rounded-3xl px-8 py-16 md:px-14"
             style={{
               background: "linear-gradient(135deg, rgba(255,255,255,0.084), rgba(255,255,255,0.04), rgba(255,255,255,0.036))",
               border: "1px solid rgba(255,255,255,0.132)",
@@ -486,7 +486,7 @@ function PricingCTA() {
               style={{ border: "1px solid rgba(255,255,255,0.048)" }}
             />
 
-            <div className="relative z-10 flex flex-col items-center gap-5">
+            <div className="relative z-10 flex flex-col items-start gap-5">
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl font-bold text-white max-w-[600px] leading-tight">
                 Cere oferta.{" "}
@@ -495,7 +495,7 @@ function PricingCTA() {
               <p className="text-base max-w-[440px]" style={{ color: "var(--text-dim)" }}>
                 Spune-ne ce afacere ai și pe ce canale te caută clienții. Îți trimitem oferta și, dacă vrei, un demo.
               </p>
-              <div className="flex flex-col sm:flex-row items-center gap-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <a
                   href="mailto:contact@receptio.ro"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"

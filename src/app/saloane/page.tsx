@@ -316,7 +316,7 @@ function Modules() {
                 </div>
               )}
 
-              <div className={`flex items-center justify-between ${mod.popular ? "mt-2" : ""}`}>
+              <div>
                 <div
                   className="w-11 h-11 rounded-xl flex items-center justify-center"
                   style={{
@@ -326,9 +326,6 @@ function Modules() {
                   }}
                 >
                   <mod.Icon size={20} strokeWidth={1.75} />
-                </div>
-                <div className="font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
-                  Preț la cerere
                 </div>
               </div>
 
@@ -360,6 +357,10 @@ function Modules() {
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-auto pt-2 font-[family-name:var(--font-bricolage)] text-lg font-bold text-white">
+                Preț la cerere
+              </div>
             </div>
           ))}
         </RevealOnScroll>
@@ -392,7 +393,7 @@ function BottomCTA() {
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll>
           <div
-            className="relative overflow-hidden rounded-3xl px-10 py-16 md:py-24 text-center"
+            className="relative overflow-hidden rounded-3xl px-10 py-16 md:py-24"
             style={{
               background:
                 "linear-gradient(135deg, rgba(255,255,255,0.108) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.06) 100%)",
@@ -415,7 +416,7 @@ function BottomCTA() {
               }}
             />
 
-            <div className="relative z-10 flex flex-col items-center gap-6">
+            <div className="relative z-10 flex flex-col items-start gap-6">
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-[700px] leading-tight">
                 Testează recepționerul pentru{" "}
@@ -435,7 +436,7 @@ function BottomCTA() {
                 că se pot programa oricând.
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
+              <div className="flex flex-wrap items-center gap-3 mt-2">
                 <Link
                   href="/demo"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"

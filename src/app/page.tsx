@@ -487,20 +487,18 @@ function Modules() {
                     />
                   </div>
                 )}
-                <div className="flex items-center justify-between">
-                  <span style={{ color: "var(--brand-light)" }}>
-                    <mod.Icon size={20} strokeWidth={1.75} />
-                  </span>
-                  <span className="text-xs" style={{ color: "var(--text-xdim)" }}>
-                    Preț la cerere
-                  </span>
-                </div>
+                <span style={{ color: "var(--brand-light)" }}>
+                  <mod.Icon size={20} strokeWidth={1.75} />
+                </span>
                 <h3 className="font-[family-name:var(--font-bricolage)] text-base font-semibold text-white">
                   {mod.name}
                 </h3>
                 <p className="text-xs leading-relaxed" style={{ color: "var(--text-dim)" }}>
                   {mod.desc}
                 </p>
+                <span className="mt-auto pt-1 text-xs" style={{ color: "var(--text-xdim)" }}>
+                  Preț la cerere
+                </span>
               </div>
             ))}
           </div>
@@ -564,7 +562,7 @@ function Comparison() {
                   background: i % 2 === 0 ? "transparent" : "var(--surface)",
                 }}
               >
-                <div className="col-span-2 sm:col-span-1 text-xs sm:text-sm font-medium text-white">{row.feature}</div>
+                <div className="col-span-2 sm:col-span-1 text-center text-xs sm:text-sm font-medium text-white">{row.feature}</div>
                 <div className="text-center" style={{ color: "var(--emerald)" }}>{row.us}</div>
                 <div className="text-center" style={{ color: "var(--text-xdim)" }}>{row.them}</div>
               </div>
@@ -585,7 +583,7 @@ function BottomCTA() {
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
         <RevealOnScroll>
           <div
-            className="relative overflow-hidden rounded-3xl px-8 md:px-16 py-16 md:py-24 text-center"
+            className="relative overflow-hidden rounded-3xl px-8 md:px-16 py-16 md:py-24"
             style={{
               background:
                 "linear-gradient(135deg, rgba(255,255,255,0.108) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.06) 100%)",
@@ -621,7 +619,7 @@ function BottomCTA() {
               }}
             />
 
-            <div className="relative z-10 flex flex-col items-center gap-6">
+            <div className="relative z-10 flex flex-col items-start gap-6">
 
               <h2 className="font-[family-name:var(--font-bricolage)] text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-[700px] leading-tight">
                 Gata să nu mai pierzi{" "}
@@ -640,7 +638,7 @@ function BottomCTA() {
                 Configurăm totul în 48 de ore. Testează cu un demo live, adaptat afacerii tale.
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
+              <div className="flex flex-wrap items-center gap-3 mt-2">
                 <Link
                   href="/demo"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-bold text-[color:var(--on-brand)] transition-all duration-300 hover:-translate-y-1"

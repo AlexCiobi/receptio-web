@@ -107,11 +107,11 @@ export default function ChannelFlow() {
                 </div>
               </div>
 
-              <div className="absolute right-[6%] top-1/2 flex -translate-y-1/2 flex-col items-end gap-3">
+              <div className="absolute right-[6%] top-1/2 flex w-[250px] -translate-y-1/2 flex-col gap-3">
                 {OUTCOMES.map((row) => (
                   <div
                     key={row}
-                    className="flex max-w-[250px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px] text-white"
+                    className="flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13.5px] text-white"
                     style={{
                       borderColor: "rgba(34,197,94,0.24)",
                       background: "rgba(10,25,16,0.9)",
@@ -128,15 +128,15 @@ export default function ChannelFlow() {
           <div className="grid gap-5 border-t px-5 py-6 md:hidden" style={{ borderColor: "var(--border)" }}>
             <div className="grid gap-3">
               {CHANNELS.map((c) => (
-                <div key={c.label} className="flex items-baseline justify-between gap-3">
-                  <span className="font-[family-name:var(--font-bricolage)] text-[15px] font-semibold text-white">
+                <div key={c.label}>
+                  <div className="font-[family-name:var(--font-bricolage)] text-[15px] font-semibold text-white">
                     {c.label}
-                  </span>
-                  <span className="text-right text-[13px] text-[var(--text-dim)]">{c.detail}</span>
+                  </div>
+                  <div className="mt-0.5 text-[13px] text-[var(--text-dim)]">{c.detail}</div>
                 </div>
               ))}
             </div>
-            <div className="text-center text-[13px] text-[var(--text-xdim)]">
+            <div className="text-[13px] text-[var(--text-xdim)]">
               <span className="font-semibold text-white">Un singur creier</span>, aceleași date, toate canalele
             </div>
             <div className="grid gap-2.5">

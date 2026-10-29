@@ -64,7 +64,7 @@ export default function DemoForm() {
   if (submitted) {
     return (
       <div
-        className="rounded-2xl p-10 text-center flex flex-col items-center gap-5"
+        className="rounded-2xl p-10 flex flex-col items-start gap-5"
         style={{
           background: "var(--surface)",
           border: "1px solid var(--border)",
@@ -84,7 +84,7 @@ export default function DemoForm() {
           <h3 className="font-[family-name:var(--font-bricolage)] text-2xl font-bold text-white mb-2">
             Cerere trimisă cu succes!
           </h3>
-          <p className="text-sm max-w-[380px] mx-auto" style={{ color: "var(--text-dim)" }}>
+          <p className="text-sm max-w-[380px]" style={{ color: "var(--text-dim)" }}>
             Te vom contacta în maximum 24 de ore pentru a stabili detaliile configurării.
             Verifică și folderul de spam.
           </p>

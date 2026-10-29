@@ -163,7 +163,7 @@ export default function DesprePage() {
         <div className="max-w-[1200px] mx-auto px-6 md:px-12">
           <RevealOnScroll>
             <div
-              className="rounded-3xl px-10 py-14 text-center"
+              className="rounded-3xl px-10 py-14"
               style={{
                 background: "linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025))",
                 border: "1px solid rgba(255,255,255,0.108)",
@@ -172,7 +172,7 @@ export default function DesprePage() {
               <h2 className="font-[family-name:var(--font-bricolage)] text-2xl md:text-3xl font-bold text-white mb-4">
                 Vrei să lucrezi cu noi?
               </h2>
-              <p className="text-base mb-8 max-w-[460px] mx-auto" style={{ color: "var(--text-dim)" }}>
+              <p className="text-base mb-8 max-w-[460px]" style={{ color: "var(--text-dim)" }}>
                 Fie că ai o întrebare, vrei un demo sau pur și simplu vrei să ne cunoști mai bine, suntem
                 bucuroși să vorbim.
               </p>

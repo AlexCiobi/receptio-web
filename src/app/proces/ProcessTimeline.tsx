@@ -172,7 +172,7 @@ function StepCard({ step, index, visible }: { step: typeof steps[0]; index: numb
 
       {/* Content card */}
       <div
-        className={`${isEven ? "order-3" : "order-1 md:text-right"} transition-all duration-700`}
+        className={`${isEven ? "order-3" : "order-1"} transition-all duration-700`}
         style={{
           opacity: visible ? 1 : 0,
           transform: visible
@@ -216,7 +216,7 @@ function StepCard({ step, index, visible }: { step: typeof steps[0]; index: numb
           }}
         >
           {/* Duration badge — desktop */}
-          <div className={`hidden md:flex items-center gap-2 mb-3 ${isEven ? "" : "justify-end"}`}>
+          <div className={"hidden md:flex items-center gap-2 mb-3"}>
             <span
               className="text-[11px] font-bold px-3 py-1 rounded-full"
               style={{
@@ -274,7 +274,7 @@ function StepCard({ step, index, visible }: { step: typeof steps[0]; index: numb
           </div>
 
           {/* Deliverable */}
-          <div className={`flex items-center gap-2.5 ${isEven ? "" : "md:justify-end"}`}>
+          <div className={"flex items-center gap-2.5"}>
             <div
               className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
               style={{

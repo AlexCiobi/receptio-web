@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 const BRAND = "#FFFFFF";
@@ -159,9 +159,11 @@ function Outcomes() {
     if (!group.current) return;
     const t = state.clock.elapsedTime;
     group.current.children.forEach((child, i) => {
+      // From the core's edge to the left edge of its card (top card first),
+      // fading out before the card instead of running under it.
       const phase = (t * 0.5 + i * 0.33) % 1;
-      child.position.x = 1.7 + phase * 2.3;
-      child.position.y = (i - 1) * 1.15 * phase;
+      child.position.x = 1.25 + phase * 0.55;
+      child.position.y = (1 - i) * 0.62 * phase;
       const mat = (child as THREE.Mesh).material as THREE.MeshBasicMaterial;
       mat.opacity = Math.sin(phase * Math.PI) * 0.9;
     });
@@ -179,6 +181,30 @@ function Outcomes() {
   );
 }
 
+/** The scene runs from the emitters (x = -4.4) to the outcome cards on the
+ *  right. A 16:9 frame shows it all at z = 8.4, the distance the DOM labels
+ *  are placed for, so desktop keeps it. A phone frame (4:3, no cards) shifts
+ *  the scene right to centre emitters and core, and backs the camera off
+ *  until they fit, instead of showing only the core. */
+const BASE_Z = 8.4;
+
+function Framed({ children }: { children: React.ReactNode }) {
+  const { camera, size } = useThree();
+  const aspect = size.width / Math.max(1, size.height);
+  const narrow = aspect < 1.6;
+
+  useEffect(() => {
+    const cam = camera as THREE.PerspectiveCamera;
+    const halfFov = THREE.MathUtils.degToRad(cam.fov / 2);
+    cam.position.z = narrow
+      ? Math.max(BASE_Z, 3.9 / (Math.tan(halfFov) * aspect))
+      : BASE_Z;
+    cam.updateProjectionMatrix();
+  }, [camera, aspect, narrow]);
+
+  return <group position={[narrow ? 1.15 : 0, 0, 0]}>{children}</group>;
+}
+
 function Rig() {
   useFrame(({ camera, pointer }) => {
     camera.position.x += (pointer.x * 0.4 - camera.position.x) * 0.04;
@@ -192,7 +218,7 @@ export default function FlowScene({ reduced }: { reduced: boolean }) {
   return (
     <Canvas
       dpr={[1, 1.6]}
-      camera={{ position: [0, 0, 8.4], fov: 34 }}
+      camera={{ position: [0, 0, BASE_Z], fov: 34 }}
       gl={{ antialias: true, alpha: true }}
       style={{ pointerEvents: "none" }}
     >
@@ -202,12 +228,14 @@ export default function FlowScene({ reduced }: { reduced: boolean }) {
       <directionalLight position={[4, 6, 8]} intensity={1.6} color="#f4f4f5" />
       <directionalLight position={[-6, -2, 4]} intensity={0.7} color={SIGNAL} />
 
-      {SOURCES.map((s, i) => (
-        <Stream key={s.y} y={s.y} colour={s.colour} offset={i * 0.33} />
-      ))}
+      <Framed>
+        {SOURCES.map((s, i) => (
+          <Stream key={s.y} y={s.y} colour={s.colour} offset={i * 0.33} />
+        ))}
 
-      <Core />
-      <Outcomes />
+        <Core />
+        <Outcomes />
+      </Framed>
     </Canvas>
   );
 }
