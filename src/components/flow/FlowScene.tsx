@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -187,20 +187,19 @@ function Outcomes() {
  *  the scene right to centre emitters and core, and backs the camera off
  *  until they fit, instead of showing only the core. */
 const BASE_Z = 8.4;
+const FOV = 34;
 
 function Framed({ children }: { children: React.ReactNode }) {
-  const { camera, size } = useThree();
+  const size = useThree((state) => state.size);
   const aspect = size.width / Math.max(1, size.height);
   const narrow = aspect < 1.6;
+  const z = narrow
+    ? Math.max(BASE_Z, 3.9 / (Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * aspect))
+    : BASE_Z;
 
-  useEffect(() => {
-    const cam = camera as THREE.PerspectiveCamera;
-    const halfFov = THREE.MathUtils.degToRad(cam.fov / 2);
-    cam.position.z = narrow
-      ? Math.max(BASE_Z, 3.9 / (Math.tan(halfFov) * aspect))
-      : BASE_Z;
-    cam.updateProjectionMatrix();
-  }, [camera, aspect, narrow]);
+  useFrame(({ camera }) => {
+    camera.position.z = z;
+  });
 
   return <group position={[narrow ? 1.15 : 0, 0, 0]}>{children}</group>;
 }
@@ -218,7 +217,7 @@ export default function FlowScene({ reduced }: { reduced: boolean }) {
   return (
     <Canvas
       dpr={[1, 1.6]}
-      camera={{ position: [0, 0, BASE_Z], fov: 34 }}
+      camera={{ position: [0, 0, BASE_Z], fov: FOV }}
       gl={{ antialias: true, alpha: true }}
       style={{ pointerEvents: "none" }}
     >
