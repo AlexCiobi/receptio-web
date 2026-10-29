@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import HeroStage from "@/components/hero/HeroStage";
+import ClinicLive from "@/components/hero/ClinicLive";
 import { VERTICALS } from "@/components/hero/verticals";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import LoopVideo from "@/components/media/LoopVideo";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
    HERO — scroll-driven exploded phone, per vertical
 ───────────────────────────────────────────── */
 function Hero() {
-  return <HeroStage vertical="clinici" />;
+  return <HeroStage vertical="clinici" visual={<ClinicLive />} />;
 }
 
 /* ─────────────────────────────────────────────
@@ -472,7 +473,7 @@ function BottomCTA() {
 ───────────────────────────────────────────── */
 export default function CliniciPage() {
   return (
-    <PageShell scene="clinici">
+    <PageShell>
       <Hero />
       <Problems />
       <Solution />
