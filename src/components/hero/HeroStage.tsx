@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import { VERTICALS, type VerticalKey } from "./verticals";
 import { VERTICAL_SCENES } from "./verticalScenes";
 import HeroFilm from "./HeroFilm";
@@ -17,13 +17,10 @@ import HeroFilm from "./HeroFilm";
 export default function HeroStage({
   vertical = "general",
   film = false,
-  visual,
 }: {
   vertical?: VerticalKey;
   /** Full-screen video behind centred copy, in place of the 3D device. */
   film?: boolean;
-  /** Shown beside the copy on wide screens and under it on phones. */
-  visual?: ReactNode;
 }) {
   const config = VERTICALS[vertical];
   // Niche pages take a second hue from their own trade; the homepage stays
@@ -92,12 +89,6 @@ export default function HeroStage({
             </Link>
           </div>
         </div>
-
-        {visual && (
-          <div className="hero-in mt-14 lg:absolute lg:right-12 lg:top-1/2 lg:mt-0 lg:w-[400px] lg:-translate-y-1/2" style={{ animationDelay: "600ms" }}>
-            {visual}
-          </div>
-        )}
       </div>
   );
 
